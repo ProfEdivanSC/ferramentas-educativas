@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plotador de gráfico de funções interativo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #f0f4f8;
+            --bg-panel: #ffffff;
+            --primary: #4361ee;
+            --primary-hover: #3a56d4;
+            --accent: #f72585;
+            --text-main: #2b2d42;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #06d6a0;
+            --warning: #ffd166;
+            --danger: #ef476f;
+            --shadow-md: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; outline: none; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-page);
+            background-image: radial-gradient(#dfe7fd 2px, transparent 2px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--bg-panel);
+            padding: 10px 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 20;
+            height: 70px;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 700; 
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .function-selector {
+            display: flex;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 5px;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .type-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .type-btn:hover { background: #e2e8f0; }
+        .type-btn.active { background: white; color: var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+
+        /* Tooltip Icon */
+        .info-icon {
+            width: 18px;
+            height: 18px;
+            background: var(--warning);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            cursor: help;
+        }
+
+        .tooltip-content {
+            display: none;
+            position: absolute;
+            top: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 2px solid var(--primary);
+            padding: 15px;
+            width: 220px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            z-index: 100;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            text-align: left;
+            line-height: 1.4;
+        }
+        .type-btn:hover .tooltip-content { display: block; }
+
+        /* --- MAIN LAYOUT --- */
+        main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        aside {
+            width: 350px;
+            background: var(--bg-panel);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 20px;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        /* --- CONTROLS --- */
+        .control-group {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .group-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .formula-display {
+            font-family: 'Fira Code', monospace;
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--primary);
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px dashed var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .param-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .param-label {
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            color: var(--primary);
+            width: 20px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-align: center;
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* --- ANIMATION CONTROLS --- */
+        .anim-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .anim-grid label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+        .anim-grid input, .anim-grid select { width: 100%; padding: 4px; border-radius: 4px; border: 1px solid var(--border); }
+
+        /* --- BUTTONS --- */
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn:hover { transform: translateY(-1px); background: var(--primary-hover); }
+        .btn.secondary { background: white; border: 2px solid var(--border); color: var(--text-main); }
+        .btn.secondary:hover { border-color: var(--primary); color: var(--primary); }
+        .btn.danger { background: var(--danger); }
+        .btn.success { background: var(--success); }
+
+        /* --- CANVAS AREA --- */
+        .canvas-wrapper {
+            flex: 1;
+            position: relative;
+            background: white;
+            cursor: crosshair;
+        }
+        
+        canvas { display: block; width: 100%; height: 100%; }
+
+        .hud-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: white;
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .icon-btn:hover { color: var(--primary); border-color: var(--primary); }
+        .icon-btn.active { background: var(--success); color: white; border-color: var(--success); }
+
+        /* Status Indicador */
+        .status-pill {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-md);
+            display: none;
+            z-index: 50;
+        }
+
+        .math-info-panel {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        /* Lista de Funções Extras */
+        #extrasList {
+            margin-top: 15px;
+            border-top: 1px dashed var(--border);
+            padding-top: 10px;
+        }
+
+        .extra-item {
+            background: white;
+            padding: 8px;
+            margin-top: 8px;
+            border-radius: 6px;
+            border: 1px solid #eee;
+        }
+
+        .extra-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .extra-info {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            padding-left: 20px;
+        }
+
+        @media (max-width: 900px) {
+            header { flex-wrap: wrap; height: auto; justify-content: center; padding-bottom: 15px; }
+            .brand { width: 100%; text-align: center; justify-content: center; margin-bottom: 10px; font-size: 1.3rem; }
+        }
+
+        @media (max-width: 800px) {
+            main { flex-direction: column-reverse; }
+            aside { width: 100%; height: 50vh; border-right: none; border-top: 1px solid var(--border); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">📐 Plotador de gráfico de funções interativo</div>
+    <div class="function-selector" id="funcSelector"></div>
+    <button class="btn secondary" onclick="app.exportImage()">📸 PNG</button>
+</header>
+
+<main>
+    <aside>
+        <!-- Fórmula e Parâmetros -->
+        <div class="control-group">
+            <div id="formulaDisplay" class="formula-display"></div>
+            <div id="slidersContainer"></div>
+            
+            <!-- Botão de Adicionar Função -->
+            <button class="btn secondary" style="width:100%; margin-top:10px; font-size:0.85rem" onclick="app.addExtra()">
+                ➕ Comparar esta função
+            </button>
+            <div id="extrasList"></div>
+        </div>
+
+        <!-- Animação -->
+        <div class="control-group">
+            <div class="group-title">🎬 Animação</div>
+            <div class="anim-grid">
+                <div>
+                    <label>Param</label>
+                    <select id="animParam"></select>
+                </div>
+                <div>
+                    <label>Velocidade</label>
+                    <select id="animSpeed">
+                        <option value="50">Normal</option>
+                        <option value="100">Lenta</option>
+                        <option value="20">Rápida</option>
+                    </select>
+                </div>
+                <div>
+                    <label>De</label>
+                    <input type="number" id="animFrom" value="-5">
+                </div>
+                <div>
+                    <label>Até</label>
+                    <input type="number" id="animTo" value="5">
+                </div>
+            </div>
+            <button id="animBtn" class="btn" style="width:100%" onclick="app.toggleAnimation()">▶ Iniciar Animação</button>
+        </div>
+
+        <!-- Informações Matemáticas -->
+        <div class="math-info-panel" id="mathInfo"></div>
+    </aside>
+
+    <div class="canvas-wrapper">
+        <canvas id="mainCanvas"></canvas>
+        
+        <div class="status-pill" id="translationStatus">✋ Modo Translação: Arraste para alterar a equação</div>
+
+        <div class="hud-controls">
+            <button class="icon-btn" onclick="app.zoomIn()" title="Zoom +">＋</button>
+            <button class="icon-btn" onclick="app.zoomOut()" title="Zoom -">－</button>
+            <button class="icon-btn" onclick="app.resetView()" title="Resetar">🎯</button>
+            <div style="height:1px; background:#eee; margin:5px 0"></div>
+            <button class="icon-btn" id="btnTranslate" onclick="app.toggleTranslationMode()" title="Ativar Translação da Equação">✋</button>
+        </div>
+    </div>
+</main>
+
+<script>
+/**
+ * CONFIGURAÇÃO PEDAGÓGICA AVANÇADA
+ * Inclui lógica de "dragHandler" para recalcular parâmetros ao arrastar o gráfico
+ */
+const CONFIG = {
+    linear: {
+        id: 'linear',
+        label: '1º Grau',
+        formula: 'f(x) = ax + b',
+        tooltip: 'Função Afim (Reta). "a" é a inclinação, "b" é onde corta Y.',
+        params: [
+            { id: 'a', label: 'a', min: -5, max: 5, step: 0.1, def: 1 },
+            { id: 'b', label: 'b', min: -10, max: 10, step: 0.1, def: 0 }
+        ],
+        eval: (x, p) => p.a * x + p.b,
+        dragHandler: (dy, params) => {
+            return { ...params, b: params.b + dy };
+        },
+        info: (p) => {
+            const root = p.a !== 0 ? (-p.b / p.a).toFixed(2) : 'Nenhuma';
+            return `<strong>Raiz (x):</strong> ${root}<br><strong>Intercepto (y):</strong> ${p.b.toFixed(1)}`;
+        },
+        // Nova função para calcular pontos críticos
+        getCriticalPoints: (p) => {
+            const points = [];
+            // Raiz
+            if (p.a !== 0) {
+                const root = -p.b / p.a;
+                points.push({ x: root, y: 0, type: 'root' });
+            }
+            // Intercepto Y
+            points.push({ x: 0, y: p.b, type: 'yIntercept' });
+            return points;
+        }
+    },
+    quadratic: {
+        id: 'quadratic',
+        label: '2º Grau',
+        formula: 'f(x) = ax² + bx + c',
+        tooltip: 'Função Quadrática (Parábola). "a" define concavidade.',
+        params: [
+            { id: 'a', label: 'a', min: -5, max: 5, step: 0.1, def: 1 },
+            { id: 'b', label: 'b', min: -10, max: 10, step: 0.1, def: -2 },
+            { id: 'c', label: 'c', min: -10, max: 10, step: 0.5, def: -3 }
+        ],
+        eval: (x, p) => p.a * x * x + p.b * x + p.c,
+        dragHandler: (dy, params, dx) => {
+            const a = params.a;
+            const oldXv = -params.b / (2 * a);
+            const oldYv = a * oldXv * oldXv + params.b * oldXv + params.c;
+            
+            const newXv = oldXv + dx;
+            const newYv = oldYv + dy;
+
+            const newB = -2 * a * newXv;
+            const newC = newYv - (a * newXv * newXv) - (newB * newXv);
+
+            return { ...params, b: newB, c: newC };
+        },
+        info: (p) => {
+            const xv = -p.b / (2 * p.a);
+            const yv = p.a * xv * xv + p.b * xv + p.c;
+            const delta = p.b * p.b - 4 * p.a * p.c;
+            let roots = "Inexistentes (Reais)";
+            if (delta >= 0) {
+                const r1 = ((-p.b + Math.sqrt(delta)) / (2 * p.a)).toFixed(2);
+                const r2 = ((-p.b - Math.sqrt(delta)) / (2 * p.a)).toFixed(2);
+                roots = `${r1} e ${r2}`;
+            }
+            return `<strong>Vértice:</strong> (${xv.toFixed(2)}, ${yv.toFixed(2)})<br><strong>Raízes:</strong> ${roots}<br><strong>Delta:</strong> ${delta.toFixed(1)}`;
+        },
+        getCriticalPoints: (p) => {
+            const points = [];
+            const delta = p.b * p.b - 4 * p.a * p.c;
+            
+            // Raízes
+            if (delta >= 0) {
+                const r1 = (-p.b + Math.sqrt(delta)) / (2 * p.a);
+                const r2 = (-p.b - Math.sqrt(delta)) / (2 * p.a);
+                points.push({ x: r1, y: 0, type: 'root' });
+                if (delta > 0) {
+                    points.push({ x: r2, y: 0, type: 'root' });
+                }
+            }
+            
+            // Intercepto Y
+            points.push({ x: 0, y: p.c, type: 'yIntercept' });
+            
+            return points;
+        }
+    },
+    cubic: {
+        id: 'cubic',
+        label: '3º Grau',
+        formula: 'f(x) = ax³ + bx² + cx + d',
+        tooltip: 'Função Cúbica. Pode ter até 3 raízes reais.',
+        params: [
+            { id: 'a', label: 'a', min: -3, max: 3, step: 0.1, def: 1 },
+            { id: 'b', label: 'b', min: -5, max: 5, step: 0.1, def: 0 },
+            { id: 'c', label: 'c', min: -5, max: 5, step: 0.1, def: -2 },
+            { id: 'd', label: 'd', min: -5, max: 5, step: 0.5, def: 0 }
+        ],
+        eval: (x, p) => p.a * Math.pow(x,3) + p.b * Math.pow(x,2) + p.c * x + p.d,
+        dragHandler: (dy, params) => {
+            return { ...params, d: params.d + dy };
+        },
+        info: (p) => {
+            return `<strong>Termo Independente (d):</strong> ${p.d.toFixed(1)}<br>Veja o gráfico para raízes.`;
+        },
+        getCriticalPoints: (p) => {
+            const points = [];
+            // Intercepto Y
+            points.push({ x: 0, y: p.d, type: 'yIntercept' });
+            // Para raízes de cúbicas, seria necessário método numérico (simplificando aqui)
+            return points;
+        }
+    }
+};
+
+/**
+ * MOTOR DO APLICATIVO
+ */
+class App {
+    constructor() {
+        this.canvas = document.getElementById('mainCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.dpr = window.devicePixelRatio || 1;
+        
+        // Estado
+        this.type = 'linear';
+        this.params = {};
+        this.extras = [];
+        this.zoom = 10;
+        this.isTranslateMode = false;
+        this.clickedPoint = null;
+        
+        // Animação
+        this.animId = null;
+        this.isAnimating = false;
+
+        // Dragging
+        this.isDragging = false;
+        this.dragStart = null;
+        this.dragParamsStart = null;
+
+        this.init();
+    }
+
+    init() {
+        this.setupCanvas();
+        this.setupUI();
+        this.setType('linear');
+        this.setupEvents();
+        window.addEventListener('resize', () => this.resize());
+        this.resize();
+    }
+
+    setupCanvas() {
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        this.canvas.width = rect.width * this.dpr;
+        this.canvas.height = rect.height * this.dpr;
+        this.ctx.scale(this.dpr, this.dpr);
+    }
+
+    resize() {
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        this.canvas.width = rect.width * this.dpr;
+        this.canvas.height = rect.height * this.dpr;
+        this.ctx.scale(this.dpr, this.dpr);
+        this.draw();
+    }
+
+    setupUI() {
+        const selector = document.getElementById('funcSelector');
+        Object.values(CONFIG).forEach(c => {
+            const btn = document.createElement('button');
+            btn.className = 'type-btn';
+            btn.innerHTML = `
+                ${c.label} 
+                <div class="info-icon">?</div>
+                <div class="tooltip-content">${c.tooltip}</div>
+            `;
+            btn.onclick = (e) => {
+                if(e.target.className !== 'tooltip-content') this.setType(c.id);
+            };
+            btn.id = `btn-${c.id}`;
+            selector.appendChild(btn);
+        });
+    }
+
+    setType(id) {
+        this.type = id;
+        const conf = CONFIG[id];
+        
+        this.params = {};
+        conf.params.forEach(p => this.params[p.id] = p.def);
+
+        document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`btn-${id}`).classList.add('active');
+
+        document.getElementById('formulaDisplay').textContent = conf.formula;
+
+        const container = document.getElementById('slidersContainer');
+        const animSelect = document.getElementById('animParam');
+        container.innerHTML = '';
+        animSelect.innerHTML = '';
+
+        conf.params.forEach(p => {
+            const row = document.createElement('div');
+            row.className = 'param-row';
+            row.innerHTML = `
+                <span class="param-label">${p.label}</span>
+                <input type="range" id="sl-${p.id}" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.def}">
+                <input type="number" id="nb-${p.id}" value="${p.def}" step="${p.step}">
+            `;
+            container.appendChild(row);
+
+            const sl = row.querySelector(`#sl-${p.id}`);
+            const nb = row.querySelector(`#nb-${p.id}`);
+            
+            sl.oninput = (e) => this.updateParam(p.id, parseFloat(e.target.value));
+            nb.onchange = (e) => this.updateParam(p.id, parseFloat(e.target.value));
+
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            opt.textContent = p.label;
+            animSelect.appendChild(opt);
+        });
+
+        this.extras = [];
+        this.clickedPoint = null;
+        this.stopAnimation();
+        this.renderExtrasList();
+        this.draw();
+    }
+
+    updateParam(id, val) {
+        this.params[id] = val;
+        const sl = document.getElementById(`sl-${id}`);
+        const nb = document.getElementById(`nb-${id}`);
+        if(sl) sl.value = val;
+        if(nb) nb.value = val.toFixed(2);
+        
+        this.draw();
+    }
+
+    // --- DRAWING ENGINE ---
+
+    draw() {
+        const w = this.canvas.width / this.dpr;
+        const h = this.canvas.height / this.dpr;
+        const ctx = this.ctx;
+
+        ctx.clearRect(0, 0, w, h);
+        
+        const cx = w / 2;
+        const cy = h / 2;
+        const scale = Math.min(w, h) / (2 * this.zoom);
+
+        // Grid Lines
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.font = '10px Quicksand';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#64748b';
+
+        ctx.beginPath();
+        for(let i = -this.zoom; i <= this.zoom; i++) {
+            const x = cx + i * scale;
+            ctx.moveTo(x, 0); ctx.lineTo(x, h);
+            if(i!==0) ctx.fillText(i, x, cy + 15);
+        }
+        for(let i = -this.zoom; i <= this.zoom; i++) {
+            const y = cy - i * scale;
+            ctx.moveTo(0, y); ctx.lineTo(w, y);
+            if(i!==0) ctx.fillText(i, cx - 12, y + 3);
+        }
+        ctx.stroke();
+
+        // Axes
+        ctx.strokeStyle = '#4895ef';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, cy); ctx.lineTo(w, cy);
+        ctx.moveTo(cx, 0); ctx.lineTo(cx, h);
+        ctx.stroke();
+
+        // Helper: Plot Function
+        const plot = (fn, color) => {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            let first = true;
+            for(let px = 0; px <= w; px+=2) {
+                const x = (px - cx) / scale;
+                const y = fn(x);
+                const py = cy - y * scale;
+                
+                if (py > -500 && py < h + 500) {
+                    if(first) { ctx.moveTo(px, py); first=false; }
+                    else ctx.lineTo(px, py);
+                } else first = true;
+            }
+            ctx.stroke();
+        };
+
+        // Helper: Draw Critical Points (bolinhas discretas)
+        const drawCriticalPoints = (points, color) => {
+            points.forEach(pt => {
+                const px = cx + pt.x * scale;
+                const py = cy - pt.y * scale;
+                
+                // Verifica se está visível
+                if (px >= 0 && px <= w && py >= 0 && py <= h) {
+                    ctx.fillStyle = color;
+                    ctx.strokeStyle = 'white';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 4, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+            });
+        };
+
+        const conf = CONFIG[this.type];
+        
+        // Extras
+        this.extras.forEach(ex => {
+            const fnWrapper = (x) => conf.eval(x, ex.params);
+            plot(fnWrapper, ex.color);
+            
+            // Desenhar pontos críticos das extras
+            const points = conf.getCriticalPoints(ex.params);
+            drawCriticalPoints(points, ex.color);
+        });
+
+        // Main Function
+        const mainFn = (x) => conf.eval(x, this.params);
+        plot(mainFn, '#f72585');
+        
+        // Desenhar pontos críticos da função principal
+        const mainPoints = conf.getCriticalPoints(this.params);
+        drawCriticalPoints(mainPoints, '#f72585');
+
+        // Update Math Info
+        document.getElementById('mathInfo').innerHTML = conf.info(this.params);
+
+        // Clicked Point
+        if(this.clickedPoint) {
+            const px = cx + this.clickedPoint.x * scale;
+            const py = cy - this.clickedPoint.y * scale;
+            
+            ctx.fillStyle = '#f72585';
+            ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI*2); ctx.fill();
+            
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = '#f72585';
+            ctx.lineWidth = 1;
+            const lbl = `(${this.clickedPoint.x.toFixed(1)}, ${this.clickedPoint.y.toFixed(1)})`;
+            const width = ctx.measureText(lbl).width + 10;
+            ctx.fillRect(px + 10, py - 20, width, 20);
+            ctx.strokeRect(px + 10, py - 20, width, 20);
+            ctx.fillStyle = '#2b2d42';
+            ctx.textAlign = 'left';
+            ctx.fillText(lbl, px + 15, py - 6);
+        }
+    }
+
+    // --- EVENTS & INTERACTION ---
+
+    setupEvents() {
+        const cv = this.canvas;
+        
+        cv.addEventListener('mousedown', (e) => {
+            const rect = cv.getBoundingClientRect();
+            const px = e.clientX - rect.left;
+            const py = e.clientY - rect.top;
+            
+            if (this.isTranslateMode) {
+                this.isDragging = true;
+                this.dragStart = { x: px, y: py };
+                this.dragParamsStart = { ...this.params };
+                cv.style.cursor = 'grabbing';
+            } else {
+                const w = cv.width / this.dpr;
+                const h = cv.height / this.dpr;
+                const cx = w/2; const cy = h/2;
+                const scale = Math.min(w, h) / (2 * this.zoom);
+                
+                const mathX = (px - cx) / scale;
+                const conf = CONFIG[this.type];
+                const mathY = conf.eval(mathX, this.params);
+                
+                const curvePy = cy - mathY * scale;
+                if(Math.abs(py - curvePy) < 20) {
+                    this.clickedPoint = { x: mathX, y: mathY };
+                } else {
+                    this.clickedPoint = null;
+                }
+                this.draw();
+            }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if(!this.isDragging || !this.isTranslateMode) return;
+            
+            const rect = cv.getBoundingClientRect();
+            const px = e.clientX - rect.left;
+            const py = e.clientY - rect.top;
+            
+            const w = cv.width / this.dpr;
+            const h = cv.height / this.dpr;
+            const scale = Math.min(w, h) / (2 * this.zoom);
+            
+            const dxPixel = px - this.dragStart.x;
+            const dyPixel = py - this.dragStart.y;
+            
+            const dxMath = dxPixel / scale;
+            const dyMath = -(dyPixel / scale);
+
+            const conf = CONFIG[this.type];
+            if(conf.dragHandler) {
+                const newParams = conf.dragHandler(dyMath, this.dragParamsStart, dxMath);
+                
+                Object.keys(newParams).forEach(k => {
+                    this.updateParam(k, newParams[k]);
+                });
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            this.isDragging = false;
+            if(this.isTranslateMode) cv.style.cursor = 'grab';
+        });
+    }
+
+    toggleTranslationMode() {
+        this.isTranslateMode = !this.isTranslateMode;
+        const btn = document.getElementById('btnTranslate');
+        const badge = document.getElementById('translationStatus');
+        
+        if(this.isTranslateMode) {
+            btn.classList.add('active');
+            badge.style.display = 'block';
+            this.canvas.style.cursor = 'grab';
+        } else {
+            btn.classList.remove('active');
+            badge.style.display = 'none';
+            this.canvas.style.cursor = 'crosshair';
+        }
+    }
+
+    zoomIn() { if(this.zoom > 2) this.zoom -= 2; this.draw(); }
+    zoomOut() { this.zoom += 2; this.draw(); }
+    resetView() { 
+        this.zoom = 10; 
+        this.setType(this.type);
+        this.draw(); 
+    }
+
+    // --- ANIMATION ---
+
+    toggleAnimation() {
+        if(this.isAnimating) this.stopAnimation();
+        else this.startAnimation();
+    }
+
+    startAnimation() {
+        const param = document.getElementById('animParam').value;
+        const from = parseFloat(document.getElementById('animFrom').value);
+        const to = parseFloat(document.getElementById('animTo').value);
+        const speed = parseInt(document.getElementById('animSpeed').value);
+        
+        this.isAnimating = true;
+        const btn = document.getElementById('animBtn');
+        btn.textContent = '⏹ Parar';
+        btn.classList.add('danger');
+        
+        let current = from;
+        let direction = 1;
+        const step = (to - from) / 100;
+
+        const loop = () => {
+            if(!this.isAnimating) return;
+            
+            current += step * direction;
+            if(current >= to || current <= from) direction *= -1;
+            
+            this.updateParam(param, current);
+            
+            setTimeout(() => {
+                this.animId = requestAnimationFrame(loop);
+            }, speed);
+        };
+        loop();
+    }
+
+    stopAnimation() {
+        this.isAnimating = false;
+        cancelAnimationFrame(this.animId);
+        const btn = document.getElementById('animBtn');
+        btn.textContent = '▶ Iniciar Animação';
+        btn.classList.remove('danger');
+    }
+
+    // --- EXTRAS ---
+    
+    addExtra() {
+        const colors = ['#06d6a0', '#ffd166', '#118ab2'];
+        const col = colors[this.extras.length % colors.length];
+        this.extras.push({ params: {...this.params}, color: col });
+        this.renderExtrasList();
+        this.draw();
+    }
+
+    removeExtra(idx) {
+        this.extras.splice(idx, 1);
+        this.renderExtrasList();
+        this.draw();
+    }
+
+    renderExtrasList() {
+        const list = document.getElementById('extrasList');
+        const conf = CONFIG[this.type];
+        list.innerHTML = '';
+        
+        this.extras.forEach((ex, i) => {
+            const div = document.createElement('div');
+            div.className = 'extra-item';
+            
+            // Calcular info para essa função extra
+            const infoHtml = conf.info(ex.params);
+            
+            div.innerHTML = `
+                <div class="extra-header">
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <div style="width:12px;height:12px;border-radius:50%;background:${ex.color}"></div>
+                        <strong style="font-size:0.85rem">F${i+2}</strong>
+                    </div>
+                    <button onclick="app.removeExtra(${i})" style="border:none;background:transparent;color:#ef476f;cursor:pointer;font-size:1.1rem">✕</button>
+                </div>
+                <div class="extra-info">${infoHtml}</div>
+            `;
+            list.appendChild(div);
+        });
+    }
+
+    exportImage() {
+        const a = document.createElement('a');
+        a.download = `funcao-${this.type}.png`;
+        a.href = this.canvas.toDataURL();
+        a.click();
+    }
+}
+
+// Start
+const app = new App();
+
+</script>
+<!-- LICENÇA -->
+<div style="text-align: center; padding: 20px; margin-top: 30px; background: #f0f0f0; color: #666; font-size: 0.85em; border-top: 1px solid #ddd; width: 100%; box-sizing: border-box;">
+    © 2025 Edivan Sousa Cardoso. Todos os direitos reservados.<br>
+    Proibida reprodução, distribuição ou cópia sem autorização prévia.<br>
+    <small>Para autorização ou dúvidas: <a href="mailto:edywansk@hotmail.com" style="color: #667eea; text-decoration: none;">edywansk@hotmail.com</a></small>
+</div>
+
+
+
+</body>
+</html>

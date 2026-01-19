@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ensino - Adição e Subtração de Inteiros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 15px 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+
+        .container {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            width: 100%;
+            padding: 20px;
+            transition: background 0.3s ease, color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        body.dark-mode .container {
+            background: #2a2a2a;
+            color: #e0e0e0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .content-wrapper {
+            flex: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 12px;
+            transition: border-color 0.3s ease;
+        }
+
+        body.dark-mode .header {
+            border-bottom-color: #444;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 4px;
+            color: #2c3e50;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .header h1 {
+            color: #e0e0e0;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin: 0;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .header p {
+            color: #b0b0b0;
+        }
+
+        .top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-btn {
+            background: #f0f0f0;
+            border: 2px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            color: #333;
+        }
+
+        body.dark-mode .toggle-btn {
+            background: #444;
+            border-color: #666;
+            color: #e0e0e0;
+        }
+
+        .toggle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .mode-btn {
+            padding: 10px 20px;
+            border: 2px solid #e0e0e0;
+            background: #fafafa;
+            color: #666;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark-mode .mode-btn {
+            background: #3a3a3a;
+            border-color: #555;
+            color: #b0b0b0;
+        }
+
+        .mode-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+            box-shadow: 0 3px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .controls {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 3px solid #3498db;
+            font-size: 0.85em;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .controls {
+            background: #3a3a3a;
+            border-left-color: #5a9fd4;
+            color: #e0e0e0;
+        }
+
+        .controls h3 {
+            color: #2c3e50;
+            margin-bottom: 4px;
+            font-size: 1em;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .controls h3 {
+            color: #e0e0e0;
+        }
+
+        .controls p {
+            color: #7f8c8d;
+            margin: 0;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .controls p {
+            color: #b0b0b0;
+        }
+
+        .settings-panel {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 3px solid #9b59b6;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .settings-panel {
+            background: #3a3a3a;
+            border-left-color: #b67ec4;
+        }
+
+        .setting-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .setting-item label {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.85em;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .setting-item label {
+            color: #e0e0e0;
+        }
+
+        .setting-item input[type="range"] {
+            cursor: pointer;
+            height: 6px;
+            border-radius: 3px;
+            background: #ddd;
+            outline: none;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .setting-item input[type="range"] {
+            background: #555;
+        }
+
+        .setting-item input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3498db;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .setting-item input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3498db;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .setting-item input[type="number"] {
+            padding: 8px 10px;
+            border: 2px solid #3498db;
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        body.dark-mode .setting-item input[type="number"] {
+            background: #444;
+            border-color: #5a9fd4;
+            color: #e0e0e0;
+        }
+
+        .setting-item input[type="number"]:focus {
+            outline: none;
+            border-color: #2980b9;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .setting-value {
+            color: #27ae60;
+            font-weight: 700;
+            font-size: 0.9em;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .setting-value {
+            color: #5dd97f;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            padding: 10px;
+            background: linear-gradient(135deg, #f0f8fb 0%, #f8fafb 100%);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 0.85em;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .legend {
+            background: linear-gradient(135deg, #2a3f4d 0%, #3a4a52 100%);
+            color: #e0e0e0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+        }
+
+        .legend-color.right {
+            background: #27ae60;
+        }
+
+        .legend-color.left {
+            background: #e74c3c;
+        }
+
+        .number-line-container {
+            background: linear-gradient(to bottom, #87ceeb 0%, #e0f6ff 100%);
+            padding: 180px 20px 40px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 2px solid #ddd;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: relative;
+            min-height: 500px;
+            perspective: 1000px;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .number-line-container {
+            background: linear-gradient(to bottom, #1a4a5a 0%, #2a5a6a 100%);
+            border-color: #555;
+        }
+
+        .number-line-container::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 8%;
+            width: 50px;
+            height: 20px;
+            background: white;
+            border-radius: 15px;
+            opacity: 0.6;
+            box-shadow: 70px 0 0 -8px white, 140px 0 0 -12px white, 210px 0 0 -8px white;
+            z-index: 0;
+        }
+
+        body.dark-mode .number-line-container::before {
+            background: #444;
+            opacity: 0.4;
+            box-shadow: 70px 0 0 -8px #444, 140px 0 0 -12px #444, 210px 0 0 -8px #444;
+        }
+
+        .viewport-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .road-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 0 15px;
+            min-height: 200px;
+            margin-top: 80px;
+        }
+
+        .rabbit-container {
+            position: absolute;
+            width: 100%;
+            height: 120px;
+            z-index: 100;
+            pointer-events: none;
+            margin-bottom: 12px;
+            margin-top: -60px;
+        }
+
+        .trace-svg {
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .rabbit {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            top: 0;
+            left: 0;
+            user-select: none;
+            z-index: 100;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .road {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to right, #444 0%, #555 2%, #666 4%, #555 6%, #444 8%, #444 92%, #555 94%, #666 96%, #555 98%, #444 100%);
+            border-top: 2px solid #333;
+            border-bottom: 2px solid #333;
+            border-radius: 6px;
+            z-index: 5;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+            transform: rotateX(25deg) translateZ(0);
+            transform-origin: top center;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .road {
+            background: linear-gradient(to right, #2a2a2a 0%, #3a3a3a 2%, #4a4a4a 4%, #3a3a3a 6%, #2a2a2a 8%, #2a2a2a 92%, #3a3a3a 94%, #4a4a4a 96%, #3a3a3a 98%, #2a2a2a 100%);
+            border-top-color: #555;
+            border-bottom-color: #555;
+        }
+
+        .road::after {
+            content: '';
+            position: absolute;
+            top: 48px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-image: repeating-linear-gradient(to right, #ffff00 0px, #ffff00 15px, transparent 15px, transparent 30px);
+            z-index: 6;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .number-line {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 0;
+            z-index: 4;
+            min-width: min-content;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .number-item {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+            width: 80px;
+            overflow: hidden;
+        }
+
+        .number-mark {
+            width: 6px;
+            height: 20px;
+            background: linear-gradient(to bottom, #ff6600, #ff3300);
+            margin-top: 10px;
+            margin-bottom: 6px;
+            border-radius: 3px;
+            box-shadow: 0 3px 8px rgba(255, 102, 0, 0.6), 0 0 12px rgba(255, 102, 0, 0.4);
+            border: 2px solid #ff2200;
+        }
+
+        .number-label {
+            font-size: 0.9em;
+            font-weight: 700;
+            color: #2c3e50;
+            text-align: center;
+            min-width: 40px;
+            transition: all 0.3s ease;
+            background: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            border: 2px solid #ddd;
+            white-space: nowrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        body.dark-mode .number-label {
+            background: #3a3a3a;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        .number-label.start-point {
+            color: #fff;
+            font-size: 1.1em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            border: 3px solid #990000;
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.8), 0 0 20px rgba(255, 0, 0, 0.6);
+            position: relative;
+            z-index: 1000;
+            transform: scale(1.15);
+            filter: drop-shadow(0 4px 10px rgba(255, 0, 0, 0.7));
+        }
+
+        .number-label.end-point {
+            color: #fff;
+            font-size: 1.1em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00cc00, #009900);
+            border: 3px solid #006600;
+            box-shadow: 0 6px 20px rgba(0, 204, 0, 0.8), 0 0 20px rgba(0, 204, 0, 0.6);
+            position: relative;
+            z-index: 1000;
+            transform: scale(1.15);
+            filter: drop-shadow(0 4px 10px rgba(0, 204, 0, 0.7));
+        }
+
+        .calculation-area {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid #27ae60;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .calculation-area {
+            background: #3a3a3a;
+            border-left-color: #5dd97f;
+            color: #e0e0e0;
+        }
+
+        .calculation-area h3 {
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .calculation-area h3 {
+            color: #e0e0e0;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .expression-input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .expression-input label {
+            display: block;
+            margin-bottom: 4px;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.8em;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .expression-input label {
+            color: #b0b0b0;
+        }
+
+        .expression-input input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.95em;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            transition: border-color 0.3s, box-shadow 0.3s, background 0.3s ease;
+            background: white;
+            color: #333;
+        }
+
+        body.dark-mode .expression-input input {
+            background: #444;
+            border-color: #555;
+            color: #e0e0e0;
+        }
+
+        .expression-input input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85em;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(39, 174, 96, 0.3);
+        }
+
+        .result-display {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1em;
+            margin-top: 8px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .result-display {
+            background: #3a3a3a;
+            border-color: #555;
+            color: #e0e0e0;
+        }
+
+        .result-display.correct {
+            background: rgba(39, 174, 96, 0.08);
+            border-color: #27ae60;
+            color: #27ae60;
+        }
+
+        body.dark-mode .result-display.correct {
+            background: rgba(93, 217, 127, 0.15);
+            border-color: #5dd97f;
+            color: #5dd97f;
+        }
+
+        .result-display.incorrect {
+            background: rgba(231, 76, 60, 0.08);
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        body.dark-mode .result-display.incorrect {
+            background: rgba(231, 76, 60, 0.15);
+            border-color: #ff6b5b;
+            color: #ff6b5b;
+        }
+
+        .mode-content {
+            display: none;
+        }
+
+        .mode-content.active {
+            display: block;
+        }
+
+        .instruction {
+            background: linear-gradient(135deg, #e8f4f8 0%, #f0f8fb 100%);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            color: #2c3e50;
+            border-left: 3px solid #3498db;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            font-size: 0.8em;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .instruction {
+            background: linear-gradient(135deg, #2a3f4d 0%, #3a4a52 100%);
+            color: #e0e0e0;
+            border-left-color: #5a9fd4;
+        }
+
+        .instruction strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.95em;
+        }
+
+        .explanation {
+            background: linear-gradient(135deg, #f0f8f0 0%, #f8fbf8 100%);
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            color: #27ae60;
+            border-left: 3px solid #27ae60;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            font-size: 0.85em;
+            max-height: 200px;
+            overflow-y: auto;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .explanation {
+            background: linear-gradient(135deg, #2a3a2a 0%, #3a4a3a 100%);
+            color: #5dd97f;
+            border-left-color: #5dd97f;
+        }
+
+        .steps {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .steps li {
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .steps li {
+            color: #e0e0e0;
+        }
+
+        .steps li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1em;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .steps li:before {
+            color: #5dd97f;
+        }
+
+        .quiz-container {
+            background: linear-gradient(135deg, #fef9e7 0%, #fef5e7 100%);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #f39c12;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .quiz-container {
+            background: linear-gradient(135deg, #3a3a2a 0%, #4a4a3a 100%);
+            color: #e0e0e0;
+            border-left-color: #f5b041;
+        }
+
+        .quiz-stats {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            text-align: center;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .quiz-stats {
+            background: #3a3a3a;
+            color: #e0e0e0;
+        }
+
+        .quiz-stat-item {
+            flex: 1;
+        }
+
+        .quiz-stat-label {
+            font-size: 0.8em;
+            color: #7f8c8d;
+            margin-bottom: 4px;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .quiz-stat-label {
+            color: #b0b0b0;
+        }
+
+        .quiz-stat-value {
+            font-size: 1.5em;
+            color: #3498db;
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 2px solid #f39c12;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .quiz-question {
+            background: #3a3a3a;
+            border-color: #f5b041;
+            color: #e0e0e0;
+        }
+
+        .quiz-question h4 {
+            margin-bottom: 12px;
+            color: #2c3e50;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .quiz-question h4 {
+            color: #e0e0e0;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 8px;
+        }
+
+        .option-btn {
+            padding: 10px 12px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark-mode .option-btn {
+            background: #444;
+            border-color: #555;
+            color: #e0e0e0;
+        }
+
+        .option-btn:hover {
+            border-color: #3498db;
+            background: #f0f8fb;
+            transform: translateY(-2px);
+        }
+
+        body.dark-mode .option-btn:hover {
+            background: #545454;
+            border-color: #5a9fd4;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .option-btn.correct {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+            box-shadow: 0 3px 8px rgba(39, 174, 96, 0.3);
+        }
+
+        .option-btn.incorrect {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+            box-shadow: 0 3px 8px rgba(231, 76, 60, 0.3);
+        }
+
+        .quiz-results {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #f39c12;
+            display: none;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .quiz-results {
+            background: #3a3a3a;
+            border-color: #f5b041;
+            color: #e0e0e0;
+        }
+
+        .quiz-results.active {
+            display: block;
+        }
+
+        .quiz-results h3 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 1.4em;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .quiz-results h3 {
+            color: #e0e0e0;
+        }
+
+        .result-percentage {
+            font-size: 2em;
+            color: #27ae60;
+            font-weight: bold;
+            margin: 15px 0;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .result-percentage {
+            color: #5dd97f;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background: #f0f0f0;
+            color: #666;
+            font-size: 0.85em;
+            border-top: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode footer {
+            background: #1a1a1a;
+            color: #999;
+            border-top-color: #444;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        body.dark-mode footer a {
+            color: #8b9aff;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .header h1 { font-size: 1.5em; }
+            .number-line-item { width: 70px; }
+            .number-line-container { padding: 150px 15px 40px 15px; min-height: 400px; }
+            .legend { flex-direction: column; gap: 8px; }
+            .quiz-stats { flex-direction: column; }
+            .settings-panel { grid-template-columns: 1fr; }
+            .top-controls { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="content-wrapper">
+        <div class="top-controls">
+            <div class="mode-selector">
+                <button class="mode-btn active" onclick="switchMode('teaching')">📚 Ensino</button>
+                <button class="mode-btn" onclick="switchMode('quiz')">🎯 Quiz</button>
+            </div>
+            <div class="theme-toggle">
+                <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Modo Escuro</button>
+            </div>
+        </div>
+
+        <div class="header">
+            <h1>Reta Numérica de Inteiros</h1>
+            <p>Aprenda adição e subtração com visualização interativa</p>
+        </div>
+
+        <!-- MODO ENSINO -->
+        <div id="teaching" class="mode-content active">
+            <div class="controls">
+                <h3>⚙ Modo Ensino</h3>
+                <p>Digite uma operação e veja o coelho saltando</p>
+            </div>
+
+            <div class="settings-panel">
+                <div class="setting-item">
+                    <label for="speedSlider">⏱️ Velocidade do Coelho:</label>
+                    <input type="range" id="speedSlider" min="0.5" max="5" step="0.5" value="1" oninput="updateSpeed(this.value)">
+                    <div class="setting-value"><span id="speedValue">1.0</span>x</div>
+                </div>
+                <div class="setting-item">
+                    <label for="jumpSizeInput">📍 Distância do Pulo:</label>
+                    <input type="number" id="jumpSizeInput" min="1" max="100" value="1" oninput="updateJumpSize(this.value)">
+                    <div class="setting-value">Pular de <span id="jumpSizeValue">1</span> em <span id="jumpSizeValue2">1</span></div>
+                </div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color right">+</div>
+                    <span>Para direita (adição)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color left">-</div>
+                    <span>Para esquerda (subtração)</span>
+                </div>
+            </div>
+
+            <div class="instruction">
+                <strong>Como usar:</strong>
+                <ul class="steps">
+                    <li>Digite uma operação (ex: 2+5 ou 2-4+6-5)</li>
+                    <li>Clique em "Calcular" e veja o coelho saltar</li>
+                </ul>
+            </div>
+
+            <div class="number-line-container">
+                <div class="viewport-wrapper">
+                    <div class="road-wrapper">
+                        <div class="rabbit-container">
+                            <div id="rabbit" class="rabbit"></div>
+                            <svg id="traceSvg" class="trace-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+                        </div>
+                        <div class="road" id="road"></div>
+                        <div class="number-line" id="numberLine"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calculation-area">
+                <h3>Cálculo</h3>
+                <div class="input-group">
+                    <div class="expression-input">
+                        <label>Operação:</label>
+                        <input type="text" id="expression" placeholder="Ex: 2+5 ou 2-4+6-5" onkeypress="handleKeyPress(event)">
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="calculateExpression()">Calcular</button>
+                        <button class="btn btn-danger" onclick="resetAnimation()">🔄 Reiniciar</button>
+                        <button class="btn btn-secondary" onclick="clearExpression()">Limpar</button>
+                    </div>
+                </div>
+                <div id="resultDisplay" class="result-display" style="display: none;"></div>
+            </div>
+
+            <div id="explanation" class="explanation" style="display: none;"></div>
+        </div>
+
+        <!-- MODO QUIZ -->
+        <div id="quiz" class="mode-content">
+            <div class="quiz-container">
+                <div class="controls">
+                    <h3>🎯 Modo Quiz</h3>
+                    <p>Teste seus conhecimentos com perguntas de adição e subtração</p>
+                </div>
+
+                <div class="quiz-stats">
+                    <div class="quiz-stat-item">
+                        <div class="quiz-stat-label">Questão</div>
+                        <div class="quiz-stat-value"><span id="currentQuestion">1</span>/<span id="totalQuestions">10</span></div>
+                    </div>
+                    <div class="quiz-stat-item">
+                        <div class="quiz-stat-label">Acertos</div>
+                        <div class="quiz-stat-value" id="correctCount">0</div>
+                    </div>
+                    <div class="quiz-stat-item">
+                        <div class="quiz-stat-label">Taxa</div>
+                        <div class="quiz-stat-value"><span id="percentageDisplay">0</span>%</div>
+                    </div>
+                </div>
+
+                <div id="questionContainer"></div>
+
+                <div style="text-align: center; margin-top: 15px;">
+                    <button class="btn btn-success" id="nextBtn" onclick="nextQuestion()" style="display: none;">Próxima →</button>
+                    <button class="btn btn-primary" id="finishBtn" onclick="finishQuiz()" style="display: none;">Finalizar</button>
+                </div>
+
+                <div id="quizResultsDisplay" class="quiz-results">
+                    <h3>Resultado Final</h3>
+                    <p style="font-size: 1.1em;">
+                        Você acertou <strong id="finalScore">0</strong> de <strong id="finalTotal">10</strong> questões
+                    </p>
+                    <div class="result-percentage"><span id="finalPercentage">0</span>%</div>
+                    <button class="btn btn-primary" onclick="startNewQuiz()" style="margin-top: 15px;">Novo Quiz</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LICENÇA -->
+    <footer>
+        © 2025 Edivan Sousa Cardoso. Todos os direitos reservados.<br>
+        Proibida reprodução, distribuição ou cópia sem autorização prévia.<br>
+        <small>Para autorização ou dúvidas: <a href="mailto:edywansk@hotmail.com">edywansk@hotmail.com</a></small>
+    </footer>
+</div>
+
+<script>
+    let currentMode = 'teaching';
+    let displayRangeStart = -10;
+    let displayRangeEnd = 10;
+    let isAnimating = false;
+    let animationFrameId = null;
+    const FULL_RANGE_START = -100;
+    const FULL_RANGE_END = 100;
+    const CONTAINER_WIDTH = 800;
+    const ITEM_WIDTH = 80;
+    let HOP_DURATION = 800;
+    let HOP_HEIGHT = 50;
+    let JUMP_SIZE = 1;
+    const RABBIT_CENTER = 50;
+
+    let quizQuestions = [];
+    let currentQuizIndex = 0;
+    let quizCorrect = 0;
+
+    window.addEventListener('DOMContentLoaded', function() {
+        drawNumberLine();
+        resetRabbitPosition();
+        loadDarkModePreference();
+    });
+
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    }
+
+    function loadDarkModePreference() {
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+    }
+
+    function updateSpeed(value) {
+        document.getElementById('speedValue').textContent = value;
+        HOP_DURATION = 800 / value;
+    }
+
+    function updateJumpSize(value) {
+        const numValue = parseInt(value);
+        if (numValue >= 1 && numValue <= 100) {
+            JUMP_SIZE = numValue;
+            document.getElementById('jumpSizeValue').textContent = numValue;
+            document.getElementById('jumpSizeValue2').textContent = numValue;
+        }
+    }
+
+    function switchMode(mode) {
+        currentMode = mode;
+        document.querySelectorAll('.mode-content').forEach(el => el.classList.remove('active'));
+        document.getElementById(mode).classList.add('active');
+        document.querySelectorAll('.mode-btn').forEach(el => el.classList.remove('active'));
+        event.target.classList.add('active');
+        if (mode === 'quiz') {
+            startNewQuiz();
+        }
+    }
+
+    function drawNumberLine() {
+        const numberLine = document.getElementById('numberLine');
+        numberLine.innerHTML = '';
+        for (let i = displayRangeStart; i <= displayRangeEnd; i++) {
+            const item = document.createElement('div');
+            item.className = 'number-item';
+            const mark = document.createElement('div');
+            mark.className = 'number-mark';
+            const label = document.createElement('div');
+            label.className = 'number-label';
+            label.textContent = i;
+            item.appendChild(mark);
+            item.appendChild(label);
+            numberLine.appendChild(item);
+        }
+    }
+
+    function calculateOptimalScale(minNum, maxNum) {
+        const rangeSize = maxNum - minNum;
+        const numItems = rangeSize + 1;
+        const totalWidth = numItems * ITEM_WIDTH;
+        let itemWidth = ITEM_WIDTH;
+        if (totalWidth > CONTAINER_WIDTH) {
+            itemWidth = Math.floor(CONTAINER_WIDTH / numItems * 0.9);
+        }
+        return itemWidth;
+    }
+
+    function getPixelPosition(number, itemWidth) {
+        const numberLine = document.getElementById('numberLine');
+        const items = numberLine.querySelectorAll('.number-item');
+        if (items.length === 0) return 0;
+        const firstItemPosition = items[0].offsetLeft;
+        const index = number - displayRangeStart;
+        const itemCenter = itemWidth / 2;
+        return firstItemPosition + (index * itemWidth) + itemCenter - RABBIT_CENTER;
+    }
+
+    function calculateDisplayRange(minNum, maxNum) {
+        const padding = Math.max(3, Math.ceil((maxNum - minNum) * 0.15));
+        displayRangeStart = Math.max(FULL_RANGE_START, minNum - padding);
+        displayRangeEnd = Math.min(FULL_RANGE_END, maxNum + padding);
+        drawNumberLine();
+        const itemWidth = calculateOptimalScale(displayRangeStart, displayRangeEnd);
+        if (itemWidth !== ITEM_WIDTH) {
+            adjustNumberLineScale(itemWidth);
+        }
+        return itemWidth;
+    }
+
+    function adjustNumberLineScale(itemWidth) {
+        const items = document.querySelectorAll('.number-item');
+        items.forEach(item => {
+            item.style.width = itemWidth + 'px';
+        });
+    }
+
+    async function animateRabbitWithTrail(steps, itemWidth) {
+        if (isAnimating) return;
+        isAnimating = true;
+        const rabbit = document.getElementById('rabbit');
+        const traceSvg = document.getElementById('traceSvg');
+        let currentNum = steps[0].startNum;
+        for (let i = 0; i < steps.length; i++) {
+            const step = steps[i];
+            const direction = step.operator === '+' ? 1 : -1;
+            const totalHopsInStep = Math.ceil(step.operand / JUMP_SIZE);
+            for (let j = 0; j < totalHopsInStep; j++) {
+                const nextNum = currentNum + (direction * JUMP_SIZE);
+                const startX = getPixelPosition(currentNum, itemWidth);
+                const endX = getPixelPosition(nextNum, itemWidth);
+                const operationLabel = direction > 0 ? `+${JUMP_SIZE}` : `-${JUMP_SIZE}`;
+                await animateSingleHopWithTrail(rabbit, traceSvg, startX, endX, operationLabel, direction);
+                currentNum = nextNum;
+            }
+        }
+        isAnimating = false;
+    }
+
+    async function animateSingleHopWithTrail(rabbit, traceSvg, startX, endX, operationLabel, direction) {
+        const startTime = Date.now();
+        const duration = HOP_DURATION;
+        const pathElement = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const textElement = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        
+        pathElement.setAttribute('stroke', '#3498db');
+        pathElement.setAttribute('stroke-width', '2');
+        pathElement.setAttribute('fill', 'none');
+        pathElement.setAttribute('stroke-linecap', 'round');
+        pathElement.setAttribute('stroke-linejoin', 'round');
+        pathElement.setAttribute('opacity', '0.8');
+        pathElement.setAttribute('filter', 'drop-shadow(0 1px 2px rgba(52, 152, 219, 0.5))');
+        
+        const parabolaStartX = startX + RABBIT_CENTER;
+        const parabolaEndX = endX + RABBIT_CENTER;
+        const parabolaMidX = (parabolaStartX + parabolaEndX) / 2;
+        const isMovingRight = endX > startX;
+        
+        textElement.setAttribute('x', parabolaMidX);
+        textElement.setAttribute('y', '10');
+        textElement.setAttribute('text-anchor', 'middle');
+        textElement.setAttribute('font-size', '16');
+        textElement.setAttribute('font-weight', 'bold');
+        
+        if (direction > 0) {
+            textElement.setAttribute('fill', '#27ae60');
+            textElement.setAttribute('filter', 'drop-shadow(0 1px 2px rgba(39, 174, 96, 0.5))');
+        } else {
+            textElement.setAttribute('fill', '#e74c3c');
+            textElement.setAttribute('filter', 'drop-shadow(0 1px 2px rgba(231, 76, 60, 0.5))');
+        }
+        
+        textElement.textContent = operationLabel;
+        traceSvg.appendChild(pathElement);
+        traceSvg.appendChild(textElement);
+
+        return new Promise(resolve => {
+            const animate = () => {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const currentX = startX + (endX - startX) * progress;
+                rabbit.style.left = currentX + 'px';
+                const topValue = -HOP_HEIGHT * (1 - 4 * (progress - 0.5) * (progress - 0.5));
+                rabbit.style.transform = `translateY(${topValue}px)`;
+                if (Math.abs(topValue) < 5) {
+                    rabbit.style.backgroundImage = isMovingRight ? 'url("coelho.png")' : 'url("coelho-.png")';
+                } else {
+                    rabbit.style.backgroundImage = isMovingRight ? 'url("coelho-pulo.png")' : 'url("coelho-pulo-.png")';
+                }
+                const currentParabolaX = parabolaStartX + (parabolaEndX - parabolaStartX) * progress;
+                const pathData = `M ${parabolaStartX} 30 Q ${parabolaMidX} ${30 - HOP_HEIGHT} ${currentParabolaX} ${30 + topValue}`;
+                pathElement.setAttribute('d', pathData);
+                if (progress < 1) {
+                    animationFrameId = requestAnimationFrame(animate);
+                } else {
+                    const finalPathData = `M ${parabolaStartX} 30 Q ${parabolaMidX} ${30 - HOP_HEIGHT} ${parabolaEndX} 30`;
+                    pathElement.setAttribute('d', finalPathData);
+                    rabbit.style.transform = 'translateY(0px)';
+                    rabbit.style.backgroundImage = isMovingRight ? 'url("coelho.png")' : 'url("coelho-.png")';
+                    resolve();
+                }
+            };
+            animate();
+        });
+    }
+
+    function resetRabbitPosition() {
+        const rabbit = document.getElementById('rabbit');
+        rabbit.style.left = '0px';
+        rabbit.style.top = '0px';
+        rabbit.style.transform = 'translateY(0px)';
+        rabbit.style.backgroundImage = 'url("coelho.png")';
+    }
+
+    function resetAnimation() {
+        if (animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
+        }
+        isAnimating = false;
+        resetRabbitPosition();
+        document.getElementById('traceSvg').innerHTML = '';
+        document.getElementById('resultDisplay').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
+    }
+
+    function handleKeyPress(event) {
+        if (event.key === 'Enter') calculateExpression();
+    }
+
+    function parseExpression(expr) {
+        const expr_clean = expr.trim();
+        const pattern = /^(-?\d+)((?:\s*[+\-]\s*\d+)*)$/;
+        const match = expr_clean.match(pattern);
+        if (!match) return null;
+        const num1 = parseInt(match[1]);
+        const operationsStr = match[2];
+        if (!operationsStr) return null;
+        
+        const operationPattern = /\s*([+\-])\s*(\d+)/g;
+        const steps = [];
+        let currentResult = num1;
+        let opMatch;
+        
+        while ((opMatch = operationPattern.exec(operationsStr)) !== null) {
+            const operator = opMatch[1];
+            const operand = parseInt(opMatch[2]);
+            const newResult = operator === '+' ? currentResult + operand : currentResult - operand;
+            steps.push({ operator, operand, startNum: currentResult, result: newResult });
+            currentResult = newResult;
+        }
+        
+        if (steps.length === 0) return null;
+        return { num1, steps, finalResult: currentResult };
+    }
+
+    function calculateExpression() {
+        resetAnimation();
+        const expr = document.getElementById('expression').value;
+        const result = parseExpression(expr);
+        const resultDisplay = document.getElementById('resultDisplay');
+        const explanation = document.getElementById('explanation');
+
+        if (!result) {
+            resultDisplay.className = 'result-display incorrect';
+            resultDisplay.textContent = '❌ Formato inválido. Use: número+número ou 2-4+6-5';
+            resultDisplay.style.display = 'flex';
+            explanation.style.display = 'none';
+            return;
+        }
+
+        const { num1, steps, finalResult } = result;
+        const minNum = Math.min(num1, ...steps.map(s => Math.min(s.startNum, s.result)));
+        const maxNum = Math.max(num1, ...steps.map(s => Math.max(s.startNum, s.result)));
+        const itemWidth = calculateDisplayRange(minNum, maxNum);
+
+        const numberLine = document.getElementById('numberLine');
+        const items = numberLine.querySelectorAll('.number-item');
+        items.forEach((item, index) => {
+            const currentNum = displayRangeStart + index;
+            const label = item.querySelector('.number-label');
+            label.classList.remove('start-point', 'end-point');
+            if (currentNum === num1) {
+                label.classList.add('start-point');
+            }
+        });
+
+        const rabbit = document.getElementById('rabbit');
+        const initialPosition = getPixelPosition(num1, itemWidth);
+        rabbit.style.left = initialPosition + 'px';
+        animateRabbitWithTrail(steps, itemWidth);
+        
+        let totalHops = 0;
+        for (let step of steps) {
+            totalHops += Math.ceil(step.operand / JUMP_SIZE);
+        }
+        const animationTime = totalHops * HOP_DURATION;
+        
+        setTimeout(() => {
+            const numberLine = document.getElementById('numberLine');
+            const items = numberLine.querySelectorAll('.number-item');
+            items.forEach((item, index) => {
+                const currentNum = displayRangeStart + index;
+                const label = item.querySelector('.number-label');
+                if (currentNum === finalResult) {
+                    label.classList.add('end-point');
+                }
+            });
+
+            resultDisplay.className = 'result-display correct';
+            resultDisplay.textContent = `✓ ${expr} = ${finalResult}`;
+            resultDisplay.style.display = 'flex';
+
+            const stepsExplanation = generateExplanation(num1, steps, finalResult);
+            explanation.innerHTML = `<strong>Solução passo a passo:</strong><ul class="steps">${stepsExplanation}</ul>`;
+            explanation.style.display = 'block';
+        }, animationTime);
+    }
+
+    function generateExplanation(num1, steps, finalResult) {
+        let html = `<li>Coelho começa em <strong>${num1}</strong></li>`;
+        let current = num1;
+        for (let step of steps) {
+            if (step.operator === '+') {
+                html += `<li>Avança <strong>${step.operand}</strong> posições: ${current} + ${step.operand} = <strong>${step.result}</strong></li>`;
+            } else {
+                html += `<li>Volta <strong>${step.operand}</strong> posições: ${current} - ${step.operand} = <strong>${step.result}</strong></li>`;
+            }
+            current = step.result;
+        }
+        html += `<li>Resultado final: <strong>${finalResult}</strong></li>`;
+        return html;
+    }
+
+    function clearExpression() {
+        resetAnimation();
+        document.getElementById('expression').value = '';
+        const numberLine = document.getElementById('numberLine');
+        const labels = numberLine.querySelectorAll('.number-label');
+        labels.forEach(label => label.classList.remove('start-point', 'end-point'));
+        displayRangeStart = -10;
+        displayRangeEnd = 10;
+        drawNumberLine();
+    }
+
+    function generateQuizQuestions() {
+        const questions = [];
+        const questionCount = 10;
+        for (let i = 0; i < questionCount; i++) {
+            const num1 = Math.floor(Math.random() * 21) - 10;
+            const num2 = Math.floor(Math.random() * 16);
+            const operator = Math.random() > 0.5 ? '+' : '-';
+            const answer = operator === '+' ? num1 + num2 : num1 - num2;
+            const options = [answer];
+            while (options.length < 4) {
+                const wrong = answer + (Math.floor(Math.random() * 7) - 3);
+                if (!options.includes(wrong) && wrong !== answer) {
+                    options.push(wrong);
+                }
+            }
+            options.sort(() => Math.random() - 0.5);
+            questions.push({
+                question: `${num1} ${operator} ${num2} = ?`,
+                answer: answer,
+                options: options
+            });
+        }
+        return questions;
+    }
+
+    function startNewQuiz() {
+        quizQuestions = generateQuizQuestions();
+        currentQuizIndex = 0;
+        quizCorrect = 0;
+        document.getElementById('questionContainer').innerHTML = '';
+        document.getElementById('quizResultsDisplay').classList.remove('active');
+        showQuizQuestion(0);
+    }
+
+    function showQuizQuestion(index) {
+        if (index >= quizQuestions.length) {
+            finishQuiz();
+            return;
+        }
+        const question = quizQuestions[index];
+        const container = document.getElementById('questionContainer');
+        let html = `<div class="quiz-question"><h4>${question.question}</h4><div class="quiz-options">`;
+        question.options.forEach(option => {
+            html += `<button class="option-btn" onclick="selectQuizOption(${option}, ${question.answer}, this)">${option}</button>`;
+        });
+        html += `</div></div>`;
+        container.innerHTML = html;
+        document.getElementById('currentQuestion').textContent = index + 1;
+        document.getElementById('totalQuestions').textContent = quizQuestions.length;
+        updateQuizPercentage();
+        document.getElementById('nextBtn').style.display = 'none';
+        document.getElementById('finishBtn').style.display = 'none';
+    }
+
+    function selectQuizOption(selected, correct, element) {
+        const buttons = element.parentElement.querySelectorAll('.option-btn');
+        buttons.forEach(btn => btn.disabled = true);
+        if (selected === correct) {
+            element.classList.add('correct');
+            quizCorrect++;
+            document.getElementById('correctCount').textContent = quizCorrect;
+        } else {
+            element.classList.add('incorrect');
+            buttons.forEach(btn => {
+                if (parseInt(btn.textContent) === correct) {
+                    btn.classList.add('correct');
+                }
+            });
+        }
+        updateQuizPercentage();
+        if (currentQuizIndex < quizQuestions.length - 1) {
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        } else {
+            document.getElementById('finishBtn').style.display = 'inline-block';
+        }
+        currentQuizIndex++;
+    }
+
+    function nextQuestion() {
+        showQuizQuestion(currentQuizIndex);
+    }
+
+    function updateQuizPercentage() {
+        const percentage = currentQuizIndex > 0 ? Math.round((quizCorrect / currentQuizIndex) * 100) : 0;
+        document.getElementById('percentageDisplay').textContent = percentage;
+    }
+
+    function finishQuiz() {
+        document.getElementById('questionContainer').innerHTML = '';
+        document.getElementById('nextBtn').style.display = 'none';
+        document.getElementById('finishBtn').style.display = 'none';
+        const percentage = Math.round((quizCorrect / quizQuestions.length) * 100);
+        document.getElementById('finalScore').textContent = quizCorrect;
+        document.getElementById('finalTotal').textContent = quizQuestions.length;
+        document.getElementById('finalPercentage').textContent = percentage;
+        document.getElementById('quizResultsDisplay').classList.add('active');
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Exercícios - Porcentagens</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.3;
+            color: #2c3e50;
+            background: white;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            padding: 10px;
+            font-size: 13px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+        
+        .subtitle {
+            color: #764ba2;
+            font-size: 11px;
+            margin: 2px 0;
+        }
+        
+        .questao {
+            page-break-inside: avoid;
+            margin-bottom: 12px;
+            border-left: 3px solid #667eea;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        
+        .numero-questao {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 12px;
+            display: inline-block;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid #667eea;
+            margin-bottom: 4px;
+        }
+        
+        .enunciado {
+            color: #2c3e50;
+            font-size: 12px;
+            margin-top: 4px;
+            margin-bottom: 6px;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+        
+        .figura-container {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 6px;
+            margin: 6px 0;
+            border-radius: 4px;
+            text-align: left;
+            min-height: 60px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        
+        .opcoes {
+            margin-top: 6px;
+            padding: 6px;
+            background: white;
+            border-radius: 4px;
+        }
+        
+        .opcao {
+            margin: 3px 0;
+            padding: 3px 6px;
+            border-left: 2px solid #bdc3c7;
+            background: #f8f9fa;
+            border-radius: 2px;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        
+        .opcao strong {
+            color: #667eea;
+            margin-right: 4px;
+        }
+        
+        .resposta-area {
+            background-color: white;
+            border: 1px dotted #ddd;
+            padding: 6px;
+            margin: 6px 0;
+            border-radius: 4px;
+            font-size: 11px;
+            min-height: 30px;
+        }
+        
+        .resposta-label {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 11px;
+        }
+        
+        .habilidade {
+            font-size: 10px;
+            color: #2c3e50;
+            margin-top: 4px;
+            padding-top: 4px;
+            border-top: 1px solid #bdc3c7;
+        }
+        
+        .habilidade strong {
+            color: #667eea;
+        }
+        
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        footer {
+            margin-top: 8px;
+            padding-top: 5px;
+            border-top: 1px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 9px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 5px;
+            }
+            
+            .container {
+                height: auto;
+                max-width: 100%;
+                padding: 5px;
+            }
+            
+            .questao {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Lista de Exercícios - Porcentagens</h1>
+            <p class="subtitle">Introdução à Porcentagem | 5º-6º ano</p>
+        </header>
+
+        <!-- QUESTÃO 1 -->
+        <div class="questao">
+            <div class="numero-questao">Q1</div>
+            <div class="enunciado">Uma loja tem 100 canetas. 30% são vermelhas, 20% são azuis e o restante são pretas. Quantas canetas são pretas?</div>
+            <div class="figura-container">
+                <svg width="175" height="75" viewBox="0 0 175 75">
+                    <!-- Canetas vermelhas (esquerda) -->
+                    <g id="canetas-vermelhas">
+                        <rect x="10" y="15" width="4" height="45" fill="#E63946" stroke="#8B0000" stroke-width="0.5" rx="2"/>
+                        <circle cx="12" cy="12" r="2.5" fill="#FFD700"/>
+                        
+                        <rect x="18" y="18" width="4" height="42" fill="#E63946" stroke="#8B0000" stroke-width="0.5" rx="2"/>
+                        <circle cx="20" cy="15" r="2.5" fill="#FFD700"/>
+                        
+                        <rect x="26" y="12" width="4" height="48" fill="#E63946" stroke="#8B0000" stroke-width="0.5" rx="2"/>
+                        <circle cx="28" cy="9" r="2.5" fill="#FFD700"/>
+                    </g>
+                    
+                    <!-- Canetas azuis (centro) -->
+                    <g id="canetas-azuis">
+                        <rect x="38" y="20" width="4" height="40" fill="#0066FF" stroke="#000066" stroke-width="0.5" rx="2"/>
+                        <circle cx="40" cy="17" r="2.5" fill="#FFD700"/>
+                        
+                        <rect x="46" y="15" width="4" height="45" fill="#0066FF" stroke="#000066" stroke-width="0.5" rx="2"/>
+                        <circle cx="48" cy="12" r="2.5" fill="#FFD700"/>
+                    </g>
+                    
+                    <!-- Canetas pretas (direita) -->
+                    <g id="canetas-pretas">
+                        <rect x="58" y="10" width="4" height="50" fill="#1a1a1a" stroke="#333" stroke-width="0.5" rx="2"/>
+                        <circle cx="60" cy="7" r="2.5" fill="#FFD700"/>
+                        
+                        <rect x="66" y="18" width="4" height="42" fill="#1a1a1a" stroke="#333" stroke-width="0.5" rx="2"/>
+                        <circle cx="68" cy="15" r="2.5" fill="#FFD700"/>
+                        
+                        <rect x="74" y="14" width="4" height="46" fill="#1a1a1a" stroke="#333" stroke-width="0.5" rx="2"/>
+                        <circle cx="76" cy="11" r="2.5" fill="#FFD700"/>
+                        
+                        <rect x="82" y="20" width="4" height="40" fill="#1a1a1a" stroke="#333" stroke-width="0.5" rx="2"/>
+                        <circle cx="84" cy="17" r="2.5" fill="#FFD700"/>
+                        
+                        <rect x="90" y="16" width="4" height="44" fill="#1a1a1a" stroke="#333" stroke-width="0.5" rx="2"/>
+                        <circle cx="92" cy="13" r="2.5" fill="#FFD700"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 30 canetas</div>
+                <div class="opcao"><strong>b)</strong> 50 canetas</div>
+                <div class="opcao"><strong>c)</strong> 70 canetas</div>
+                <div class="opcao"><strong>d)</strong> 20 canetas</div>
+            </div>
+            <div class="habilidade"><strong>EF06MA13:</strong> Resolver e elaborar problemas que envolvam porcentagens, com base na ideia de proporcionalidade, sem necessariamente fazer uso da "regra de três".</div>
+        </div>
+
+        <!-- QUESTÃO 2 -->
+        <div class="questao">
+            <div class="numero-questao">Q2</div>
+            <div class="enunciado">Uma turma tem 40 alunos. 50% participam de atividades esportivas. Quantos alunos participam de esportes?</div>
+            <div class="figura-container">
+                <svg width="175" height="75" viewBox="0 0 175 75">
+                    <!-- Basquete - bola realista -->
+                    <circle cx="25" cy="35" r="16" fill="#FF8C00" stroke="#FF6347" stroke-width="1.5"/>
+                    <path d="M 25 19 Q 25 35 25 51" stroke="#000" stroke-width="1.2" fill="none"/>
+                    <path d="M 15 35 Q 25 35 35 35" stroke="#000" stroke-width="1.2" fill="none"/>
+                    <path d="M 17 26 Q 25 30 33 26" stroke="#000" stroke-width="0.9" fill="none"/>
+                    <path d="M 17 44 Q 25 40 33 44" stroke="#000" stroke-width="0.9" fill="none"/>
+                    <text x="25" y="65" text-anchor="middle" font-size="9" font-weight="bold">Basquete</text>
+                    
+                    <!-- Futebol - bola realista -->
+                    <circle cx="85" cy="35" r="16" fill="#FFF" stroke="#000" stroke-width="1.5"/>
+                    <!-- Padrão pentágono futebol -->
+                    <polygon points="85,25 92,29 90,37 82,37 80,29" fill="#000"/>
+                    <circle cx="85" cy="35" r="3" fill="none" stroke="#000" stroke-width="0.8"/>
+                    <text x="85" y="65" text-anchor="middle" font-size="9" font-weight="bold">Futebol</text>
+                    
+                    <!-- Vôlei - bola realista -->
+                    <circle cx="145" cy="35" r="16" fill="#FFE4B5" stroke="#FF8C00" stroke-width="1.5"/>
+                    <!-- Linhas do vôlei -->
+                    <path d="M 135 30 Q 145 28 155 30" stroke="#FF8C00" stroke-width="1" fill="none"/>
+                    <path d="M 135 35 Q 145 33 155 35" stroke="#FF8C00" stroke-width="1" fill="none"/>
+                    <path d="M 135 40 Q 145 42 155 40" stroke="#FF8C00" stroke-width="1" fill="none"/>
+                    <text x="145" y="65" text-anchor="middle" font-size="9" font-weight="bold">Vôlei</text>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 10 alunos</div>
+                <div class="opcao"><strong>b)</strong> 20 alunos</div>
+                <div class="opcao"><strong>c)</strong> 30 alunos</div>
+                <div class="opcao"><strong>d)</strong> 40 alunos</div>
+            </div>
+            <div class="habilidade"><strong>EF06MA13:</strong> Resolver e elaborar problemas que envolvam porcentagens, com base na ideia de proporcionalidade, sem necessariamente fazer uso da "regra de três".</div>
+        </div>
+
+        <!-- QUESTÃO 3 -->
+        <div class="questao">
+            <div class="numero-questao">Q3</div>
+            <div class="enunciado">Uma pizza foi dividida em 100 pedaços. João comeu 25% da pizza. Quantos pedaços João comeu?</div>
+            <div class="figura-container">
+                <svg width="180" height="100" viewBox="0 0 180 100">
+                    <!-- Pizza inteira com 4 fatias (representando 1/4 = 25%) -->
+                    <circle cx="90" cy="50" r="38" fill="#FFD700" stroke="#B8860B" stroke-width="2"/>
+                    <!-- Divisões da pizza -->
+                    <line x1="90" y1="50" x2="90" y2="12" stroke="#8B6914" stroke-width="1.5"/>
+                    <line x1="90" y1="50" x2="128" y2="50" stroke="#8B6914" stroke-width="1.5"/>
+                    <line x1="90" y1="50" x2="90" y2="88" stroke="#8B6914" stroke-width="1.5"/>
+                    <line x1="90" y1="50" x2="52" y2="50" stroke="#8B6914" stroke-width="1.5"/>
+                    <!-- Destacar 1/4 (25%) com cor vermelha -->
+                    <path d="M 90,50 L 90,12 A 38,38 0 0,1 128,50 Z" fill="#FF6B6B" opacity="0.85" stroke="#8B6914" stroke-width="1"/>
+                    <!-- Padrão de piquinhas para realismo -->
+                    <circle cx="85" cy="55" r="1" fill="#FFA500" opacity="0.6"/>
+                    <circle cx="95" cy="55" r="1" fill="#FFA500" opacity="0.6"/>
+                    <circle cx="90" cy="65" r="1" fill="#FFA500" opacity="0.6"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 25 pedaços</div>
+                <div class="opcao"><strong>b)</strong> 50 pedaços</div>
+                <div class="opcao"><strong>c)</strong> 75 pedaços</div>
+                <div class="opcao"><strong>d)</strong> 10 pedaços</div>
+            </div>
+            <div class="habilidade"><strong>EF06MA13:</strong> Resolver e elaborar problemas que envolvam porcentagens, com base na ideia de proporcionalidade, sem necessariamente fazer uso da "regra de três".</div>
+        </div>
+
+        <!-- QUESTÃO 4 -->
+        <div class="questao">
+            <div class="numero-questao">Q4</div>
+            <div class="enunciado">Uma camiseta custa R$ 80,00. Durante uma promoção, ela está com 25% de desconto. Qual é o valor do desconto?</div>
+            <div class="figura-container">
+                <svg width="175" height="75" viewBox="0 0 175 75">
+                    <!-- Camiseta simples e limpa -->
+                    <!-- Corpo da camiseta -->
+                    <rect x="20" y="18" width="35" height="32" fill="#FF1493" stroke="#C71585" stroke-width="1.5" rx="3"/>
+                    <!-- Manga esquerda -->
+                    <rect x="10" y="22" width="10" height="14" fill="#FF1493" stroke="#C71585" stroke-width="1.5" rx="2"/>
+                    <!-- Manga direita -->
+                    <rect x="55" y="22" width="10" height="14" fill="#FF1493" stroke="#C71585" stroke-width="1.5" rx="2"/>
+                    <!-- Gola -->
+                    <ellipse cx="37.5" cy="18" rx="6" ry="4" fill="#FF1493" stroke="#C71585" stroke-width="1"/>
+                    
+                    <!-- Tag de desconto -->
+                    <circle cx="90" cy="30" r="18" fill="#FF0000" stroke="#8B0000" stroke-width="2"/>
+                    <text x="90" y="35" text-anchor="middle" font-size="18" font-weight="bold" fill="#FFF">-25%</text>
+                </svg>
+            </div>
+            <div class="resposta-area">
+                <div class="resposta-label">Desconto: R$ __________</div>
+            </div>
+            <div class="habilidade"><strong>EF06MA13:</strong> Resolver e elaborar problemas que envolvam porcentagens, com base na ideia de proporcionalidade, sem necessariamente fazer uso da "regra de três".</div>
+        </div>
+
+        <!-- QUESTÃO 5 -->
+        <div class="questao">
+            <div class="numero-questao">Q5</div>
+            <div class="enunciado">Uma sala tem 20 carteiras. 75% delas estão ocupadas. Quantas carteiras estão ocupadas?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 5 carteiras</div>
+                <div class="opcao"><strong>b)</strong> 10 carteiras</div>
+                <div class="opcao"><strong>c)</strong> 15 carteiras</div>
+                <div class="opcao"><strong>d)</strong> 20 carteiras</div>
+            </div>
+            <div class="habilidade"><strong>EF06MA13:</strong> Resolver e elaborar problemas que envolvam porcentagens, com base na ideia de proporcionalidade, sem necessariamente fazer uso da "regra de três".</div>
+        </div>
+
+        <!-- QUESTÃO 6 -->
+        <div class="questao">
+            <div class="numero-questao">Q6</div>
+            <div class="enunciado">Um livro custa R$ 120,00. Com um desconto de 10%, qual será o novo preço?</div>
+            <div class="figura-container">
+                <svg width="175" height="75" viewBox="0 0 175 75">
+                    <!-- Livro fechado -->
+                    <rect x="20" y="15" width="30" height="45" fill="#8B4513" stroke="#654321" stroke-width="2" rx="2"/>
+                    <!-- Página direita do livro aberto -->
+                    <rect x="52" y="15" width="25" height="45" fill="#FFFACD" stroke="#DAA520" stroke-width="1.5"/>
+                    <!-- Linhas de texto no livro (simples, sem valores) -->
+                    <line x1="58" y1="22" x2="75" y2="22" stroke="#333" stroke-width="0.5"/>
+                    <line x1="58" y1="27" x2="75" y2="27" stroke="#333" stroke-width="0.5"/>
+                    <line x1="58" y1="32" x2="75" y2="32" stroke="#333" stroke-width="0.5"/>
+                    <line x1="58" y1="37" x2="75" y2="37" stroke="#333" stroke-width="0.5"/>
+                    <line x1="58" y1="42" x2="70" y2="42" stroke="#333" stroke-width="0.5"/>
+                    <!-- Marcador de desconto simples -->
+                    <text x="105" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#FF0000">-10%</text>
+                </svg>
+            </div>
+            <div class="resposta-area">
+                <div class="resposta-label">Novo preço: R$ __________</div>
+            </div>
+            <div class="habilidade"><strong>EF06MA13:</strong> Resolver e elaborar problemas que envolvam porcentagens, com base na ideia de proporcionalidade, sem necessariamente fazer uso da "regra de três".</div>
+        </div>
+
+        <!-- QUESTÃO 7 -->
+        <div class="questao">
+            <div class="numero-questao">Q7</div>
+            <div class="enunciado">Uma escola tem 200 alunos. 40% são meninos e o restante são meninas. Quantas meninas há na escola?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 40 meninas</div>
+                <div class="opcao"><strong>b)</strong> 80 meninas</div>
+                <div class="opcao"><strong>c)</strong> 120 meninas</div>
+                <div class="opcao"><strong>d)</strong> 160 meninas</div>
+            </div>
+            <div class="habilidade"><strong>EF06MA13:</strong> Resolver e elaborar problemas que envolvam porcentagens, com base na ideia de proporcionalidade, sem necessariamente fazer uso da "regra de três".</div>
+        </div>
+
+        <!-- QUESTÃO 8 -->
+        <div class="questao">
+            <div class="numero-questao">Q8</div>
+            <div class="enunciado">Um smartphone custava R$ 500,00 e teve um aumento de 20%. Qual é o novo preço?</div>
+            <div class="figura-container">
+                <svg width="175" height="75" viewBox="0 0 175 75">
+                    <!-- Smartphone 1 -->
+                    <rect x="15" y="12" width="24" height="40" fill="#333" stroke="#000" stroke-width="1.5" rx="2"/>
+                    <rect x="17" y="14" width="20" height="30" fill="#87CEEB" stroke="#000" stroke-width="0.5"/>
+                    <circle cx="27" cy="48" r="2" fill="#666"/>
+                    
+                    <!-- Seta de aumento -->
+                    <text x="55" y="40" text-anchor="middle" font-size="18" font-weight="bold" fill="#FF0000">↑</text>
+                    <text x="55" y="53" text-anchor="middle" font-size="11" font-weight="bold" fill="#FF0000">+20%</text>
+                    
+                    <!-- Smartphone 2 -->
+                    <rect x="75" y="12" width="24" height="40" fill="#333" stroke="#000" stroke-width="1.5" rx="2"/>
+                    <rect x="77" y="14" width="20" height="30" fill="#87CEEB" stroke="#000" stroke-width="0.5"/>
+                    <circle cx="87" cy="48" r="2" fill="#666"/>
+                </svg>
+            </div>
+            <div class="resposta-area">
+                <div class="resposta-label">Novo preço: R$ __________</div>
+            </div>
+            <div class="habilidade"><strong>EF06MA13:</strong> Resolver e elaborar problemas que envolvam porcentagens, com base na ideia de proporcionalidade, sem necessariamente fazer uso da "regra de três".</div>
+        </div>
+
+        <!-- QUESTÃO 9 -->
+        <div class="questao">
+            <div class="numero-questao">Q9</div>
+            <div class="enunciado">Uma barra de chocolate tem 200 gramas. Maria comeu 50% dela. Quantos gramas Maria comeu?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 50 gramas</div>
+                <div class="opcao"><strong>b)</strong> 100 gramas</div>
+                <div class="opcao"><strong>c)</strong> 150 gramas</div>
+                <div class="opcao"><strong>d)</strong> 200 gramas</div>
+            </div>
+            <div class="habilidade"><strong>EF06MA13:</strong> Resolver e elaborar problemas que envolvam porcentagens, com base na ideia de proporcionalidade, sem necessariamente fazer uso da "regra de três".</div>
+        </div>
+
+        <!-- QUESTÃO 10 -->
+        <div class="questao">
+            <div class="numero-questao">Q10</div>
+            <div class="enunciado">Uma escola tem 500 alunos e 60% frequentam a biblioteca regularmente. Quantos alunos frequentam a biblioteca?</div>
+            <div class="figura-container">
+                <svg width="175" height="75" viewBox="0 0 175 75">
+                    <!-- Prédio biblioteca -->
+                    <rect x="15" y="20" width="45" height="40" fill="#D2B48C" stroke="#8B7355" stroke-width="1.5"/>
+                    <!-- Porta -->
+                    <rect x="37" y="45" width="8" height="15" fill="#654321" stroke="#333" stroke-width="1"/>
+                    <!-- Janelas -->
+                    <rect x="20" y="25" width="6" height="6" fill="#87CEEB" stroke="#333" stroke-width="0.5"/>
+                    <rect x="30" y="25" width="6" height="6" fill="#87CEEB" stroke="#333" stroke-width="0.5"/>
+                    <rect x="40" y="25" width="6" height="6" fill="#87CEEB" stroke="#333" stroke-width="0.5"/>
+                    <rect x="50" y="25" width="6" height="6" fill="#87CEEB" stroke="#333" stroke-width="0.5"/>
+                    <rect x="20" y="38" width="6" height="6" fill="#87CEEB" stroke="#333" stroke-width="0.5"/>
+                    <rect x="50" y="38" width="6" height="6" fill="#87CEEB" stroke="#333" stroke-width="0.5"/>
+                    <!-- Telhado -->
+                    <polygon points="15,20 60,20 37.5,5" fill="#8B4513" stroke="#654321" stroke-width="1"/>
+                    <!-- Bandera de livros (simples, decorativa) -->
+                    <text x="100" y="40" text-anchor="middle" font-size="36">📚</text>
+                </svg>
+            </div>
+            <div class="resposta-area">
+                <div class="resposta-label">Alunos na biblioteca: __________</div>
+            </div>
+            <div class="habilidade"><strong>EF06MA13:</strong> Resolver e elaborar problemas que envolvam porcentagens, com base na ideia de proporcionalidade, sem necessariamente fazer uso da "regra de três".</div>
+        </div>
+
+        <footer>
+            <p>Lista de Exercícios sobre Porcentagens | Padrão BNCC (EF06MA13) | 10 Questões Originais</p>
+        </footer>
+    </div>
+</body>
+</html>

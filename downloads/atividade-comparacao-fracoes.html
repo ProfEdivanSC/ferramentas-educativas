@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>📊 Lista de Exercícios - Frações 2</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    @media print {
+      body { margin: 0.5cm; }
+      .questao { page-break-inside: avoid; }
+    }
+    
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      padding: 1cm;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      color: white;
+      border-radius: 8px;
+      border-left: 5px solid #0047a3;
+      border-right: 5px solid #0047a3;
+      box-shadow: 0 4px 6px rgba(0, 64, 128, 0.2);
+    }
+    
+    .header h1 { 
+      color: white;
+      font-size: 20px;
+      margin: 0;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .header p {
+      color: #e0f0ff;
+      font-size: 12px;
+      margin: 3px 0 0 0;
+      font-style: italic;
+    }
+    
+    .cabecalho {
+      background: white;
+      border-left: 4px solid #0066cc;
+      border-bottom: 2px solid #0066cc;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0, 102, 204, 0.1);
+    }
+    
+    .cabecalho p {
+      margin: 3px 0;
+      color: #333;
+    }
+    
+    h2 { 
+      color: #004080;
+      font-size: 13px;
+      margin: 5px 0 3px 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: linear-gradient(180deg, #004080, #0066cc);
+      border-radius: 2px;
+    }
+    
+    .questao { 
+      margin-bottom: 10px; 
+      padding: 8px; 
+      border: 1px solid #dde8f5;
+      border-left: 4px solid #0066cc;
+      border-radius: 5px;
+      background: white;
+      font-size: 13px;
+      box-shadow: 0 2px 4px rgba(0, 102, 204, 0.08);
+      transition: box-shadow 0.3s ease;
+    }
+    
+    .questao:hover {
+      box-shadow: 0 4px 8px rgba(0, 102, 204, 0.15);
+    }
+    
+    .enunciado { 
+      margin-bottom: 4px; 
+      line-height: 1.3;
+      color: #222;
+    }
+    
+    .figura { 
+      margin: 6px 0; 
+      text-align: center;
+      padding: 6px;
+      background: linear-gradient(135deg, #f0f6ff 0%, #e6f0ff 100%);
+      border-radius: 4px;
+      border: 1px solid #d0e0f5;
+    }
+    
+    .barra-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 4px 0;
+    }
+    
+    .barra {
+      width: 180px; 
+      height: 24px; 
+      border: 2px solid #004080;
+      display: flex; 
+      box-sizing: border-box;
+      margin: 3px 0;
+      border-radius: 3px;
+      box-shadow: 0 2px 4px rgba(0, 64, 128, 0.2);
+    }
+    
+    .label-barra {
+      font-size: 11px;
+      font-weight: 600;
+      margin: 2px 0;
+      color: #004080;
+    }
+    
+    .parte {
+      flex-grow: 1; 
+      border-right: 1px solid #666;
+      box-sizing: border-box;
+      position: relative;
+    }
+    
+    .parte:last-child { 
+      border-right: none; 
+    }
+    
+    .colorida { 
+      background: linear-gradient(135deg, #4da6ff 0%, #0066cc 100%);
+      border: none;
+    }
+    
+    .rectangulo-container {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 4px 0;
+      flex-wrap: wrap;
+    }
+    
+    .rect {
+      width: 120px;
+      height: 60px;
+      border: 2px solid #004080;
+      display: flex;
+      flex-wrap: wrap;
+      box-sizing: border-box;
+      border-radius: 3px;
+      box-shadow: 0 2px 4px rgba(0, 64, 128, 0.2);
+      overflow: hidden;
+    }
+    
+    .quadrado {
+      flex: 1;
+      border-right: 1px solid #999;
+      border-bottom: 1px solid #999;
+      box-sizing: border-box;
+    }
+    
+    .quadrado:last-child {
+      border-right: none;
+    }
+    
+    .preenchido {
+      background: linear-gradient(135deg, #90EE90 0%, #76D776 100%);
+      border-color: #4CAF50;
+    }
+    
+    .reta-numerica-container {
+      padding: 8px;
+      background: linear-gradient(135deg, #f0f6ff 0%, #e6f0ff 100%);
+      border: 1px solid #d0e0f5;
+      border-radius: 4px;
+      margin: 4px auto;
+      max-width: 240px;
+    }
+
+    .input-resposta {
+      width: 40px;
+      padding: 3px 5px;
+      font-size: 12px;
+      border: 1.5px solid #0066cc;
+      border-radius: 3px;
+      background-color: #f0f6ff;
+    }
+    
+    .input-resposta:focus {
+      outline: none;
+      background-color: white;
+      box-shadow: 0 0 4px #0066cc;
+    }
+    
+    .comparacao-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 5px 0;
+      font-size: 15px;
+      gap: 8px;
+    }
+    
+    .fracao-grande {
+      font-weight: bold;
+      font-size: 14px;
+      color: #004080;
+    }
+    
+    ol, ul {
+      margin: 3px 0 3px 20px;
+      padding: 0;
+    }
+    
+    li {
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+    
+    p {
+      margin: 2px 0;
+      line-height: 1.3;
+    }
+    
+    .habilidade {
+      margin-top: 4px;
+      padding: 4px 5px;
+      border-top: 2px solid #0066cc;
+      font-size: 10.5px;
+      background: linear-gradient(135deg, #f0f6ff 0%, #e6f0ff 100%);
+      border-radius: 3px;
+      border-left: 3px solid #004080;
+    }
+    
+    .codigo-habilidade {
+      font-weight: 700;
+      color: #0047a3;
+      font-size: 11px;
+    }
+    
+    .desc-habilidade {
+      margin-top: 2px;
+      color: #333;
+      line-height: 1.2;
+      font-size: 10px;
+    }
+
+    .legenda-figura {
+      font-size: 10px;
+      font-style: italic;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .dica-box {
+      background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+      border-left: 3px solid #ffc107;
+      padding: 4px 6px;
+      margin: 3px 0;
+      border-radius: 3px;
+      font-size: 11px;
+      color: #856404;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 Lista de Exercícios - Frações 2</h1>
+  <p>Cálculo de Frações em Contextos | 5º-6º ano</p>
+</div>
+
+<div class="cabecalho">
+  <p style="color: #0066cc; font-weight: 600;">⭐ Compare e ordene frações usando os conhecimentos de equivalência e representação visual.</p>
+</div>
+
+<div class="questao">
+  <h2>Questão 1</h2>
+  <p class="enunciado">
+    Ana e Bruno ganharam barras de chocolate idênticas. Ana comeu <strong>3/5</strong> de sua barra, e Bruno comeu <strong>3/8</strong> da dele. Observe as figuras:
+  </p>
+  <div class="figura">
+    <div class="barra-container">
+      <div class="label-barra">Ana: 3/5</div>
+      <div class="barra">
+        <div class="parte colorida"></div><div class="parte colorida"></div><div class="parte colorida"></div>
+        <div class="parte"></div><div class="parte"></div>
+      </div>
+      <div class="label-barra" style="margin-top: 5px;">Bruno: 3/8</div>
+      <div class="barra">
+        <div class="parte colorida"></div><div class="parte colorida"></div><div class="parte colorida"></div>
+        <div class="parte"></div><div class="parte"></div><div class="parte"></div><div class="parte"></div><div class="parte"></div>
+      </div>
+    </div>
+  </div>
+  <p>Quem comeu a maior parte do chocolate?</p>
+  <p>Resposta: <input type="text" class="input-resposta" style="width: 180px;"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA07</div>
+    <div class="desc-habilidade">Compreender, comparar e ordenar frações associadas às ideias de partes de inteiros, identificando frações equivalentes.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 2</h2>
+  <p class="enunciado">
+    Duas jarras idênticas contêm suco. A primeira tem <strong>5/6</strong> de sua capacidade, e a segunda tem <strong>7/12</strong>. Qual das jarras tem mais suco?
+  </p>
+  <div class="figura">
+    <div class="rectangulo-container">
+      <div style="text-align: center;">
+        <div class="label-barra">Jarra A: 5/6</div>
+        <div class="barra">
+          <div class="parte colorida"></div><div class="parte colorida"></div><div class="parte colorida"></div>
+          <div class="parte colorida"></div><div class="parte colorida"></div><div class="parte"></div>
+        </div>
+      </div>
+      <div style="text-align: center;">
+        <div class="label-barra">Jarra B: 7/12</div>
+        <div class="barra">
+          <div class="parte colorida"></div><div class="parte colorida"></div><div class="parte colorida"></div>
+          <div class="parte colorida"></div><div class="parte colorida"></div><div class="parte colorida"></div>
+          <div class="parte colorida"></div><div class="parte"></div><div class="parte"></div>
+          <div class="parte"></div><div class="parte"></div><div class="parte"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p>Resposta: <input type="text" class="input-resposta" style="width: 180px;"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA07</div>
+    <div class="desc-habilidade">Compreender, comparar e ordenar frações associadas às ideias de partes de inteiros, identificando frações equivalentes.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 3</h2>
+  <p class="enunciado">Compare as frações usando <strong>&lt;</strong>, <strong>&gt;</strong> ou <strong>=</strong>:</p>
+  <div class="comparacao-box">
+    <span class="fracao-grande">4/7</span> <input type="text" class="input-resposta"> <span class="fracao-grande">6/7</span>
+  </div>
+  <div class="comparacao-box">
+    <span class="fracao-grande">5/9</span> <input type="text" class="input-resposta"> <span class="fracao-grande">5/4</span>
+  </div>
+  <div class="comparacao-box">
+    <span class="fracao-grande">2/3</span> <input type="text" class="input-resposta"> <span class="fracao-grande">8/12</span>
+  </div>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA07 | EF06MA08</div>
+    <div class="desc-habilidade">Comparar e ordenar frações; reconhecer que números racionais podem estar na forma fracionária e relacioná-los a pontos na reta numérica.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 4</h2>
+  <p class="enunciado">Carlos percorreu <strong>2/5</strong> do trajeto até a escola. Flávia percorreu <strong>3/7</strong>. Quem está mais perto da escola?</p>
+  <div class="figura">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
+      <div style="text-align: center;">
+        <div class="label-barra">2/5</div>
+        <div class="barra">
+          <div class="parte colorida"></div><div class="parte colorida"></div>
+          <div class="parte"></div><div class="parte"></div><div class="parte"></div>
+        </div>
+        <p style="font-size: 11px; margin-top: 3px;">Carlos</p>
+      </div>
+      <div style="text-align: center;">
+        <div class="label-barra">3/7</div>
+        <div class="barra">
+          <div class="parte colorida"></div><div class="parte colorida"></div><div class="parte colorida"></div>
+          <div class="parte"></div><div class="parte"></div><div class="parte"></div><div class="parte"></div>
+        </div>
+        <p style="font-size: 11px; margin-top: 3px;">Flávia</p>
+      </div>
+    </div>
+  </div>
+  <p>Resposta: <input type="text" class="input-resposta" style="width: 180px;"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA07</div>
+    <div class="desc-habilidade">Compreender, comparar e ordenar frações associadas às ideias de partes de inteiros, identificando frações equivalentes.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 5</h2>
+  <p class="enunciado">
+    Observe a reta numérica. Qual fração é maior, <strong>3/4</strong> ou <strong>5/8</strong>?
+  </p>
+  <div class="figura">
+    <div class="reta-numerica-container">
+      <svg width="230" height="50" viewBox="0 0 230 50">
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <polygon points="0 0, 10 3, 0 6" fill="#004080" />
+          </marker>
+        </defs>
+        <line x1="15" y1="25" x2="220" y2="25" stroke="#004080" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <!-- Marcações principais 0 e 1 -->
+        <line x1="15" y1="18" x2="15" y2="32" stroke="#004080" stroke-width="2.5"/>
+        <text x="5" y="40" font-size="13" font-weight="bold" fill="#004080">0</text>
+        <line x1="220" y1="18" x2="220" y2="32" stroke="#004080" stroke-width="2.5"/>
+        <text x="215" y="40" font-size="13" font-weight="bold" fill="#004080">1</text>
+        
+        <!-- Divisões em oitavos -->
+        <line x1="40" y1="22" x2="40" y2="28" stroke="#0066cc" stroke-width="1"/>
+        <line x1="65" y1="22" x2="65" y2="28" stroke="#0066cc" stroke-width="1"/>
+        <line x1="90" y1="20" x2="90" y2="30" stroke="#004080" stroke-width="1.5"/>
+        <line x1="115" y1="22" x2="115" y2="28" stroke="#0066cc" stroke-width="1"/>
+        <line x1="140" y1="20" x2="140" y2="30" stroke="#004080" stroke-width="1.5"/>
+        <line x1="165" y1="22" x2="165" y2="28" stroke="#0066cc" stroke-width="1"/>
+        <line x1="190" y1="22" x2="190" y2="28" stroke="#0066cc" stroke-width="1"/>
+        
+        <!-- Pontos para 5/8 -->
+        <circle cx="140" cy="25" r="4" fill="#0066cc" stroke="#004080" stroke-width="2"/>
+        <text x="130" y="14" font-size="12" fill="#004080" font-weight="bold">5/8</text>
+        
+        <!-- Pontos para 3/4 = 6/8 -->
+        <circle cx="165" cy="25" r="4" fill="#4da6ff" stroke="#004080" stroke-width="2"/>
+        <text x="157" y="14" font-size="12" fill="#004080" font-weight="bold">3/4</text>
+      </svg>
+      <div class="legenda-figura">Reta numérica com marcações</div>
+    </div>
+  </div>
+  <p>Resposta: <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA08</div>
+    <div class="desc-habilidade">Reconhecer que números racionais positivos podem estar na forma fracionária e relacioná-los a pontos na reta numérica.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 6</h2>
+  <p class="enunciado">
+    Numa competição de receitas, a Torta de Maçã usa <strong>1/2</strong> xícara de açúcar, e o Bolo de Chocolate usa <strong>2/3</strong> de xícara. Qual receita usa mais açúcar?
+  </p>
+  <div class="figura">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
+      <div style="text-align: center;">
+        <div class="label-barra">1/2</div>
+        <div class="barra">
+          <div class="parte colorida"></div><div class="parte"></div>
+        </div>
+        <p style="font-size: 11px; margin-top: 3px;">Torta</p>
+      </div>
+      <div style="text-align: center;">
+        <div class="label-barra">2/3</div>
+        <div class="barra">
+          <div class="parte colorida"></div><div class="parte colorida"></div><div class="parte"></div>
+        </div>
+        <p style="font-size: 11px; margin-top: 3px;">Bolo</p>
+      </div>
+    </div>
+  </div>
+  <p>Resposta: <input type="text" class="input-resposta" style="width: 180px;"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA07</div>
+    <div class="desc-habilidade">Compreender, comparar e ordenar frações associadas às ideias de partes de inteiros, identificando frações equivalentes.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 7</h2>
+  <p class="enunciado">
+    Ordene as frações da menor para a maior: <strong>5/6, 2/3, 1/2</strong>
+  </p>
+  <p>Resposta: <input type="text" class="input-resposta" style="width: 200px;"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA07</div>
+    <div class="desc-habilidade">Compreender, comparar e ordenar frações associadas às ideias de partes de inteiros, identificando frações equivalentes.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 8</h2>
+  <p class="enunciado">
+    Numa padaria, a massa de pão francês cresce para <strong>3/4</strong> do seu tamanho final após 30 minutos, e cresce para <strong>4/5</strong> após 45 minutos. Em qual momento ela cresceu mais?
+  </p>
+  <p>Resposta: <input type="text" class="input-resposta" style="width: 200px;"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA07</div>
+    <div class="desc-habilidade">Compreender, comparar e ordenar frações associadas às ideias de partes de inteiros, identificando frações equivalentes.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 9</h2>
+  <p class="enunciado">
+    Pedro e Mariana estão lendo o mesmo livro. Pedro leu <strong>4/9</strong> do livro, e Mariana leu <strong>7/15</strong>. Quem leu mais?
+  </p>
+  <div class="figura">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
+      <div style="text-align: center;">
+        <div class="label-barra">4/9</div>
+        <div class="barra">
+          <div class="parte colorida"></div><div class="parte colorida"></div><div class="parte colorida"></div><div class="parte colorida"></div>
+          <div class="parte"></div><div class="parte"></div><div class="parte"></div><div class="parte"></div><div class="parte"></div>
+        </div>
+        <p style="font-size: 11px; margin-top: 3px;">Pedro</p>
+      </div>
+      <div style="text-align: center;">
+        <div class="label-barra">7/15</div>
+        <div class="barra">
+          <div class="parte colorida"></div><div class="parte colorida"></div><div class="parte colorida"></div><div class="parte colorida"></div>
+          <div class="parte colorida"></div><div class="parte colorida"></div><div class="parte colorida"></div>
+          <div class="parte"></div><div class="parte"></div><div class="parte"></div><div class="parte"></div><div class="parte"></div><div class="parte"></div><div class="parte"></div><div class="parte"></div>
+        </div>
+        <p style="font-size: 11px; margin-top: 3px;">Mariana</p>
+      </div>
+    </div>
+  </div>
+  <p>Resposta: <input type="text" class="input-resposta" style="width: 180px;"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA07</div>
+    <div class="desc-habilidade">Compreender, comparar e ordenar frações associadas às ideias de partes de inteiros, identificando frações equivalentes.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 10</h2>
+  <p class="enunciado">Dois alunos resolveram um teste. Matheus resolveu <strong>7/10</strong> das questões, e Sofia resolveu <strong>3/4</strong>. Quem resolveu mais questões?</p>
+  <p>Resposta: <input type="text" class="input-resposta" style="width: 200px;"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA07</div>
+    <div class="desc-habilidade">Compreender, comparar e ordenar frações associadas às ideias de partes de inteiros, identificando frações equivalentes.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 11</h2>
+  <p class="enunciado">
+    Em uma lanchonete, a pizza de pepperoni custa <strong>1/3</strong> a mais que a pizza de mozzarela. Se a mozzarela tem <strong>2/5</strong> de desconto, qual pizza fica mais cara depois do desconto? (Considere o valor base igual.)
+  </p>
+  <div class="dica-box">💡 Dica: Compare 1 com 2/5 de desconto.</div>
+  <p>Resposta: <input type="text" class="input-resposta" style="width: 200px;"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA07 | EF06MA09</div>
+    <div class="desc-habilidade">Comparar frações e resolver problemas que envolvam cálculo da fração de uma quantidade.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 12</h2>
+  <p class="enunciado">
+    Ordene as frações da maior para a menor: <strong>7/12, 3/5, 4/8</strong>
+  </p>
+  <p>Resposta: <input type="text" class="input-resposta" style="width: 200px;"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA07</div>
+    <div class="desc-habilidade">Compreender, comparar e ordenar frações associadas às ideias de partes de inteiros, identificando frações equivalentes.</div>
+  </div>
+</div>
+
+</body>
+</html>

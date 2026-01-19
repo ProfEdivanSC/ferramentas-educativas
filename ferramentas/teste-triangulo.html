@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Interativo de Existência de Triângulos</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --sidebar-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --c-base: #cbd5e1;
+            --c-left: #22d3ee;
+            --c-right: #f472b6;
+            --success: #4ade80;
+            --error: #f87171;
+            --warn: #facc15;
+        }
+
+        * { box-sizing: border-box; }
+
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 1.2rem;
+            border-bottom: 2px solid rgba(34, 211, 238, 0.3);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 101;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--c-left);
+            letter-spacing: 0.5px;
+            flex: 1;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-quiz {
+            padding: 10px 20px;
+            border: 2px solid var(--warn);
+            background: rgba(250, 204, 21, 0.1);
+            color: var(--warn);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .btn-quiz:hover {
+            background: rgba(250, 204, 21, 0.2);
+            transform: scale(1.05);
+        }
+
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        aside {
+            width: 300px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid rgba(255,255,255,0.1);
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.3);
+        }
+
+        h2 { margin: 0 0 0.6rem 0; font-size: 1rem; font-weight: 800; }
+        p, li { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+
+        .inputs-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .input-wrap label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            padding: 8px;
+            background: rgba(0,0,0,0.3);
+            border: 2px solid #475569;
+            border-radius: 5px;
+            color: white;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        input:focus { border-color: white; outline: none; }
+
+        .input-wrap:nth-child(1) input { border-color: var(--c-left); }
+        .input-wrap:nth-child(2) input { border-color: var(--c-right); }
+        .input-wrap:nth-child(3) input { border-color: var(--c-base); }
+
+        .examples-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .btn-example {
+            padding: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: var(--text-main);
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: 0.2s;
+        }
+        .btn-example:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: white;
+        }
+
+        .mode-section {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-toggle-mode {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid var(--c-left);
+            background: rgba(34, 211, 238, 0.1);
+            color: var(--c-left);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+        .btn-toggle-mode.active {
+            background: var(--c-left);
+            color: #0f172a;
+        }
+
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .check-item {
+            padding: 6px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 5px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            border-left: 3px solid;
+        }
+        .check-item.pass { border-left-color: var(--success); background: rgba(74, 222, 128, 0.1); }
+        .check-item.fail { border-left-color: var(--error); background: rgba(248, 113, 113, 0.1); }
+
+        main {
+            flex: 1;
+            position: relative;
+            background-image: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            overflow: visible;
+            transform: translate(-50%, -50%);
+        }
+
+        .segment {
+            position: absolute;
+            height: 12px;
+            border-radius: 6px;
+            top: -6px;
+            pointer-events: none;
+            cursor: grab;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .segment.interactive {
+            pointer-events: auto;
+            height: 16px;
+            top: -8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+            z-index: 1000 !important;
+        }
+        .segment.interactive:hover {
+            cursor: grab;
+            height: 18px;
+            top: -9px;
+            box-shadow: 0 6px 16px rgba(255,255,255,0.2);
+        }
+        .segment.interactive.dragging {
+            cursor: grabbing;
+            height: 18px;
+            top: -9px;
+            filter: brightness(1.2);
+        }
+
+        .measure-label {
+            position: absolute;
+            top: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            white-space: nowrap;
+            opacity: 0;
+            z-index: 100;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            text-shadow: 
+                -1px -1px 0 black,
+                1px -1px 0 black,
+                -1px 1px 0 black,
+                1px 1px 0 black;
+            pointer-events: none;
+        }
+
+        .seg-base {
+            background: var(--c-base);
+            z-index: 10;
+        }
+
+        .seg-left {
+            background: var(--c-left);
+            z-index: 20;
+            transform-origin: 0% 50%;
+            animation: moveLeft 6s infinite cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .seg-left.paused {
+            animation: none;
+        }
+
+        .seg-right {
+            background: var(--c-right);
+            z-index: 20;
+            transform-origin: 100% 50%;
+            animation: moveRight 6s infinite cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .seg-right.paused {
+            animation: none;
+        }
+
+        .vertex-point {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            z-index: 30;
+            margin-left: -8px;
+            margin-top: -8px;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 0 0 2px black;
+            pointer-events: none;
+        }
+
+        .vertex-letter {
+            position: absolute;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: white;
+            text-shadow: 
+                -2px -2px 0 black,
+                2px -2px 0 black,
+                -2px 2px 0 black,
+                2px 2px 0 black,
+                -2px 0 0 black,
+                2px 0 0 black,
+                0 -2px 0 black,
+                0 2px 0 black;
+            pointer-events: none;
+        }
+
+        .vertex-group {
+            position: absolute;
+            width: 0;
+            height: 0;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        .vertex-c-group {
+            position: absolute;
+            width: 0;
+            height: 0;
+            z-index: 40;
+            opacity: 0;
+            animation: fadeSync 6s infinite;
+            pointer-events: none;
+        }
+        .vertex-c-group.paused {
+            animation: none;
+            opacity: 0;
+        }
+
+        .angle-sector {
+            position: absolute;
+            opacity: 0;
+            z-index: 25;
+            pointer-events: none;
+            transform-origin: center;
+        }
+        .angle-sector.sync-visible {
+            animation: fadeSync 6s infinite;
+        }
+
+        .angle-value-text {
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 4px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+            z-index: 100;
+            opacity: 0;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            text-shadow: 
+                -1px -1px 0 black,
+                1px -1px 0 black,
+                -1px 1px 0 black,
+                1px 1px 0 black;
+            pointer-events: none;
+        }
+        .angle-value-text.sync-visible {
+            animation: fadeSync 6s infinite;
+        }
+
+        .sync-text {
+            animation: fadeSync 6s infinite;
+        }
+        .sync-text.paused {
+            animation: none;
+            opacity: 0;
+        }
+
+        @keyframes moveLeft {
+            0% { transform: rotate(-180deg); }
+            16% { transform: rotate(var(--ang-l)); }
+            66% { transform: rotate(var(--ang-l)); }
+            83% { transform: rotate(-180deg); }
+            100% { transform: rotate(-180deg); }
+        }
+        @keyframes moveRight {
+            0% { transform: rotate(180deg); }
+            16% { transform: rotate(var(--ang-r)); }
+            66% { transform: rotate(var(--ang-r)); }
+            83% { transform: rotate(180deg); }
+            100% { transform: rotate(180deg); }
+        }
+        @keyframes fadeSync {
+            0%, 15% { opacity: 0; }
+            16% { opacity: 1; }
+            66% { opacity: 1; }
+            67%, 100% { opacity: 0; }
+        }
+
+        .angle-display {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 16px 20px;
+            border-radius: 10px;
+            border: 2px solid var(--c-left);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            z-index: 50;
+            display: none;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+            pointer-events: none;
+        }
+        .angle-display.active {
+            display: block;
+        }
+
+        .angle-item {
+            margin: 6px 0;
+        }
+        .angle-label-display {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .angle-value {
+            color: var(--c-left);
+            font-weight: 700;
+        }
+
+        .help-text {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            z-index: 50;
+            display: none;
+            max-width: 200px;
+            pointer-events: none;
+        }
+        .help-text.active {
+            display: block;
+        }
+
+        .classification {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(0,0,0,0.6);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            z-index: 50;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            pointer-events: none;
+        }
+
+        .classification h3 {
+            margin: 0 0 0.8rem 0;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .class-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.8rem;
+            gap: 1rem;
+        }
+        .class-row:last-child { margin-bottom: 0; }
+
+        .class-label { color: var(--text-muted); }
+        .class-value {
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+            font-size: 0.75rem;
+            color: var(--text-main);
+        }
+
+        /* --- MODAL QUIZ --- */
+        .modal-quiz {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-quiz.active {
+            display: flex;
+        }
+
+        .quiz-container {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid var(--c-left);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(34, 211, 238, 0.3);
+            padding-bottom: 1rem;
+        }
+
+        .quiz-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--c-left);
+        }
+
+        .quiz-score {
+            background: rgba(34, 211, 238, 0.2);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            color: var(--c-left);
+        }
+
+        .close-quiz {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--c-left);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .close-quiz:hover {
+            color: var(--warn);
+            transform: scale(1.2);
+        }
+
+        .question-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .question-number {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-btn {
+            padding: 12px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: var(--text-main);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--c-left);
+        }
+
+        .option-btn.correct {
+            background: rgba(74, 222, 128, 0.2);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .option-btn.incorrect {
+            background: rgba(248, 113, 113, 0.2);
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .quiz-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-next {
+            padding: 12px 30px;
+            border: 2px solid var(--c-left);
+            background: rgba(34, 211, 238, 0.1);
+            color: var(--c-left);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .btn-next:hover:not(:disabled) {
+            background: rgba(34, 211, 238, 0.2);
+        }
+        .btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-finish {
+            padding: 12px 30px;
+            border: 2px solid var(--warn);
+            background: rgba(250, 204, 21, 0.1);
+            color: var(--warn);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .btn-finish:hover {
+            background: rgba(250, 204, 21, 0.2);
+        }
+
+        .results-screen {
+            text-align: center;
+        }
+
+        .results-screen h3 {
+            font-size: 1.3rem;
+            color: var(--warn);
+            margin-bottom: 1rem;
+        }
+
+        .final-score {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--c-left);
+            margin: 1rem 0;
+        }
+
+        .score-message {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f0f0f0;
+            color: #666;
+            font-size: 0.85em;
+            border-top: 1px solid #ddd;
+            flex-shrink: 0;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎓 Teste Interativo de Existência de Triângulos</h1>
+        <div class="header-buttons">
+            <button class="btn-quiz" onclick="openQuiz()">🎮 Quiz</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside>
+            <div class="inputs-section">
+                <h2>Medidas dos Lados</h2>
+                <div class="input-wrap">
+                    <label style="color:var(--c-left)">a</label>
+                    <input type="number" id="in1" value="6" onkeypress="enterKey(event)">
+                </div>
+                <div class="input-wrap">
+                    <label style="color:var(--c-right)">b</label>
+                    <input type="number" id="in2" value="8" onkeypress="enterKey(event)">
+                </div>
+                <div class="input-wrap">
+                    <label style="color:var(--c-base)">c</label>
+                    <input type="number" id="in3" value="10" onkeypress="enterKey(event)">
+                </div>
+            </div>
+
+            <div class="examples-section">
+                <button class="btn-example" onclick="setExample(5,5,5)">📐 Equilátero</button>
+                <button class="btn-example" onclick="setExample(3,4,5)">⚡ Pitagórico</button>
+                <button class="btn-example" onclick="setExample(3,4,10)">❌ Impossível</button>
+                <button class="btn-example" onclick="setExample(3,4,7)">〰️ Degenerado</button>
+            </div>
+
+            <div class="mode-section">
+                <button class="btn-toggle-mode" id="btnMode" onclick="toggleMode()">🎮 Manipular</button>
+            </div>
+
+            <div>
+                <h2>Desigualdades</h2>
+                <div id="checklist" class="checklist"></div>
+            </div>
+        </aside>
+
+        <main id="viewport">
+            <div id="stage" class="stage"></div>
+            
+            <div class="classification">
+                <h3>📊 Classificação</h3>
+                <div class="class-row">
+                    <span class="class-label">Ângulos:</span>
+                    <span class="class-value" id="classAngles">-</span>
+                </div>
+                <div class="class-row">
+                    <span class="class-label">Lados:</span>
+                    <span class="class-value" id="classSides">-</span>
+                </div>
+            </div>
+
+            <div id="angleDisplay" class="angle-display">
+                <div class="angle-item">
+                    <span class="angle-label-display">Ângulo A:</span>
+                    <span class="angle-value" id="angLeft">0°</span>
+                </div>
+                <div class="angle-item">
+                    <span class="angle-label-display">Ângulo B:</span>
+                    <span class="angle-value" id="angRight">0°</span>
+                </div>
+            </div>
+            <div id="helpText" class="help-text">
+                Arraste os lados coloridos para manipular os ângulos!
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL QUIZ -->
+    <div id="quizModal" class="modal-quiz">
+        <div class="quiz-container">
+            <button class="close-quiz" onclick="closeQuiz()">✕</button>
+            <div class="quiz-header">
+                <h2>🎮 Quiz Gamificado</h2>
+                <div class="quiz-score">
+                    <span id="quizScore">0</span> / <span id="quizTotal">0</span>
+                </div>
+            </div>
+            <div id="quizContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Edivan Sousa Cardoso. Todos os direitos reservados.<br>
+        Proibida reprodução, distribuição ou cópia sem autorização prévia.<br>
+        <small>Para autorização ou dúvidas: <a href="mailto:edywansk@hotmail.com">edywansk@hotmail.com</a></small>
+    </footer>
+
+    <script>
+        // --- QUIZ DATA ---
+        const quizQuestions = [
+            {
+                question: "Qual é a condição principal para que três segmentos formem um triângulo?",
+                options: [
+                    "A soma de dois lados deve ser maior que o terceiro",
+                    "A soma de dois lados deve ser menor que o terceiro",
+                    "Os três lados devem ser iguais",
+                    "Um lado deve ser a média dos outros dois"
+                ],
+                correct: 0
+            },
+            {
+                question: "Os segmentos 3, 4 e 5 formam um triângulo?",
+                options: [
+                    "Não, pois 3 + 4 não é maior que 5",
+                    "Sim, e é um triângulo retângulo (3-4-5)",
+                    "Não, um triângulo precisa de ângulos",
+                    "Sim, mas apenas como triângulo obtusângulo"
+                ],
+                correct: 1
+            },
+            {
+                question: "Qual é a classificação do triângulo 5, 5, 5?",
+                options: [
+                    "Escaleno",
+                    "Isósceles",
+                    "Equilátero",
+                    "Degenerado"
+                ],
+                correct: 2
+            },
+            {
+                question: "Um triângulo com ângulo de 90° é chamado:",
+                options: [
+                    "Acutângulo",
+                    "Obtusângulo",
+                    "Retângulo",
+                    "Perfeito"
+                ],
+                correct: 2
+            },
+            {
+                question: "Os segmentos 2, 3 e 6 formam um triângulo?",
+                options: [
+                    "Sim, é um triângulo válido",
+                    "Não, pois 2 + 3 = 5 que é menor que 6",
+                    "Sim, é um triângulo retângulo",
+                    "Não, pois 2 + 6 não é menor que 3"
+                ],
+                correct: 1
+            },
+            {
+                question: "Qual é a desigualdade triangular correta?",
+                options: [
+                    "a > b + c",
+                    "a + b > c",
+                    "a + b = c",
+                    "a - b > c"
+                ],
+                correct: 1
+            },
+            {
+                question: "Um triângulo com todos os ângulos menores que 90° é:",
+                options: [
+                    "Retângulo",
+                    "Obtusângulo",
+                    "Acutângulo",
+                    "Degenerado"
+                ],
+                correct: 2
+            },
+            {
+                question: "Os segmentos 3, 4 e 7 formam um triângulo?",
+                options: [
+                    "Sim, é um triângulo válido",
+                    "Não, pois 3 + 4 = 7, formando uma reta (degenerado)",
+                    "Sim, é um triângulo obtusângulo",
+                    "Não, por razões de proporcionalidade"
+                ],
+                correct: 1
+            },
+            {
+                question: "Um triângulo com um ângulo de exatamente 90° é chamado:",
+                options: [
+                    "Acutângulo",
+                    "Retângulo",
+                    "Obtusângulo",
+                    "Equilátero"
+                ],
+                correct: 1
+            },
+            {
+                question: "Qual combinação de lados NÃO forma um triângulo válido?",
+                options: [
+                    "5, 5, 8",
+                    "4, 5, 6",
+                    "10, 2, 3",
+                    "6, 8, 10"
+                ],
+                correct: 2
+            }
+        ];
+
+        let quizState = {
+            currentQuestion: 0,
+            score: 0,
+            answered: [],
+            finished: false
+        };
+
+        const stage = document.getElementById('stage');
+        const checklist = document.getElementById('checklist');
+        const btnMode = document.getElementById('btnMode');
+        const angleDisplay = document.getElementById('angleDisplay');
+        const helpText = document.getElementById('helpText');
+        const classAngles = document.getElementById('classAngles');
+        const classSides = document.getElementById('classSides');
+
+        let interactiveMode = false;
+        let segments = { left: null, right: null };
+        let angles = { left: 0, right: 0 };
+        let triangleExists = false;
+        let targetAngles = { left: 0, right: 0 };
+
+        function formatNumber(num) {
+            return Number.isInteger(num) ? Math.round(num).toString() : num.toFixed(1);
+        }
+
+        window.addEventListener('resize', update);
+
+        function enterKey(e) {
+            if (e.key === 'Enter') update();
+        }
+
+        function setExample(a, b, c) {
+            document.getElementById('in1').value = a;
+            document.getElementById('in2').value = b;
+            document.getElementById('in3').value = c;
+            update();
+        }
+
+        function toggleMode() {
+            interactiveMode = !interactiveMode;
+            btnMode.classList.toggle('active');
+            angleDisplay.classList.toggle('active');
+            helpText.classList.toggle('active');
+
+            if (interactiveMode) {
+                if (segments.left) segments.left.classList.add('paused');
+                if (segments.right) segments.right.classList.add('paused');
+
+                document.querySelectorAll('.segment.seg-left, .segment.seg-right')
+                    .forEach(seg => seg.classList.add('interactive'));
+                    
+                document.querySelectorAll('.angle-sector').forEach(s => s.classList.remove('sync-visible'));
+                document.querySelectorAll('.angle-value-text').forEach(t => t.classList.remove('sync-visible'));
+            } else {
+                if (segments.left) segments.left.classList.remove('paused');
+                if (segments.right) segments.right.classList.remove('paused');
+
+                document.querySelectorAll('.segment.seg-left, .segment.seg-right')
+                    .forEach(seg => seg.classList.remove('interactive'));
+                    
+                if (triangleExists) {
+                    document.querySelectorAll('.angle-sector').forEach(s => s.classList.add('sync-visible'));
+                    document.querySelectorAll('.angle-value-text').forEach(t => t.classList.add('sync-visible'));
+                }
+            }
+        }
+
+        function createAngleSectorRotated(cx, cy, startAngleDeg, endAngleDeg, color, radius = 40, rotationDeg = 0) {
+            const startAngle = (startAngleDeg * Math.PI) / 180;
+            const endAngle = (endAngleDeg * Math.PI) / 180;
+
+            const x1 = radius * Math.cos(startAngle);
+            const y1 = radius * Math.sin(startAngle);
+            const x2 = radius * Math.cos(endAngle);
+            const y2 = radius * Math.sin(endAngle);
+
+            const largeArc = Math.abs(endAngleDeg - startAngleDeg) > 180 ? 1 : 0;
+            const sweep = endAngleDeg > startAngleDeg ? 1 : 0;
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', radius * 2 + 15);
+            svg.setAttribute('height', radius * 2 + 15);
+            svg.setAttribute('viewBox', `-${radius + 7} -${radius + 7} ${radius * 2 + 15} ${radius * 2 + 15}`);
+            svg.classList.add('angle-sector', 'sync-visible');
+            svg.style.position = 'absolute';
+            svg.style.left = (cx - radius - 7) + 'px';
+            svg.style.top = (cy - radius - 7) + 'px';
+            svg.style.transform = `rotate(${rotationDeg}deg)`;
+            svg.style.transformOrigin = `${radius + 7}px ${radius + 7}px`;
+
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            const d = `M 0 0 L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} ${sweep} ${x2} ${y2} Z`;
+            path.setAttribute('d', d);
+            path.setAttribute('fill', color);
+            path.setAttribute('fill-opacity', '0.7');
+            path.setAttribute('stroke', color);
+            path.setAttribute('stroke-width', '2.5');
+
+            svg.appendChild(path);
+            return svg;
+        }
+
+        function update() {
+            const v1 = parseFloat(document.getElementById('in1').value);
+            const v2 = parseFloat(document.getElementById('in2').value);
+            const v3 = parseFloat(document.getElementById('in3').value);
+
+            if ([v1, v2, v3].some(x => isNaN(x) || x <= 0)) {
+                stage.innerHTML = '';
+                checklist.innerHTML = '<div class="check-item fail">Valores inválidos</div>';
+                classAngles.innerText = '-';
+                classSides.innerText = '-';
+                return;
+            }
+
+            let htmlCheck = '';
+            const checkRule = (main, other1, other2) => {
+                const sum = other1 + other2;
+                const pass = main < sum;
+                const icon = pass ? '✔' : '✖';
+                const cls = pass ? 'pass' : 'fail';
+                return `<div class="check-item ${cls}">
+                    <span>${formatNumber(main)} < ${formatNumber(other1)} + ${formatNumber(other2)}</span> <strong>${icon}</strong>
+                </div>`;
+            };
+
+            htmlCheck += checkRule(v1, v2, v3);
+            htmlCheck += checkRule(v2, v1, v3);
+            htmlCheck += checkRule(v3, v1, v2);
+            checklist.innerHTML = htmlCheck;
+
+            let allSides = [
+                { val: v1, label: 'a', color: 'var(--c-left)' },
+                { val: v2, label: 'b', color: 'var(--c-right)' },
+                { val: v3, label: 'c', color: 'var(--c-base)' }
+            ];
+
+            let sorted = [...allSides].sort((a, b) => a.val - b.val);
+            const sSmall = sorted[0];
+            const sMed = sorted[1];
+            const sBase = sorted[2];
+
+            triangleExists = (sSmall.val + sMed.val) > sBase.val;
+
+            let angLeftDeg = 0, angRightDeg = 0, height = 0;
+            let angAtA = 0, angAtB = 0, angAtC = 0;
+
+            if (triangleExists) {
+                const numL = Math.pow(sBase.val, 2) + Math.pow(sMed.val, 2) - Math.pow(sSmall.val, 2);
+                const denL = 2 * sBase.val * sMed.val;
+                const radL = Math.acos(Math.max(-1, Math.min(1, numL / denL)));
+                angLeftDeg = -(radL * 180 / Math.PI);
+
+                const numR = Math.pow(sBase.val, 2) + Math.pow(sSmall.val, 2) - Math.pow(sMed.val, 2);
+                const denR = 2 * sBase.val * sSmall.val;
+                const radR = Math.acos(Math.max(-1, Math.min(1, numR / denR)));
+                angRightDeg = (radR * 180 / Math.PI);
+
+                angAtA = Math.abs(angLeftDeg);
+                angAtB = Math.abs(angRightDeg);
+                angAtC = 180 - angAtA - angAtB;
+
+                height = sMed.val * Math.sin(radL);
+            }
+
+            targetAngles = { left: angLeftDeg, right: angRightDeg };
+
+            let classSidesText = '';
+            if (v1 === v2 && v2 === v3) classSidesText = 'Equilátero';
+            else if (v1 === v2 || v2 === v3 || v1 === v3) classSidesText = 'Isósceles';
+            else classSidesText = 'Escaleno';
+
+            let classAnglesText = '-';
+            if (triangleExists) {
+                if (angAtC > 90.5) classAnglesText = 'Obtusângulo';
+                else if (Math.abs(angAtC - 90) < 1) classAnglesText = 'Retângulo';
+                else classAnglesText = 'Acutângulo';
+            }
+
+            classAngles.innerText = classAnglesText;
+            classSides.innerText = classSidesText;
+
+            const viewport = document.getElementById('viewport');
+            const viewW = viewport.clientWidth - 120;
+            const viewH = viewport.clientHeight - 120;
+            
+            let scale = 1;
+            const minSize = Math.min(v1, v2, v3);
+            
+            if (triangleExists) {
+                const numL = Math.pow(sBase.val, 2) + Math.pow(sMed.val, 2) - Math.pow(sSmall.val, 2);
+                const denL = 2 * sBase.val * sMed.val;
+                const radL = Math.acos(numL / denL);
+                height = sMed.val * Math.sin(radL);
+
+                const totalHeight = height + 60;
+                const totalWidth = sBase.val + 30;
+                
+                const scaleW = viewW / totalWidth;
+                const scaleH = viewH / totalHeight;
+                scale = Math.min(scaleW, scaleH);
+                
+                if (minSize * scale < 250) {
+                    scale = 250 / minSize;
+                }
+                
+                if (minSize * scale > 800) {
+                    scale = 800 / minSize;
+                }
+                
+                const pxBase = sBase.val * scale;
+                const pxHeight = height * scale;
+                if (pxBase + 30 > viewW || pxHeight + 60 > viewH) {
+                    const emergencyScale1 = (viewW - 30) / sBase.val;
+                    const emergencyScale2 = (viewH - 60) / (height || 1);
+                    scale = Math.min(emergencyScale1, emergencyScale2);
+                }
+            } else {
+                scale = Math.max(100 / minSize, 0.8);
+            }
+
+            const pxBase = sBase.val * scale;
+            const pxLeft = sMed.val * scale;
+            const pxRight = sSmall.val * scale;
+
+            stage.innerHTML = '';
+            angles = { left: 0, right: 0 };
+
+            const numL = Math.pow(sBase.val, 2) + Math.pow(sMed.val, 2) - Math.pow(sSmall.val, 2);
+            const denL = 2 * sBase.val * sMed.val;
+            const radL = Math.acos(numL / denL);
+            const triangleHeight = sMed.val * Math.sin(radL) * scale;
+            const verticalOffset = triangleHeight / 2;
+
+            const xStart = -pxBase / 2;
+            const xEnd = pxBase / 2;
+            const yBase = verticalOffset;
+
+            const elBase = document.createElement('div');
+            elBase.className = 'segment seg-base';
+            elBase.style.width = pxBase + 'px';
+            elBase.style.left = xStart + 'px';
+            elBase.style.top = yBase + 'px';
+            elBase.style.backgroundColor = 'var(--c-base)';
+
+            if (triangleExists) {
+                const lblBase = document.createElement('div');
+                lblBase.className = 'measure-label sync-text';
+                lblBase.innerText = formatNumber(sBase.val);
+                lblBase.style.left = '50%';
+                lblBase.style.transform = 'translateX(-50%)';
+                elBase.appendChild(lblBase);
+            }
+
+            stage.appendChild(elBase);
+
+            const elLeft = document.createElement('div');
+            elLeft.className = 'segment seg-left';
+            elLeft.style.width = pxLeft + 'px';
+            elLeft.style.left = xStart + 'px';
+            elLeft.style.top = yBase + 'px';
+            elLeft.style.backgroundColor = 'var(--c-left)';
+
+            if (triangleExists) {
+                const lblLeft = document.createElement('div');
+                lblLeft.className = 'measure-label sync-text';
+                lblLeft.innerText = formatNumber(sMed.val);
+                elLeft.appendChild(lblLeft);
+            }
+
+            elLeft.style.setProperty('--ang-l', angLeftDeg + 'deg');
+            if (interactiveMode) {
+                elLeft.classList.add('paused', 'interactive');
+                elLeft.style.transform = `rotate(${angles.left}deg)`;
+                setupDrag(elLeft, 'left', pxLeft);
+            }
+            segments.left = elLeft;
+            stage.appendChild(elLeft);
+
+            const elRight = document.createElement('div');
+            elRight.className = 'segment seg-right';
+            elRight.style.width = pxRight + 'px';
+            elRight.style.left = (xEnd - pxRight) + 'px';
+            elRight.style.top = yBase + 'px';
+            elRight.style.backgroundColor = 'var(--c-right)';
+
+            if (triangleExists) {
+                const lblRight = document.createElement('div');
+                lblRight.className = 'measure-label sync-text';
+                lblRight.innerText = formatNumber(sSmall.val);
+                elRight.appendChild(lblRight);
+            }
+
+            elRight.style.setProperty('--ang-r', angRightDeg + 'deg');
+            if (interactiveMode) {
+                elRight.classList.add('paused', 'interactive');
+                elRight.style.transform = `rotate(${angles.right}deg)`;
+                setupDrag(elRight, 'right', pxRight);
+            }
+            segments.right = elRight;
+            stage.appendChild(elRight);
+
+            const vA = createVertex(xStart, yBase, 'A', false);
+            stage.appendChild(vA);
+            
+            const vB = createVertex(xEnd, yBase, 'B', false);
+            stage.appendChild(vB);
+
+            if (triangleExists) {
+                const radius = 45;
+                
+                const tipX = xStart + (pxLeft * Math.cos(radL));
+                const tipY = yBase - (pxLeft * Math.sin(radL));
+
+                const sectorA = createAngleSectorRotated(xStart, yBase, 0, angAtA, '#00FFFF', radius, -angAtA);
+                stage.appendChild(sectorA);
+
+                const txtA = document.createElement('div');
+                txtA.className = 'angle-value-text sync-visible';
+                txtA.innerText = angAtA.toFixed(1) + '°';
+                txtA.style.left = (xStart + 50) + 'px';
+                txtA.style.top = (yBase + 20) + 'px';
+                txtA.style.color = 'white';
+                stage.appendChild(txtA);
+
+                const sectorB = createAngleSectorRotated(xEnd, yBase, 180 - angAtB, 180, '#FF1493', radius, angAtB);
+                stage.appendChild(sectorB);
+
+                const txtB = document.createElement('div');
+                txtB.className = 'angle-value-text sync-visible';
+                txtB.innerText = angAtB.toFixed(1) + '°';
+                txtB.style.left = (xEnd - 70) + 'px';
+                txtB.style.top = (yBase + 20) + 'px';
+                txtB.style.color = 'white';
+                stage.appendChild(txtB);
+
+                const angleStartC = 180 + angLeftDeg;
+                const angleEndC = angleStartC + angAtC;
+                
+                const sectorC = createAngleSectorRotated(tipX, tipY, angleStartC, angleEndC, '#FFD700', radius, -angAtC);
+                stage.appendChild(sectorC);
+
+                const txtC = document.createElement('div');
+                txtC.className = 'angle-value-text sync-visible';
+                txtC.innerText = angAtC.toFixed(1) + '°';
+                txtC.style.left = (tipX - 20) + 'px';
+                txtC.style.top = (tipY - 50) + 'px';
+                txtC.style.color = 'white';
+                stage.appendChild(txtC);
+
+                const vC = createVertex(tipX, tipY, 'C', true);
+                stage.appendChild(vC);
+            }
+        }
+
+        function createVertex(x, y, letter, isTop = false) {
+            const group = document.createElement('div');
+            group.className = isTop ? 'vertex-c-group' : 'vertex-group';
+            group.style.left = x + 'px';
+            group.style.top = y + 'px';
+
+            const pt = document.createElement('div');
+            pt.className = 'vertex-point';
+
+            const txt = document.createElement('div');
+            txt.className = 'vertex-letter';
+            txt.innerText = letter;
+            
+            if (letter === 'A') {
+                txt.style.left = '-40px';
+                txt.style.top = '20px';
+            } else if (letter === 'B') {
+                txt.style.left = '20px';
+                txt.style.top = '20px';
+            } else if (letter === 'C') {
+                txt.style.left = '-15px';
+                txt.style.top = '-35px';
+            }
+
+            group.appendChild(pt);
+            group.appendChild(txt);
+            return group;
+        }
+
+        function setupDrag(element, side, width) {
+            let startX, startAngle, isDragging = false;
+
+            element.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startX = e.clientX;
+                startAngle = angles[side];
+                element.classList.add('dragging');
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging || startX === undefined) return;
+
+                const deltaX = e.clientX - startX;
+                const deltaAngle = deltaX * 0.5;
+                angles[side] = startAngle + deltaAngle;
+
+                if (angles[side] > 180) angles[side] -= 360;
+                if (angles[side] < -180) angles[side] += 360;
+
+                element.style.transform = `rotate(${angles[side]}deg)`;
+
+                document.getElementById('angLeft').innerText = angles.left.toFixed(1) + '°';
+                document.getElementById('angRight').innerText = angles.right.toFixed(1) + '°';
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+                startX = undefined;
+                element.classList.remove('dragging');
+            });
+
+            document.addEventListener('mouseleave', () => {
+                isDragging = false;
+                startX = undefined;
+                element.classList.remove('dragging');
+            });
+        }
+
+        // --- QUIZ FUNCTIONS ---
+        function openQuiz() {
+            quizState = {
+                currentQuestion: 0,
+                score: 0,
+                answered: [],
+                finished: false
+            };
+            document.getElementById('quizModal').classList.add('active');
+            document.getElementById('quizTotal').innerText = quizQuestions.length;
+            renderQuestion();
+        }
+
+        function closeQuiz() {
+            document.getElementById('quizModal').classList.remove('active');
+        }
+
+        function renderQuestion() {
+            const content = document.getElementById('quizContent');
+            const current = quizQuestions[quizState.currentQuestion];
+
+            if (quizState.finished) {
+                const percentage = Math.round((quizState.score / quizQuestions.length) * 100);
+                let message = '';
+                if (percentage === 100) {
+                    message = '🏆 PERFEITO! Você é um especialista em triângulos!';
+                } else if (percentage >= 80) {
+                    message = '🎉 Excelente! Você domina muito bem o assunto!';
+                } else if (percentage >= 60) {
+                    message = '👍 Bom! Continue estudando para melhorar!';
+                } else if (percentage >= 40) {
+                    message = '📚 Estude um pouco mais para consolidar o conhecimento!';
+                } else {
+                    message = '💪 Revise os conceitos básicos de triângulos!';
+                }
+
+                content.innerHTML = `
+                    <div class="results-screen">
+                        <h3>Quiz Finalizado!</h3>
+                        <div class="final-score">${quizState.score}/${quizQuestions.length}</div>
+                        <div class="final-score" style="font-size: 2rem; color: var(--warn);">${percentage}%</div>
+                        <div class="score-message">${message}</div>
+                        <div class="quiz-buttons">
+                            <button class="btn-finish" onclick="openQuiz()">🔄 Tentar Novamente</button>
+                            <button class="btn-finish" onclick="closeQuiz()">✕ Fechar</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <div class="question-container">
+                    <div class="question-number">Pergunta ${quizState.currentQuestion + 1} de ${quizQuestions.length}</div>
+                    <div class="question-text">${current.question}</div>
+                    <div class="options">
+            `;
+
+            current.options.forEach((option, index) => {
+                html += `<button class="option-btn" onclick="answerQuestion(${index})">${String.fromCharCode(65 + index)}) ${option}</button>`;
+            });
+
+            html += `</div></div>`;
+            content.innerHTML = html;
+
+            document.getElementById('quizScore').innerText = quizState.score;
+        }
+
+        function answerQuestion(index) {
+            const current = quizQuestions[quizState.currentQuestion];
+            const isCorrect = index === current.correct;
+
+            quizState.answered[quizState.currentQuestion] = index;
+            if (isCorrect) {
+                quizState.score++;
+            }
+
+            // Show feedback
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === current.correct) {
+                    btn.classList.add('correct');
+                } else if (i === index && !isCorrect) {
+                    btn.classList.add('incorrect');
+                }
+            });
+
+            // Show next button
+            setTimeout(() => {
+                const content = document.getElementById('quizContent');
+                let nextBtn = ``;
+                if (quizState.currentQuestion < quizQuestions.length - 1) {
+                    nextBtn = `<div class="quiz-buttons"><button class="btn-next" onclick="nextQuestion()">Próxima Pergunta →</button></div>`;
+                } else {
+                    nextBtn = `<div class="quiz-buttons"><button class="btn-finish" onclick="finishQuiz()">Finalizar Quiz 🏆</button></div>`;
+                }
+                content.innerHTML += nextBtn;
+            }, 500);
+        }
+
+        function nextQuestion() {
+            quizState.currentQuestion++;
+            renderQuestion();
+        }
+
+        function finishQuiz() {
+            quizState.finished = true;
+            renderQuestion();
+        }
+
+        update();
+    </script>
+</body>
+</html>

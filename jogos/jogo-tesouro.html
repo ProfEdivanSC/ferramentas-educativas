@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jogo de Caça ao Tesouro 2D/3D</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px;
+      transition: background 0.3s ease;
+      overflow-x: hidden;
+    }
+    body.dark {
+      background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #16213e 100%);
+    }
+    .container {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+      border-radius: 30px;
+      box-shadow: 0 40px 100px rgba(102, 126, 234, 0.4);
+      max-width: 1400px;
+      width: 100%;
+      padding: 40px;
+      transition: all 0.3s ease;
+    }
+    body.dark .container {
+      background: linear-gradient(135deg, #0b1020 0%, #151a30 100%);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+    }
+    h1 {
+      text-align: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #555;
+      margin-bottom: 35px;
+      font-size: 1.15rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    body.dark .subtitle { color: #aaa; }
+
+    .start-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 35px;
+      animation: fadeIn 0.5s ease-in;
+    }
+    .start-screen.hidden { display: none; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .start-text {
+      font-size: 1.15rem;
+      color: #333;
+      max-width: 750px;
+      line-height: 1.9;
+      transition: color 0.3s ease;
+    }
+    body.dark .start-text { color: #ddd; }
+    .start-text p { margin-bottom: 16px; }
+    .start-text strong { color: #764ba2; font-weight: 700; }
+
+    .btn-start {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 18px;
+      padding: 20px 70px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 35px rgba(102, 126, 234, 0.5);
+      touch-action: manipulation;
+    }
+    .btn-start:hover, .btn-start:active {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 50px rgba(102, 126, 234, 0.7);
+    }
+
+    .game-screen { display: none; }
+    .game-screen.active {
+      display: block;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    .top-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .info-box {
+      background: linear-gradient(135deg, #f5f7ff 0%, #ffffff 100%);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      border: 2px solid #e8ecff;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.08);
+    }
+    body.dark .info-box {
+      background: linear-gradient(135deg, #151a30 0%, #1e2440 100%);
+      border-color: #2f3b80;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    .info-box:hover {
+      border-color: #667eea;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+      transform: translateY(-2px);
+    }
+    .info-box.score {
+      background: linear-gradient(135deg, #fff9e6 0%, #ffeb99 100%);
+      border: 2px solid #ffd700;
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.25);
+    }
+    body.dark .info-box.score {
+      background: linear-gradient(135deg, #3d3a1a 0%, #4a4620 100%);
+      border: 2px solid #ffd700;
+    }
+    .info-label {
+      font-size: 0.8rem;
+      color: #999;
+      margin-bottom: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.3s ease;
+    }
+    body.dark .info-label { color: #888; }
+    .info-value {
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .info-box.score .info-value {
+      font-size: 2.4rem;
+      background: linear-gradient(135deg, #ff6b00 0%, #ff9800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .coins-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #FFD700;
+    }
+
+    .group-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 25px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      font-weight: 700;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      touch-action: manipulation;
+    }
+    body.dark .btn {
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+    }
+    body.dark .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .btn-primary:hover, .btn-primary:active {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+    .btn-primary.active {
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+      transform: scale(1.05);
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+      color: #fff;
+    }
+    body.dark .btn-danger {
+      background: linear-gradient(135deg, #ef4444 0%, #f97373 100%);
+    }
+    .btn-danger:hover, .btn-danger:active {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 82, 82, 0.4);
+    }
+
+    .main-area {
+      display: flex;
+      gap: 24px;
+      flex-direction: row;
+    }
+
+    .canvas-wrapper {
+      flex: 1;
+      border-radius: 24px;
+      border: 3px solid #667eea;
+      box-shadow: 0 15px 50px rgba(102, 126, 234, 0.25);
+      background: #1a1a3e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 600px;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #gameCanvas {
+      display: block;
+      cursor: pointer;
+      max-width: 100%;
+      height: auto;
+      touch-action: none;
+    }
+
+    #threeContainer {
+      width: 100%;
+      height: 600px;
+      position: relative;
+      background: #111;
+      touch-action: none;
+    }
+
+    /* Controles de câmera 3D - FORA DA ÁREA DO CANVAS */
+    .camera-controls {
+      position: relative;
+      bottom: auto;
+      right: auto;
+      z-index: 10;
+      display: none;
+      margin-top: 20px;
+    }
+    .camera-controls.active { display: block; }
+
+    .dpad-container {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      border: 2px solid #34d399;
+    }
+    .dpad-title {
+      color: #34d399;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: 55px 55px 55px;
+      grid-template-rows: 55px 55px 55px;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+    .dpad-btn {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 15px rgba(52, 211, 153, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .dpad-btn:hover, .dpad-btn:active {
+      background: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(52, 211, 153, 0.6);
+    }
+    .dpad-btn:active { transform: scale(0.92); }
+    .dpad-btn.disabled { opacity: 0; pointer-events: none; }
+
+    .dpad-up { grid-column: 2; grid-row: 1; }
+    .dpad-left { grid-column: 1; grid-row: 2; }
+    .dpad-center {
+      grid-column: 2; grid-row: 2;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      font-size: 1rem;
+    }
+    .dpad-right { grid-column: 3; grid-row: 2; }
+    .dpad-down { grid-column: 2; grid-row: 3; }
+
+    .camera-info {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      border: 1px solid #34d399;
+    }
+    .camera-param {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    .camera-param:last-child { margin-bottom: 0; }
+    .param-label { 
+      color: #94a3b8; 
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    body.dark .param-label { color: #64748b; }
+    .param-value {
+      color: #34d399;
+      font-weight: 800;
+      font-family: 'Courier New', monospace;
+    }
+    .reset-camera {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      touch-action: manipulation;
+    }
+    .reset-camera:hover, .reset-camera:active {
+      background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.5);
+    }
+
+    .side-panel {
+      width: 360px;
+      background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+      border-radius: 24px;
+      padding: 25px;
+      border: 2px solid #e8ecff;
+      box-shadow: 0 15px 50px rgba(102, 126, 234, 0.15);
+      max-height: 650px;
+      overflow-y: auto;
+      transition: all 0.3s ease;
+    }
+    body.dark .side-panel {
+      background: linear-gradient(135deg, #0b1020 0%, #151a30 100%);
+      border-color: #2f3b80;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+    }
+    .side-panel::-webkit-scrollbar { width: 8px; }
+    .side-panel::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    body.dark .side-panel::-webkit-scrollbar-track { background: #1e2440; }
+    .side-panel::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 10px;
+    }
+
+    .panel-title {
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .treasure-map-box {
+      background: linear-gradient(135deg, #ffffff 0%, #f9f9ff 100%);
+      border: 2px solid #667eea;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      min-height: 80px;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #333;
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.12);
+      word-break: break-word;
+      transition: all 0.3s ease;
+    }
+    body.dark .treasure-map-box {
+      background: linear-gradient(135deg, #151a30 0%, #1e2440 100%);
+      border-color: #2f3b80;
+      color: #ddd;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    }
+    .treasure-map-box.group1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .map-arrow {
+      font-size: 3.2rem;
+      color: #667eea;
+      font-weight: bold;
+      animation: bounce 1.2s infinite;
+      filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.3));
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-8px); }
+    }
+
+    .instruction-line {
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, #f0f4ff 0%, #f8f9ff 100%);
+      border-radius: 12px;
+      border-left: 5px solid #667eea;
+      font-size: 0.92rem;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+    body.dark .instruction-line {
+      background: linear-gradient(135deg, #1e2a4a 0%, #252e4a 100%);
+      border-left-color: #4f46e5;
+      color: #ccc;
+    }
+    .instruction-line.completed {
+      background: linear-gradient(135deg, #d4edda 0%, #e8f5e9 100%);
+      border-left-color: #28a745;
+      color: #155724;
+      font-weight: 700;
+    }
+    body.dark .instruction-line.completed {
+      background: linear-gradient(135deg, #1a4620 0%, #1e5a2d 100%);
+      color: #66bb6a;
+    }
+    .instruction-line.current {
+      background: linear-gradient(135deg, #fff3cd 0%, #fffaeb 100%);
+      border-left-color: #ffc107;
+      color: #856404;
+      font-weight: 800;
+      transform: translateX(6px);
+      box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+    }
+    body.dark .instruction-line.current {
+      background: linear-gradient(135deg, #4a3a1a 0%, #5a4a2a 100%);
+      border-left-color: #ffc107;
+      color: #ffc107;
+    }
+    .instruction-line strong {
+      color: #764ba2;
+      font-weight: 800;
+    }
+    body.dark .instruction-line strong { color: #7c3aed; }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #f0f0f0;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    body.dark .progress-bar {
+      background: #1e2a4a;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      width: 0%;
+      transition: width 0.4s ease;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .button-group .btn {
+      flex: 1;
+      padding: 11px 12px;
+      font-size: 0.88rem;
+    }
+
+    .message {
+      margin-top: 16px;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      text-align: center;
+      display: none;
+      font-weight: 700;
+      animation: slideIn 0.3s ease-out;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .message.success {
+      background: linear-gradient(135deg, #d4edda 0%, #e8f5e9 100%);
+      color: #155724;
+      border: 2px solid #28a745;
+      border-left: 5px solid #28a745;
+    }
+    body.dark .message.success {
+      background: linear-gradient(135deg, #1a4620 0%, #1e5a2d 100%);
+      color: #66bb6a;
+      border: 2px solid #28a745;
+    }
+    .message.error {
+      background: linear-gradient(135deg, #f8d7da 0%, #ffebee 100%);
+      color: #721c24;
+      border: 2px solid #ff5252;
+      border-left: 5px solid #ff5252;
+    }
+    body.dark .message.error {
+      background: linear-gradient(135deg, #4a1f1f 0%, #5a2a2a 100%);
+      color: #ff7373;
+      border: 2px solid #ff5252;
+    }
+    .message.info {
+      background: linear-gradient(135deg, #d1ecf1 0%, #e1f5fe 100%);
+      color: #0c5460;
+      border: 2px solid #667eea;
+      border-left: 5px solid #667eea;
+    }
+    body.dark .message.info {
+      background: linear-gradient(135deg, #1a3a4a 0%, #1e4a5a 100%);
+      color: #66bbff;
+      border: 2px solid #4f46e5;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+    }
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+      padding: 60px 50px;
+      border-radius: 30px;
+      text-align: center;
+      max-width: 550px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+      animation: slideUp 0.4s;
+      border: 3px solid #667eea;
+      transition: all 0.3s ease;
+      margin: 20px;
+    }
+    body.dark .modal-content {
+      background: linear-gradient(135deg, #0b1020 0%, #151a30 100%);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
+      border-color: #2f3b80;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to   { transform: translateY(0);   opacity: 1; }
+    }
+    .modal-emoji {
+      font-size: 100px;
+      margin-bottom: 25px;
+      animation: bounce 0.8s infinite;
+      display: inline-block;
+    }
+    .modal-title {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 18px;
+      font-weight: 900;
+    }
+    .modal-text {
+      font-size: 1.2rem;
+      color: #333;
+      margin-bottom: 30px;
+      line-height: 1.8;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    body.dark .modal-text { color: #ddd; }
+    .modal-score {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #ff6b00 0%, #ff9800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 25px;
+      font-weight: 900;
+    }
+    .modal-treasure {
+      font-size: 4.5rem;
+      margin: 25px 0;
+      animation: spin 2.5s infinite;
+      display: inline-block;
+    }
+    @keyframes spin {
+      0%   { transform: rotate(0deg)   scale(1);   }
+      50%  { transform: rotate(180deg) scale(1.15);}
+      100% { transform: rotate(360deg) scale(1);   }
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+    .btn-modal {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 35px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+      touch-action: manipulation;
+    }
+    body.dark .btn-modal {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .btn-modal:hover, .btn-modal:active {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(102, 126, 234, 0.6);
+    }
+    .btn-modal.secondary {
+      background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      background: #f0f0f0;
+      color: #666;
+      font-size: 0.85em;
+      border-top: 1px solid #ddd;
+      width: 100%;
+    }
+    body.dark footer {
+      background: #0b1020;
+      color: #999;
+      border-top: 1px solid #2f3b80;
+    }
+    footer a {
+      color: #667eea;
+      text-decoration: none;
+    }
+    body.dark footer a { color: #7c3aed; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 1024px) {
+      .container { padding: 20px; }
+      h1 { font-size: 2.2rem; }
+      .subtitle { font-size: 1rem; }
+      .main-area { flex-direction: column; }
+      .side-panel { 
+        width: 100%;
+        max-height: 400px;
+      }
+      .camera-controls {
+        margin-top: 20px;
+        width: 100%;
+      }
+      .dpad-container { 
+        padding: 15px;
+      }
+      .dpad-grid {
+        grid-template-columns: 50px 50px 50px;
+        grid-template-rows: 50px 50px 50px;
+      }
+      #threeContainer {
+        height: 400px;
+      }
+      .canvas-wrapper {
+        min-height: 400px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 15px; }
+      h1 { font-size: 1.8rem; }
+      .top-info {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .group-buttons {
+        gap: 8px;
+      }
+      .btn {
+        padding: 10px 15px;
+        font-size: 0.85rem;
+      }
+      .modal-content {
+        padding: 40px 30px;
+      }
+      .modal-title {
+        font-size: 2rem;
+      }
+      .dpad-grid {
+        grid-template-columns: 45px 45px 45px;
+        grid-template-rows: 45px 45px 45px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🐢 Jogo de Caça ao Tesouro 🏆</h1>
+  <p class="subtitle">Uma aventura épica no grid 8x8! Encontre baús de ouro! 💰</p>
+
+  <div class="start-screen" id="startScreen">
+    <div class="start-text">
+      <p><strong>🎮 Bem-vindo ao Jogo de Caça ao Tesouro!</strong></p>
+      <p>Sua missão é controlar uma tartaruga para encontrar baús de ouro repletos de moedas!</p>
+      <p><strong>📍 Grupo 1:</strong> Movimentos com setas - 15 fases |
+         <strong>Grupo 2:</strong> Rotações e distância - 15 fases |
+         <strong>Grupo 3:</strong> Navegação por coordenadas - 15 fases</p>
+      <p><strong>⌨️ Controles:</strong> Use as <strong>setas do teclado</strong> (↑↓←→)
+         para mover a tartaruga ou clique/toque nas casas do grid!</p>
+      <p><strong>💎 Encontre tesouros e colecione moedas de ouro para aumentar sua pontuação!</strong></p>
+    </div>
+    <button class="btn-start" onclick="startGame()">🚀 INICIAR AVENTURA</button>
+  </div>
+
+  <div class="game-screen" id="gameScreen">
+    <div class="top-info">
+      <div class="info-box">
+        <div class="info-label">🎯 Grupo</div>
+        <div class="info-value" id="info-group">1</div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">📍 Fase</div>
+        <div class="info-value" id="info-level">1</div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">👣 Passos</div>
+        <div class="info-value" id="info-step">0</div>
+      </div>
+      <div class="info-box score">
+        <div class="info-label">⭐ Pontuação</div>
+        <div class="info-value" id="info-score">0</div>
+        <div class="coins-display"><span id="coins-count">0</span> 💰</div>
+      </div>
+    </div>
+
+    <div class="group-buttons">
+      <button class="btn btn-primary active" id="btn-group1" onclick="setGroup(1)">📍 Grupo 1</button>
+      <button class="btn btn-primary" id="btn-group2" onclick="setGroup(2)">🔄 Grupo 2</button>
+      <button class="btn btn-primary" id="btn-group3" onclick="setGroup(3)">📍 Grupo 3</button>
+
+      <button class="btn btn-primary active" id="btn-view-2d" onclick="setViewMode('2d')">🖼️ 2D</button>
+      <button class="btn btn-primary" id="btn-view-3d" onclick="setViewMode('3d')">🧊 3D</button>
+
+      <button class="btn btn-danger" onclick="backToStart()">← Voltar</button>
+      <button class="btn btn-primary" id="btn-dark" onclick="toggleDarkMode()">🌙 Modo escuro</button>
+    </div>
+
+    <div class="main-area">
+      <div class="canvas-wrapper" id="canvasWrapper">
+        <canvas id="gameCanvas"></canvas>
+        <div id="threeContainer"></div>
+      </div>
+
+      <div class="side-panel">
+        <div class="panel-title">📜 Mapa do Tesouro</div>
+        <div class="treasure-map-box group1" id="treasureMapDisplay"></div>
+
+        <div class="panel-title">⏳ Progresso</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn btn-primary" onclick="resetLevel()">🔄 Reiniciar</button>
+          <button class="btn btn-primary" onclick="nextLevel()">➡️ Próxima</button>
+        </div>
+
+        <div id="message" class="message"></div>
+      </div>
+    </div>
+
+    <!-- CONTROLES DE CÂMERA ABAIXO DO PAINEL LATERAL -->
+    <div class="camera-controls" id="cameraControls">
+      <div class="dpad-container">
+        <div class="dpad-title">📷 CONTROLE DE CÂMERA</div>
+        <div class="dpad-grid">
+          <button class="dpad-btn dpad-up" onclick="adjustCamera('height', 0.5)">↑</button>
+          <button class="dpad-btn dpad-left" onclick="adjustCamera('angle', -0.15)">↺</button>
+          <button class="dpad-btn dpad-center" onclick="adjustCamera('reset')">⟲</button>
+          <button class="dpad-btn dpad-right" onclick="adjustCamera('angle', 0.15)">↻</button>
+          <button class="dpad-btn dpad-down" onclick="adjustCamera('height', -0.5)">↓</button>
+          <button class="dpad-btn disabled"></button>
+          <button class="dpad-btn disabled"></button>
+          <button class="dpad-btn disabled"></button>
+        </div>
+        <div class="camera-info">
+          <div class="camera-param">
+            <span class="param-label">Altura (a):</span>
+            <span class="param-value" id="param-a">7.0</span>
+          </div>
+          <div class="camera-param">
+            <span class="param-label">Ângulo (b):</span>
+            <span class="param-value" id="param-b">270°</span>
+          </div>
+          <div class="camera-param">
+            <span class="param-label">Posição:</span>
+            <span class="param-value" id="param-pos">(...)</span>
+          </div>
+        </div>
+        <button class="reset-camera" onclick="adjustCamera('reset')">🔄 RESETAR CÂMERA</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 Edivan Sousa Cardoso. Todos os direitos reservados.<br>
+  Proibida reprodução, distribuição ou cópia sem autorização prévia.<br>
+  <small>Para autorização ou dúvidas:
+    <a href="mailto:edywansk@hotmail.com">edywansk@hotmail.com</a></small>
+</footer>
+
+<div class="modal" id="victoryModal">
+  <div class="modal-content">
+    <div class="modal-emoji">🎉</div>
+    <div class="modal-title">Fantástico!</div>
+    <div class="modal-text">Tesouro encontrado! 🏆</div>
+    <div class="modal-treasure">🏺</div>
+    <div class="modal-score">
+      ⭐ +<span id="finalScore">0</span> Pontos |
+      💰 <span id="finalCoins">0</span> Moedas de Ouro
+    </div>
+    <div class="modal-buttons">
+      <button class="btn-modal" onclick="nextLevelFromModal()">➡️ Próxima</button>
+      <button class="btn-modal secondary" onclick="resetLevel()">🔄 Repetir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Three.js + GLTFLoader -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/GLTFLoader.js"></script>
+
+<script>
+  const canvasElement = document.getElementById("gameCanvas");
+  const ctx = canvasElement.getContext("2d");
+  const gridSize = 8;
+  const cellSize = 60;
+  const padding = 20;
+
+  canvasElement.width = gridSize * cellSize + padding * 2;
+  canvasElement.height = gridSize * cellSize + padding * 2;
+
+  const turtleImg = new Image();
+  turtleImg.src = "emote-de-uma-tartaru.png";
+  turtleImg.onload = function() { drawGame(); };
+  turtleImg.onerror = function() { drawGame(); };
+
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+  function playClickSound() {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.frequency.value = 800;
+    osc.type = "sine";
+    gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+    osc.start(audioContext.currentTime);
+    osc.stop(audioContext.currentTime + 0.1);
+  }
+
+  function playSuccessSound() {
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.frequency.value = freq;
+      osc.type = "sine";
+      const t = audioContext.currentTime + i * 0.15;
+      gain.gain.setValueAtTime(0.3, t);
+      gain.gain.exponentialRampToValueAtTime(0.01, t + 0.3);
+      osc.start(t);
+      osc.stop(t + 0.3);
+    });
+  }
+
+  function playErrorSound() {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.frequency.setValueAtTime(400, audioContext.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.3);
+    osc.type = "sawtooth";
+    gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+    osc.start(audioContext.currentTime);
+    osc.stop(audioContext.currentTime + 0.3);
+  }
+
+  let currentGroup = 1, currentLevel = 1;
+  let playerX = 0, playerY = 0, startX = 0, startY = 0, playerAngle = 0;
+  let treasureX = 0, treasureY = 0, treasureFound = false;
+  let totalScore = 0, totalCoins = 0;
+  let levelCommands = [], playerCommands = [];
+  let currentCommandIndex = 0, stepsInCurrentWalk = 0;
+  let pathVisited = [];
+
+  let viewMode = "2d";
+  let scene = null, camera = null, renderer = null;
+  let boardGroup = null, turtleMesh = null, treasureMesh = null, pathLine = null;
+
+  let cameraHeight = 7.0;
+  let cameraAngle = 3 * Math.PI / 2;
+
+  function updateCameraPosition() {
+    if (!camera) return;
+    const x = cameraHeight * Math.cos(cameraAngle);
+    const y = cameraHeight * Math.sin(cameraAngle);
+    const z = cameraHeight;
+    camera.position.set(x, y, z);
+    camera.lookAt(0, 0, 0);
+    camera.up.set(0, 0, 1);
+    camera.updateProjectionMatrix();
+    document.getElementById('param-a').textContent = cameraHeight.toFixed(1);
+    document.getElementById('param-b').textContent = Math.round(cameraAngle * 180 / Math.PI) + '°';
+    document.getElementById('param-pos').textContent =
+      `(${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)})`;
+  }
+
+  function adjustCamera(type, delta = 0) {
+    if (type === 'height') {
+      cameraHeight += delta;
+      cameraHeight = Math.max(3, Math.min(25, cameraHeight));
+    } else if (type === 'angle') {
+      cameraAngle += delta;
+      while (cameraAngle < 0) cameraAngle += Math.PI * 2;
+      while (cameraAngle >= Math.PI * 2) cameraAngle -= Math.PI * 2;
+    } else if (type === 'reset') {
+      cameraHeight = 7.0;
+      cameraAngle = 3 * Math.PI / 2;
+    }
+    updateCameraPosition();
+  }
+
+  function createTextSprite(text) {
+    const canvas = document.createElement("canvas");
+    const size = 128;
+    canvas.width = size;
+    canvas.height = size;
+    const ctx2 = canvas.getContext("2d");
+    ctx2.clearRect(0, 0, size, size);
+    ctx2.fillStyle = "#ffffff";
+    ctx2.font = "bold 48px Segoe UI";
+    ctx2.textAlign = "center";
+    ctx2.textBaseline = "middle";
+    ctx2.fillText(text, size / 2, size / 2);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.needsUpdate = true;
+    const material = new THREE.SpriteMaterial({ map: texture, transparent: true });
+    const sprite = new THREE.Sprite(material);
+    sprite.scale.set(0.7, 0.7, 0.7);
+    return sprite;
+  }
+
+  function createFallbackTurtle() {
+    const geom = new THREE.BoxGeometry(0.6, 0.6, 0.6);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x22c55e });
+    const cube = new THREE.Mesh(geom, mat);
+    cube.position.set(playerX - 3.5, playerY - 3.5, 0);
+    return cube;
+  }
+
+  function init3D() {
+    if (typeof THREE === 'undefined') {
+      alert("❌ ERRO: Three.js não carregou! Verifique sua conexão.");
+      return;
+    }
+
+    const container = document.getElementById("threeContainer");
+    const wrapper = document.getElementById("canvasWrapper");
+    let width = wrapper.clientWidth;
+    if (!width || width <= 0) width = 800;
+    const height = window.innerWidth <= 1024 ? 400 : 600;
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1a1a3e);
+
+    camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
+    camera.up.set(0, 0, 1);
+    updateCameraPosition();
+
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+    } catch (e) {
+      alert("Seu navegador bloqueou o WebGL.");
+      return;
+    }
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setClearColor(0x1a1a3e);
+
+    container.innerHTML = "";
+    container.appendChild(renderer.domElement);
+
+    const axes = new THREE.AxesHelper(12);
+    scene.add(axes);
+
+    const grid = new THREE.GridHelper(16, 16, 0x667eea, 0x3333aa);
+    grid.rotation.x = Math.PI / 2;
+    grid.position.z = 0;
+    scene.add(grid);
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    dirLight.position.set(10, 10, 10);
+    scene.add(dirLight);
+
+    boardGroup = new THREE.Group();
+    for (let x = 0; x < 8; x++) {
+      for (let y = 0; y < 8; y++) {
+        const isDark = (x + y) % 2 === 0;
+        const geom = new THREE.BoxGeometry(1, 1, 0.1);
+        const mat = new THREE.MeshStandardMaterial({
+          color: isDark ? 0x4a3a7a : 0xe0e4ff
+        });
+        const cube = new THREE.Mesh(geom, mat);
+        cube.position.set(x - 3.5, y - 3.5, 0);
+        boardGroup.add(cube);
+      }
+    }
+    scene.add(boardGroup);
+
+    for (let x = 0; x < 8; x++) {
+      const letter = String.fromCharCode(65 + x);
+      const sprite = createTextSprite(letter);
+      sprite.position.set(x - 3.5, 4.2, 0.4);
+      scene.add(sprite);
+    }
+
+    for (let y = 0; y < 8; y++) {
+      const number = (8 - y).toString();
+      const sprite = createTextSprite(number);
+      sprite.position.set(-4.2, y - 3.5, 0.4);
+      scene.add(sprite);
+    }
+
+    const loader = new THREE.GLTFLoader();
+    const modelPath = "tartaruga.glb";
+
+    loader.load(
+      modelPath,
+      function (gltf) {
+        console.log("✅ tartaruga.glb carregada com sucesso!");
+        turtleMesh = gltf.scene;
+        turtleMesh.traverse(obj => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            obj.frustumCulled = false;
+          }
+        });
+        turtleMesh.scale.set(0.9, 0.9, 0.9);
+        turtleMesh.rotation.x = Math.PI / 2;
+        turtleMesh.position.set(playerX - 3.5, playerY - 3.5, 0);
+        scene.add(turtleMesh);
+        sync3DFromState();
+      },
+      undefined,
+      function (error) {
+        console.error("❌ ERRO ao carregar tartaruga.glb:", error);
+        console.warn("⚠️ Usando cubo verde como fallback");
+        turtleMesh = createFallbackTurtle();
+        scene.add(turtleMesh);
+        sync3DFromState();
+      }
+    );
+
+    const treasureGeom = new THREE.BoxGeometry(0.6, 0.6, 0.6);
+    const treasureMat = new THREE.MeshStandardMaterial({
+      color: 0xffd700,
+      metalness: 0.8,
+      roughness: 0.2
+    });
+    treasureMesh = new THREE.Mesh(treasureGeom, treasureMat);
+    treasureMesh.position.set(-3, -3, 0);
+    treasureMesh.visible = false;
+    scene.add(treasureMesh);
+
+    const pathGeom = new THREE.BufferGeometry();
+    const positions = new Float32Array(200 * 3);
+    pathGeom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const pathMat = new THREE.LineBasicMaterial({ color: 0xff69b4, linewidth: 5 });
+    pathLine = new THREE.Line(pathGeom, pathMat);
+    scene.add(pathLine);
+
+    animate3D();
+    sync3DFromState();
+  }
+
+  function animate3D() {
+    requestAnimationFrame(animate3D);
+    if (!renderer || !scene || !camera) return;
+    renderer.render(scene, camera);
+  }
+
+  function sync3DFromState() {
+    if (!treasureMesh || !pathLine) return;
+    if (turtleMesh) {
+      turtleMesh.position.set(playerX - 3.5, playerY - 3.5, 0);
+    }
+    treasureMesh.position.set(treasureX - 3.5, treasureY - 3.5, 0);
+    treasureMesh.visible = treasureFound;
+
+    if (pathVisited && pathVisited.length > 0) {
+      const positions = pathLine.geometry.attributes.position.array;
+      let idx = 0;
+      for (let i = 0; i < pathVisited.length; i++) {
+        positions[idx++] = pathVisited[i].x - 3.5;
+        positions[idx++] = pathVisited[i].y - 3.5;
+        positions[idx++] = 0.3;
+      }
+      pathLine.geometry.setDrawRange(0, pathVisited.length);
+      pathLine.geometry.attributes.position.needsUpdate = true;
+    }
+  }
+
+  function coordsToXY(coord) {
+    const col = coord.charCodeAt(0) - 65;
+    const row = 8 - parseInt(coord.substring(1), 10);
+    return { x: col, y: row };
+  }
+
+  function XYToCoords(x, y) {
+    const col = String.fromCharCode(65 + x);
+    const row = 8 - y;
+    return col + row;
+  }
+
+  function isAdjacent(x1, y1, x2, y2) {
+    const dx = Math.abs(x2 - x1);
+    const dy = Math.abs(y2 - y1);
+    return (dx === 1 && dy === 0) || (dx === 0 && dy === 1);
+  }
+
+  // ========== FASES 2D ==========
+  const levels2D = {
+    1: [
+      {start:{x:1,y:1}, treasure:{x:3,y:1}, commands:["R","R"], basePoints:200},
+      {start:{x:0,y:0}, treasure:{x:1,y:1}, commands:["R","D"], basePoints:250},
+      {start:{x:1,y:1}, treasure:{x:4,y:1}, commands:["R","R","R"], basePoints:300},
+      {start:{x:0,y:0}, treasure:{x:2,y:2}, commands:["R","R","D","D"], basePoints:300},
+      {start:{x:1,y:1}, treasure:{x:5,y:1}, commands:["R","R","R","R"], basePoints:350},
+      {start:{x:2,y:1}, treasure:{x:2,y:5}, commands:["D","D","D","D"], basePoints:350},
+      {start:{x:1,y:1}, treasure:{x:4,y:4}, commands:["R","R","R","D","D","D"], basePoints:400},
+      {start:{x:0,y:0}, treasure:{x:3,y:3}, commands:["R","R","R","D","D","D"], basePoints:400},
+      {start:{x:5,y:3}, treasure:{x:1,y:3}, commands:["L","L","L","L"], basePoints:450},
+      {start:{x:2,y:2}, treasure:{x:6,y:6}, commands:["R","R","R","R","D","D","D","D"], basePoints:450},
+      {start:{x:0,y:0}, treasure:{x:6,y:6},
+       commands:["R","R","D","D","R","R","D","D","R","R","D","D"], basePoints:500},
+      {start:{x:6,y:1}, treasure:{x:1,y:6},
+       commands:["L","L","L","L","L","D","D","D","D","D"], basePoints:500},
+      {start:{x:3,y:0}, treasure:{x:0,y:3}, commands:["L","L","L","D","D","D"], basePoints:550},
+      {start:{x:1,y:1}, treasure:{x:5,y:5},
+       commands:["R","D","R","D","R","D","R","D"], basePoints:550},
+      {start:{x:0,y:3}, treasure:{x:7,y:3},
+       commands:["R","R","R","R","R","R","R"], basePoints:600}
+    ],
+    2: [
+      {start:{x:1,y:0,angle:180}, treasure:{x:1,y:2}, commands:["WALK_2"], basePoints:300},
+      {start:{x:2,y:5,angle:0}, treasure:{x:2,y:2}, commands:["WALK_3"], basePoints:350},
+      {start:{x:1,y:5,angle:0}, treasure:{x:4,y:2}, commands:["WALK_3","ROT_90_CW","WALK_3"], basePoints:400},
+      {start:{x:1,y:3,angle:90}, treasure:{x:4,y:0}, commands:["WALK_3","ROT_90_CCW","WALK_3"], basePoints:400},
+      {start:{x:4,y:4,angle:0}, treasure:{x:4,y:1}, commands:["WALK_3"], basePoints:350},
+      {start:{x:2,y:5,angle:0}, treasure:{x:5,y:2}, commands:["WALK_3","ROT_90_CW","WALK_3"], basePoints:450},
+      {start:{x:1,y:6,angle:0}, treasure:{x:4,y:3}, commands:["WALK_3","ROT_90_CW","WALK_3"], basePoints:450},
+      {start:{x:0,y:1,angle:90}, treasure:{x:5,y:1}, commands:["WALK_5"], basePoints:500},
+      {start:{x:1,y:2,angle:180}, treasure:{x:1,y:7}, commands:["WALK_5"], basePoints:500},
+      {start:{x:3,y:5,angle:90}, treasure:{x:5,y:3}, commands:["WALK_2","ROT_90_CCW","WALK_2"], basePoints:550},
+      {start:{x:1,y:5,angle:0}, treasure:{x:5,y:1}, commands:["WALK_4","ROT_90_CW","WALK_4"], basePoints:600},
+      {start:{x:0,y:3,angle:90}, treasure:{x:3,y:0}, commands:["WALK_3","ROT_90_CCW","WALK_3"], basePoints:600},
+      {start:{x:2,y:6,angle:0}, treasure:{x:5,y:3}, commands:["WALK_3","ROT_90_CW","WALK_3"], basePoints:650},
+      {start:{x:0,y:6,angle:90}, treasure:{x:7,y:6}, commands:["WALK_7"], basePoints:650},
+      {start:{x:1,y:5,angle:0}, treasure:{x:6,y:2},
+       commands:["WALK_2","ROT_90_CW","WALK_2","ROT_90_CCW","WALK_3","ROT_90_CW","WALK_1"], basePoints:700}
+    ],
+    3: [
+      {start:{x:0,y:6}, path:["A3","A4","A5"], basePoints:250},
+      {start:{x:0,y:7}, path:["B8","C8","D8","E8"], basePoints:300},
+      {start:{x:7,y:1}, path:["H7","G7","F7","F6"], basePoints:350},
+      {start:{x:3,y:4}, path:["D5","D6","E6","E7","F7"], basePoints:350},
+      {start:{x:0,y:1}, path:["A7","B7","C7","C6","D6"], basePoints:400},
+      {start:{x:7,y:7}, path:["H2","H3","G3","G4"], basePoints:400},
+      {start:{x:2,y:5}, path:["C4","D4","E4","F4","F3"], basePoints:450},
+      {start:{x:4,y:3}, path:["E5","F5","F6","G6","G7"], basePoints:450},
+      {start:{x:1,y:6}, path:["B3","C3","C4","D4","E4"], basePoints:500},
+      {start:{x:6,y:2}, path:["G5","F5","E5","D5","D4"], basePoints:500},
+      {start:{x:3,y:7}, path:["D2","E2","F2","F3","G3"], basePoints:550},
+      {start:{x:0,y:4}, path:["A5","B5","C5","C6","D6"], basePoints:550},
+      {start:{x:7,y:5}, path:["H4","G4","F4","F5","G5"], basePoints:600},
+      {start:{x:2,y:2}, path:["C5","D5","D6","E6","E7"], basePoints:600},
+      {start:{x:4,y:7}, path:["E2","E3","D3","C3","B3"], basePoints:700}
+    ]
+  };
+
+  // ========== FASES 3D ==========
+  const levels3D = {
+    1: [
+      {start:{x:2,y:2}, treasure:{x:4,y:2}, commands:["R","R"], basePoints:200},
+      {start:{x:1,y:1}, treasure:{x:3,y:3}, commands:["R","R","D","D"], basePoints:250},
+      {start:{x:0,y:0}, treasure:{x:3,y:0}, commands:["R","R","R"], basePoints:300},
+      {start:{x:3,y:3}, treasure:{x:0,y:6}, commands:["L","L","L","D","D","D"], basePoints:350},
+      {start:{x:5,y:4}, treasure:{x:2,y:7}, commands:["L","D","L","D","L","D"], basePoints:400}
+    ],
+    2: [
+      {start:{x:2,y:0,angle:180}, treasure:{x:2,y:3}, commands:["WALK_3"], basePoints:300},
+      {start:{x:1,y:4,angle:0}, treasure:{x:3,y:2}, commands:["WALK_2","ROT_90_CW","WALK_2"], basePoints:350},
+      {start:{x:0,y:2,angle:90}, treasure:{x:3,y:2}, commands:["WALK_3"], basePoints:400},
+      {start:{x:4,y:5,angle:0}, treasure:{x:4,y:2}, commands:["WALK_3"], basePoints:400},
+      {start:{x:2,y:6,angle:0}, treasure:{x:5,y:3}, commands:["WALK_3","ROT_90_CW","WALK_3"], basePoints:450}
+    ],
+    3: [
+      {start:{x:1,y:5}, path:["B4","C4","D4"], basePoints:250},
+      {start:{x:2,y:7}, path:["C2","D2","E2","F2"], basePoints:300},
+      {start:{x:5,y:2}, path:["F5","F6","G6","G7"], basePoints:350},
+      {start:{x:0,y:3}, path:["A5","B5","C5","C6"], basePoints:400},
+      {start:{x:6,y:6}, path:["G3","F3","E3","D3"], basePoints:450}
+    ]
+  };
+
+function generateMapDisplay() {
+  const display = document.getElementById("treasureMapDisplay");
+  display.innerHTML = "";
+  
+  const levels = viewMode === "2d" ? levels2D : levels3D;
+  const groupLevels = levels[currentGroup];
+  const level = groupLevels[currentLevel - 1];
+  
+  if (!level) {
+    display.textContent = "Fim das fases!";
+    return;
+  }
+  
+  let currentLevelCommands = [];
+  if (currentGroup === 3) {
+    currentLevelCommands = level.path || [];
+  } else {
+    currentLevelCommands = level.commands || [];
+  }
+  
+  if (currentGroup === 1) {
+    display.className = "treasure-map-box group1";
+    currentLevelCommands.forEach((cmd) => {
+      const arrow = document.createElement("div");
+      arrow.className = "map-arrow";
+      
+      if (viewMode === "3d") {
+        if (cmd === "R") arrow.textContent = "→";
+        else if (cmd === "L") arrow.textContent = "←";
+        else if (cmd === "U") arrow.textContent = "↓";
+        else if (cmd === "D") arrow.textContent = "↑";
+      } else {
+        if (cmd === "R") arrow.textContent = "→";
+        else if (cmd === "L") arrow.textContent = "←";
+        else if (cmd === "U") arrow.textContent = "↑";
+        else if (cmd === "D") arrow.textContent = "↓";
+      }
+      
+      display.appendChild(arrow);
+    });
+  } else {
+    display.className = "treasure-map-box";
+    currentLevelCommands.forEach((cmd, index) => {
+      const line = document.createElement("div");
+      line.className = "instruction-line";
+      if (index === currentCommandIndex) line.classList.add("current");
+      if (index < currentCommandIndex) line.classList.add("completed");
+      
+      if (typeof cmd === "string" && cmd.startsWith("WALK_")) {
+        const steps = cmd.split("_")[1];
+        line.innerHTML = `<strong>${index + 1}.</strong> Ande <strong>${steps}</strong>`;
+      } else if (cmd === "ROT_90_CW") {
+        if (viewMode === "3d") {
+          line.innerHTML = `<strong>${index + 1}.</strong> Gire 90° <strong>sentido anti-horário ↻</strong>`;
+        } else {
+          line.innerHTML = `<strong>${index + 1}.</strong> Gire 90° <strong>horário ↻</strong>`;
+        }
+      } else if (cmd === "ROT_90_CCW") {
+        if (viewMode === "3d") {
+          line.innerHTML = `<strong>${index + 1}.</strong> Gire 90° <strong>sentido horário ↺</strong>`;
+        } else {
+          line.innerHTML = `<strong>${index + 1}.</strong> Gire 90° <strong>anti-horário ↺</strong>`;
+        }
+      } else {
+        line.innerHTML = `<strong>${index + 1}.</strong> Vá para <strong>${cmd}</strong>`;
+      }
+      display.appendChild(line);
+    });
+  }
+}
+
+  function getCommandFromCoords(fromX, fromY, toX, toY) {
+    const deltaX = toX - fromX, deltaY = toY - fromY;
+    if (deltaX === 1 && deltaY === 0) return "R";
+    if (deltaX === -1 && deltaY === 0) return "L";
+    if (deltaX === 0 && deltaY === -1) return "U";
+    if (deltaX === 0 && deltaY === 1) return "D";
+    return null;
+  }
+
+  function getRelativeCommandFromCoords(fromX, fromY, toX, toY, currentAngle) {
+    const deltaX = toX - fromX, deltaY = toY - fromY;
+    let moveAngle;
+    if (deltaX === 1 && deltaY === 0) moveAngle = 90;
+    else if (deltaX === -1 && deltaY === 0) moveAngle = 270;
+    else if (deltaX === 0 && deltaY === -1) moveAngle = 0;
+    else if (deltaX === 0 && deltaY === 1) moveAngle = 180;
+    else return null;
+    return moveAngle === currentAngle ? "WALK_1" : null;
+  }
+
+  function gridToScreen(x, y) {
+    return {
+      x: padding + x * cellSize + cellSize / 2,
+      y: padding + y * cellSize + cellSize / 2
+    };
+  }
+
+  function drawGrid() {
+    ctx.clearRect(0, 0, canvasElement.width, canvasElement.height);
+    const isDark = document.body.classList.contains("dark");
+    ctx.fillStyle = isDark ? "#0b1020" : "#ffffff";
+    ctx.fillRect(0, 0, canvasElement.width, canvasElement.height);
+
+    ctx.strokeStyle = isDark ? "#2f3b80" : "#d0d4ff";
+    ctx.lineWidth = 1.5;
+
+    for (let i = 0; i <= gridSize; i++) {
+      const x = padding + i * cellSize;
+      const y = padding + i * cellSize;
+      ctx.beginPath();
+      ctx.moveTo(padding, y);
+      ctx.lineTo(padding + gridSize * cellSize, y);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x, padding);
+      ctx.lineTo(x, padding + gridSize * cellSize);
+      ctx.stroke();
+    }
+
+    ctx.strokeStyle = "#667eea";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(padding, padding, gridSize * cellSize, gridSize * cellSize);
+
+    ctx.fillStyle = isDark ? "#4f46e5" : "#667eea";
+    ctx.font = "bold 12px 'Segoe UI'";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    for (let i = 0; i < gridSize; i++) {
+      const xLabel = padding + (i + 0.5) * cellSize;
+      const yLabel = padding + (i + 0.5) * cellSize;
+      ctx.fillText(String.fromCharCode(65 + i), xLabel, padding - 8);
+      ctx.fillText((8 - i).toString(), padding - 8, yLabel);
+    }
+  }
+
+  function drawPath() {
+    if (pathVisited.length > 1) {
+      ctx.strokeStyle = "#ff69b4";
+      ctx.lineWidth = 8;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      const firstPos = gridToScreen(pathVisited[0].x, pathVisited[0].y);
+      ctx.moveTo(firstPos.x, firstPos.y);
+      for (let i = 1; i < pathVisited.length; i++) {
+        const pos = gridToScreen(pathVisited[i].x, pathVisited[i].y);
+        ctx.lineTo(pos.x, pos.y);
+      }
+      ctx.stroke();
+    }
+  }
+
+  function drawTreasureChest() {
+    if (!treasureFound) return;
+    const pt = gridToScreen(treasureX, treasureY);
+    const size = cellSize * 0.35;
+
+    const glowGradient = ctx.createRadialGradient(
+      pt.x, pt.y, 0,
+      pt.x, pt.y, size * 1.5
+    );
+    glowGradient.addColorStop(0, "rgba(255, 215, 0, 0.8)");
+    glowGradient.addColorStop(0.7, "rgba(255, 215, 0, 0.3)");
+    glowGradient.addColorStop(1, "rgba(255, 215, 0, 0)");
+    ctx.fillStyle = glowGradient;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, size * 1.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#8B4513";
+    ctx.fillRect(pt.x - size, pt.y - size * 0.5, size * 2, size);
+
+    ctx.fillStyle = "#FFD700";
+    ctx.beginPath();
+    ctx.arc(pt.x - size, pt.y - size * 0.5, size * 0.4, Math.PI * 0.5, Math.PI * 1.5);
+    ctx.arc(pt.x + size, pt.y - size * 0.5, size * 0.4, Math.PI * 1.5, Math.PI * 0.5);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#FFA500";
+    ctx.fillRect(pt.x - size * 0.9, pt.y - size * 0.3, size * 0.3, size * 0.4);
+    ctx.fillRect(pt.x + size * 0.6, pt.y - size * 0.3, size * 0.3, size * 0.4);
+  }
+
+  function drawTurtle() {
+    const pt = gridToScreen(playerX, playerY);
+    const size = cellSize * 0.8;
+
+    ctx.save();
+    ctx.translate(pt.x, pt.y);
+    ctx.rotate(((playerAngle + 90) * Math.PI) / 180);
+
+    if (turtleImg.complete && turtleImg.naturalHeight !== 0) {
+      ctx.drawImage(turtleImg, -size / 2, -size / 2, size, size);
+    } else {
+      ctx.fillStyle = "#22c55e";
+      ctx.fillRect(-size/2, -size/2, size, size);
+      ctx.fillStyle = "#16a34a";
+      ctx.beginPath();
+      ctx.moveTo(size/2, 0);
+      ctx.lineTo(size/4, -size/4);
+      ctx.lineTo(size/4, size/4);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function drawGame() {
+    drawGrid();
+    drawPath();
+    drawTreasureChest();
+    drawTurtle();
+    if (viewMode === "3d") {
+      sync3DFromState();
+    }
+  }
+
+  function updateInfo() {
+    document.getElementById("info-group").textContent = currentGroup;
+    document.getElementById("info-level").textContent = currentLevel;
+    document.getElementById("info-step").textContent = playerCommands.length;
+    document.getElementById("info-score").textContent = totalScore;
+    document.getElementById("coins-count").textContent = totalCoins;
+    const progress = levelCommands.length > 0
+      ? (playerCommands.length / levelCommands.length) * 100
+      : 0;
+    document.getElementById("progressFill").style.width = progress + "%";
+  }
+
+  function showMessage(text, type = "info") {
+    const msgEl = document.getElementById("message");
+    msgEl.textContent = text;
+    msgEl.className = "message " + type;
+    msgEl.style.display = "block";
+  }
+
+  function clearMessage() {
+    document.getElementById("message").style.display = "none";
+  }
+
+  function showVictoryModal(points) {
+    const coinsEarned = Math.floor(points / 50) + 5;
+    totalCoins += coinsEarned;
+    document.getElementById("finalScore").textContent = points;
+    document.getElementById("finalCoins").textContent = coinsEarned;
+    document.getElementById("victoryModal").classList.add("active");
+  }
+
+  function closeVictoryModal() {
+    document.getElementById("victoryModal").classList.remove("active");
+  }
+
+  function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+    const btn = document.getElementById("btn-dark");
+    if (document.body.classList.contains("dark")) {
+      btn.textContent = "☀️ Modo claro";
+      localStorage.setItem("darkMode", "true");
+    } else {
+      btn.textContent = "🌙 Modo escuro";
+      localStorage.setItem("darkMode", "false");
+    }
+    drawGame();
+  }
+
+  function resetToStart() {
+    playerX = startX;
+    playerY = startY;
+    playerCommands = [];
+    currentCommandIndex = 0;
+    stepsInCurrentWalk = 0;
+    const levels = viewMode === "2d" ? levels2D : levels3D;
+    const level = levels[currentGroup][currentLevel - 1];
+    playerAngle = level.start && level.start.angle !== undefined ? level.start.angle : 0;
+    pathVisited = [{x: startX, y: startY}];
+    generateMapDisplay();
+    updateInfo();
+    drawGame();
+  }
+
+  function loadLevel() {
+    clearMessage();
+    closeVictoryModal();
+    treasureFound = false;
+    pathVisited = [];
+    
+    const levels = viewMode === "2d" ? levels2D : levels3D;
+    const groupLevels = levels[currentGroup];
+    const level = groupLevels[currentLevel - 1];
+    
+    if (!level) {
+      showMessage("Parabéns! Completou todas as fases deste modo! 🎉 Total de moedas: " + totalCoins, "success");
+      return;
+    }
+
+    if (currentGroup === 3) {
+      levelCommands = [...level.path];
+      startX = level.start.x;
+      startY = level.start.y;
+      const endCoords = levelCommands[levelCommands.length - 1];
+      const endPos = coordsToXY(endCoords);
+      treasureX = endPos.x;
+      treasureY = endPos.y;
+    } else {
+      levelCommands = [...level.commands];
+      startX = level.start.x;
+      startY = level.start.y;
+      treasureX = level.treasure.x;
+      treasureY = level.treasure.y;
+    }
+
+    playerX = startX;
+    playerY = startY;
+    playerCommands = [];
+    playerAngle = level.start && level.start.angle !== undefined ? level.start.angle : 0;
+    currentCommandIndex = 0;
+    stepsInCurrentWalk = 0;
+    pathVisited.push({x: startX, y: startY});
+    generateMapDisplay();
+    updateInfo();
+    drawGame();
+    showMessage("Encontre o baú de ouro! Clique nas casas ou use as setas do teclado!", "info");
+  }
+
+  function setGroup(group) {
+    currentGroup = group;
+    currentLevel = 1;
+    document.getElementById("btn-group1").classList.toggle("active", group === 1);
+    document.getElementById("btn-group2").classList.toggle("active", group === 2);
+    document.getElementById("btn-group3").classList.toggle("active", group === 3);
+    loadLevel();
+  }
+
+  function nextLevel() {
+    const levels = viewMode === "2d" ? levels2D : levels3D;
+    const groupLevels = levels[currentGroup];
+    if (currentLevel < groupLevels.length) {
+      currentLevel++;
+      loadLevel();
+    } else {
+      showMessage("Última fase deste modo! 🎉 Próximo desafio: Volte e comece um novo grupo!", "success");
+    }
+  }
+
+  function nextLevelFromModal() {
+    closeVictoryModal();
+    nextLevel();
+  }
+
+  function resetLevel() {
+    loadLevel();
+  }
+
+  function backToStart() {
+    document.getElementById("startScreen").classList.remove("hidden");
+    document.getElementById("gameScreen").classList.remove("active");
+  }
+
+  function startGame() {
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.add("active");
+    totalScore = 0;
+    totalCoins = 0;
+    setGroup(1);
+  }
+
+  function screenToGrid(screenX, screenY) {
+    const rect = canvasElement.getBoundingClientRect();
+    const clickX = screenX - rect.left;
+    const clickY = screenY - rect.top;
+    for (let x = 0; x < gridSize; x++) {
+      for (let y = 0; y < gridSize; y++) {
+        const pt = gridToScreen(x, y);
+        const dist = Math.sqrt((pt.x - clickX) ** 2 + (pt.y - clickY) ** 2);
+        if (dist < cellSize * 0.45) {
+          return { x, y };
+        }
+      }
+    }
+    return null;
+  }
+
+  function setViewMode(mode) {
+    viewMode = mode;
+    const canvas = document.getElementById("gameCanvas");
+    const threeDiv = document.getElementById("threeContainer");
+    const cameraControls = document.getElementById("cameraControls");
+    const btn2d = document.getElementById("btn-view-2d");
+    const btn3d = document.getElementById("btn-view-3d");
+
+    if (mode === "2d") {
+      canvas.style.display = "block";
+      threeDiv.style.display = "none";
+      cameraControls.classList.remove("active");
+      btn2d.classList.add("active");
+      btn3d.classList.remove("active");
+      currentLevel = 1;
+      loadLevel();
+    } else {
+      canvas.style.display = "none";
+      threeDiv.style.display = "block";
+      cameraControls.classList.add("active");
+      btn3d.classList.add("active");
+      btn2d.classList.remove("active");
+      currentLevel = 1;
+
+      if (!scene) {
+        setTimeout(() => { init3D(); loadLevel(); }, 50);
+      } else {
+        loadLevel();
+        sync3DFromState();
+        updateCameraPosition();
+      }
+    }
+  }
+
+  function handleMove(direction) {
+    let targetX = playerX;
+    let targetY = playerY;
+
+    if (viewMode === "2d") {
+      if (direction === "ArrowUp")       targetY -= 1;
+      else if (direction === "ArrowDown") targetY += 1;
+      else if (direction === "ArrowLeft") targetX -= 1;
+      else if (direction === "ArrowRight") targetX += 1;
+    } else {
+      if (direction === "ArrowUp")       targetY += 1;
+      else if (direction === "ArrowDown") targetY -= 1;
+      else if (direction === "ArrowLeft") targetX -= 1;
+      else if (direction === "ArrowRight") targetX += 1;
+    }
+
+    if (viewMode === "3d" && turtleMesh) {
+      if (direction === "ArrowRight") {
+        turtleMesh.rotation.z -= Math.PI;
+      } else if (direction === "ArrowDown") {
+        turtleMesh.rotation.z -= 3 * Math.PI / 2;
+      } else if (direction === "ArrowUp") {
+        turtleMesh.rotation.z -= Math.PI / 2;
+      }
+    }
+
+    if (targetX < 0 || targetX >= gridSize || targetY < 0 || targetY >= gridSize) {
+      showMessage("❌ Fora do grid!", "error");
+      return;
+    }
+
+    const pt = gridToScreen(targetX, targetY);
+    handleCellClick(pt.x, pt.y, true);
+  }
+
+  function handleCellClick(clickX, clickY, isKeyboard = false) {
+    let gridPos;
+
+    if (isKeyboard) {
+      gridPos = {
+        x: Math.round((clickX - padding - cellSize / 2) / cellSize),
+        y: Math.round((clickY - padding - cellSize / 2) / cellSize)
+      };
+    } else {
+      gridPos = screenToGrid(clickX, clickY);
+    }
+
+    if (!gridPos) return;
+    const cellX = gridPos.x, cellY = gridPos.y;
+    clearMessage();
+
+    if (currentGroup === 1) {
+      const cmd = getCommandFromCoords(playerX, playerY, cellX, cellY);
+      if (!cmd) { showMessage("❌ Casa adjacente!", "error"); return; }
+      if (currentCommandIndex >= levelCommands.length) { showMessage("❌ Completo!", "error"); return; }
+      const expectedCmd = levelCommands[currentCommandIndex];
+      if (cmd !== expectedCmd) {
+        playErrorSound();
+        showMessage("❌ Errado! Volta ao início! -50 pts", "error");
+        totalScore = Math.max(0, totalScore - 50);
+        resetToStart();
+        return;
+      }
+      playClickSound();
+      playerX = cellX;
+      playerY = cellY;
+      let targetAngle = 0;
+      if (cmd === "U") targetAngle = 0;
+      else if (cmd === "R") targetAngle = 90;
+      else if (cmd === "D") targetAngle = 180;
+      else if (cmd === "L") targetAngle = 270;
+      playerAngle = (targetAngle + 360) % 360;
+      pathVisited.push({x: playerX, y: playerY});
+      playerCommands.push(cmd);
+      currentCommandIndex++;
+    } else if (currentGroup === 2) {
+      if (currentCommandIndex >= levelCommands.length) { showMessage("❌ Completo!", "error"); return; }
+      const expectedCmd = levelCommands[currentCommandIndex];
+      if (expectedCmd.startsWith("WALK_")) {
+        const stepsNeeded = parseInt(expectedCmd.split("_")[1]);
+        const cmd = getRelativeCommandFromCoords(playerX, playerY, cellX, cellY, playerAngle);
+        if (!cmd) {
+          playErrorSound();
+          showMessage("❌ Errado! Volta ao início! -50 pts", "error");
+          totalScore = Math.max(0, totalScore - 50);
+          resetToStart();
+          return;
+        }
+        let nextX = playerX, nextY = playerY;
+        if (playerAngle === 90) nextX++;
+        else if (playerAngle === 270) nextX--;
+        else if (playerAngle === 0) nextY--;
+        else if (playerAngle === 180) nextY++;
+        if (nextX < 0 || nextX >= gridSize || nextY < 0 || nextY >= gridSize) {
+          showMessage("❌ Sairia!", "error"); return;
+        }
+        playClickSound();
+        playerX = nextX;
+        playerY = nextY;
+        pathVisited.push({x: playerX, y: playerY});
+        stepsInCurrentWalk++;
+        playerCommands.push("WALK_1");
+        if (stepsInCurrentWalk === stepsNeeded) {
+          stepsInCurrentWalk = 0;
+          currentCommandIndex++;
+        }
+      } else if (expectedCmd === "ROT_90_CW" || expectedCmd === "ROT_90_CCW") {
+        const deltaX = cellX - playerX;
+        const deltaY = cellY - playerY;
+        let clickedDirection = null;
+        if (deltaX === 1 && deltaY === 0) clickedDirection = 90;
+        else if (deltaX === -1 && deltaY === 0) clickedDirection = 270;
+        else if (deltaX === 0 && deltaY === -1) clickedDirection = 0;
+        else if (deltaX === 0 && deltaY === 1) clickedDirection = 180;
+        if (clickedDirection === null) {
+          playErrorSound();
+          showMessage("❌ Clique em uma casa adjacente!", "error");
+          return;
+        }
+        let targetDirection;
+        if (expectedCmd === "ROT_90_CW") {
+          targetDirection = (playerAngle + 90) % 360;
+        } else {
+          targetDirection = (playerAngle - 90 + 360) % 360;
+        }
+        if (clickedDirection !== targetDirection) {
+          playErrorSound();
+          showMessage("❌ Girou para o lado errado! Volta ao início! -50 pts", "error");
+          totalScore = Math.max(0, totalScore - 50);
+          resetToStart();
+          return;
+        }
+        playClickSound();
+        playerAngle = targetDirection;
+        playerCommands.push(expectedCmd);
+        currentCommandIndex++;
+      }
+    } else if (currentGroup === 3) {
+      if (currentCommandIndex >= levelCommands.length) { showMessage("❌ Completo!", "error"); return; }
+      if (!isAdjacent(playerX, playerY, cellX, cellY)) {
+        playErrorSound(); showMessage("❌ Adjacente!", "error"); return;
+      }
+      const coords = XYToCoords(cellX, cellY);
+      const expectedCoord = levelCommands[currentCommandIndex];
+      if (coords !== expectedCoord) {
+        playErrorSound();
+        showMessage(`❌ Esperava ${expectedCoord}! Volta ao início! -50 pts`, "error");
+        totalScore = Math.max(0, totalScore - 50);
+        resetToStart();
+        return;
+      }
+      playClickSound();
+      const deltaX = cellX - playerX;
+      const deltaY = cellY - playerY;
+      if (deltaX === 1) playerAngle = 90;
+      else if (deltaX === -1) playerAngle = 270;
+      else if (deltaY === -1) playerAngle = 0;
+      else if (deltaY === 1) playerAngle = 180;
+      playerX = cellX;
+      playerY = cellY;
+      pathVisited.push({x: playerX, y: playerY});
+      playerCommands.push(coords);
+      currentCommandIndex++;
+      showMessage(`✅ ${coords}!`, "success");
+    }
+
+    updateInfo();
+    generateMapDisplay();
+    drawGame();
+
+    if (currentCommandIndex >= levelCommands.length) {
+      if (playerX === treasureX && playerY === treasureY) {
+        playSuccessSound();
+        treasureFound = true;
+        drawGame();
+
+        setTimeout(() => {
+          showMessage("🎉 TESOURO ENCONTRADO! 🏆 Você é um verdadeiro caçador de ouro! 💰", "success");
+        }, 200);
+
+        setTimeout(() => {
+          const levels = viewMode === "2d" ? levels2D : levels3D;
+          const groupLevels = levels[currentGroup];
+          const level = groupLevels[currentLevel - 1];
+          const pointsEarned = level.basePoints;
+          totalScore += pointsEarned;
+          showVictoryModal(pointsEarned);
+        }, 700);
+      } else {
+        playErrorSound();
+        showMessage("❌ Sem tesouro! -30 pts", "error");
+        totalScore = Math.max(0, totalScore - 30);
+        resetToStart();
+      }
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)) {
+      e.preventDefault();
+      handleMove(e.key);
+    }
+  });
+
+  canvasElement.addEventListener("click", (e) => {
+    handleCellClick(e.clientX, e.clientY, false);
+  });
+
+  window.addEventListener("click", (e) => {
+    const modal = document.getElementById("victoryModal");
+    if (e.target === modal) closeVictoryModal();
+  });
+
+  window.addEventListener("load", () => {
+    if (localStorage.getItem("darkMode") === "true") {
+      document.body.classList.add("dark");
+      document.getElementById("btn-dark").textContent = "☀️ Modo claro";
+    }
+    setViewMode("2d");
+  });
+</script>
+</body>
+</html>

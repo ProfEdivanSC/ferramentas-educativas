@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade - Operações com Frações</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .header h1 {
+            font-size: 1.6em;
+            margin: 5px 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 0.85em;
+            opacity: 0.95;
+            margin: 3px 0;
+        }
+        
+        .content {
+            padding: 0;
+            font-size: 13px;
+        }
+        
+        .section {
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            background: #667eea;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            font-weight: bold;
+        }
+        
+        .question-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .question {
+            background: #f8f9ff;
+            border-left: 3px solid #667eea;
+            padding: 8px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        
+        .question strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.95em;
+        }
+        
+        .answer-space {
+            border-bottom: 1px dotted #999;
+            margin-top: 12px;
+            height: 20px;
+        }
+        
+        .problem-section {
+            background: #f0f4ff;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            border: 1px solid #667eea;
+        }
+        
+        .problem-section h3 {
+            color: #667eea;
+            margin: 0 0 8px 0;
+            font-size: 0.95em;
+            line-height: 1.3;
+        }
+        
+        .image-container {
+            text-align: center;
+            margin: 8px 0;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-height: 120px;
+        }
+        
+        .problem-answers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        
+        .answer-option {
+            background: white;
+            padding: 8px;
+            border-radius: 3px;
+            border-left: 2px solid #667eea;
+            font-size: 0.9em;
+        }
+        
+        .answer-option strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.95em;
+        }
+        
+        .input-field {
+            border-bottom: 1px dotted #999;
+            display: inline-block;
+            min-width: 60px;
+            margin: 0 3px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .question-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .problem-answers {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⭐ Operações com Frações</h1>
+            <p>5º e 6º ano - Adição, Subtração, Multiplicação e Divisão</p>
+        </div>
+        
+        <div class="content">
+            <!-- SEÇÃO 1: ADIÇÃO -->
+            <div class="section">
+                <div class="section-title">1. Resolva as adições com frações</div>
+                <div class="question-group">
+                    <div class="question">
+                        <strong>a)</strong>
+                        1/4 + 2/4 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>b)</strong>
+                        1/3 + 1/3 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>c)</strong>
+                        2/5 + 1/5 = 
+                        <div class="answer-space"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 2: SUBTRAÇÃO -->
+            <div class="section">
+                <div class="section-title">2. Resolva as subtrações com frações</div>
+                <div class="question-group">
+                    <div class="question">
+                        <strong>a)</strong>
+                        3/4 - 1/4 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>b)</strong>
+                        5/6 - 2/6 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>c)</strong>
+                        4/5 - 2/5 = 
+                        <div class="answer-space"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 3: ADIÇÃO (diferentes denominadores) -->
+            <div class="section">
+                <div class="section-title">3. Resolva as adições com frações (denominadores diferentes)</div>
+                <div class="question-group">
+                    <div class="question">
+                        <strong>a)</strong>
+                        1/2 + 1/4 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>b)</strong>
+                        1/3 + 1/6 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>c)</strong>
+                        2/3 + 1/4 = 
+                        <div class="answer-space"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 4: SUBTRAÇÃO (diferentes denominadores) -->
+            <div class="section">
+                <div class="section-title">4. Resolva as subtrações com frações (denominadores diferentes)</div>
+                <div class="question-group">
+                    <div class="question">
+                        <strong>a)</strong>
+                        3/4 - 1/8 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>b)</strong>
+                        5/6 - 1/3 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>c)</strong>
+                        7/8 - 1/4 = 
+                        <div class="answer-space"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 5: MULTIPLICAÇÃO -->
+            <div class="section">
+                <div class="section-title">5. Resolva as multiplicações com frações</div>
+                <div class="question-group">
+                    <div class="question">
+                        <strong>a)</strong>
+                        1/2 × 1/3 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>b)</strong>
+                        2/3 × 3/4 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>c)</strong>
+                        1/4 × 2/5 = 
+                        <div class="answer-space"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 6: DIVISÃO -->
+            <div class="section">
+                <div class="section-title">6. Resolva as divisões com frações</div>
+                <div class="question-group">
+                    <div class="question">
+                        <strong>a)</strong>
+                        1/2 ÷ 1/3 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>b)</strong>
+                        3/4 ÷ 1/2 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>c)</strong>
+                        2/3 ÷ 1/4 = 
+                        <div class="answer-space"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 7: COMPARAÇÃO -->
+            <div class="section">
+                <div class="section-title">7. Compare as frações usando &lt; (menor), &gt; (maior) ou = (igual)</div>
+                <div class="question-group">
+                    <div class="question">
+                        <strong>a)</strong>
+                        1/2 __ 2/4
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>b)</strong>
+                        3/4 __ 2/3
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>c)</strong>
+                        1/3 __ 1/2
+                        <div class="answer-space"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 8: SIMPLIFICAÇÃO -->
+            <div class="section">
+                <div class="section-title">8. Simplifique as frações ao máximo</div>
+                <div class="question-group">
+                    <div class="question">
+                        <strong>a)</strong>
+                        4/8 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>b)</strong>
+                        6/9 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>c)</strong>
+                        10/15 = 
+                        <div class="answer-space"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 9: PROBLEMA DA PIZZA -->
+            <div class="section">
+                <div class="section-title">9. Problema - Pizza</div>
+                <div class="problem-section">
+                    <div class="image-container">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/50c99f11-8561-43ec-b62b-f70f0fa1dfda.png" alt="Pizza dividida em 8 pedaços">
+                    </div>
+                    <h3>Uma pizza foi dividida em 8 pedaços iguais. Marina comeu 2 pedaços e João comeu 3 pedaços.</h3>
+                    <div class="problem-answers">
+                        <div class="answer-option">
+                            <strong>a) Marina comeu que fração da pizza?</strong>
+                            <div class="answer-space"></div>
+                        </div>
+                        <div class="answer-option">
+                            <strong>b) João comeu que fração da pizza?</strong>
+                            <div class="answer-space"></div>
+                        </div>
+                        <div class="answer-option">
+                            <strong>c) Juntos, que fração comeram?</strong>
+                            <div class="answer-space"></div>
+                        </div>
+                        <div class="answer-option">
+                            <strong>d) Que fração sobrou?</strong>
+                            <div class="answer-space"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 10: PROBLEMA DA RECEITA -->
+            <div class="section">
+                <div class="section-title">10. Problema - Receita de Bolo</div>
+                <div class="problem-section">
+                    <div class="image-container">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/f85e383a-5ff6-4d18-be43-e0b9dca37dc5.png" alt="Ingredientes de receita de bolo">
+                    </div>
+                    <h3>Uma receita de bolo usa 3/4 de xícara de farinha. Se você quer fazer o dobro da receita, quantas xícaras de farinha você vai precisar?</h3>
+                    <div class="problem-answers">
+                        <div class="answer-option">
+                            <strong>a) Resposta:</strong>
+                            <div class="input-field"></div> xícaras
+                            <div class="answer-space"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 11: PROBLEMA DO CHOCOLATE -->
+            <div class="section">
+                <div class="section-title">11. Problema - Barra de Chocolate</div>
+                <div class="problem-section">
+                    <div class="image-container">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/38a6ca36-ea07-4deb-85d6-afd891ffcdd6.png" alt="Barra de chocolate em 12 pedaços">
+                    </div>
+                    <h3>Uma barra de chocolate tem 12 pedaços. Maria comeu 1/3 da barra e João comeu 1/4 da barra.</h3>
+                    <div class="problem-answers">
+                        <div class="answer-option">
+                            <strong>a) Quantos pedaços Maria comeu?</strong>
+                            <div class="answer-space"></div>
+                        </div>
+                        <div class="answer-option">
+                            <strong>b) Quantos pedaços João comeu?</strong>
+                            <div class="answer-space"></div>
+                        </div>
+                        <div class="answer-option">
+                            <strong>c) Quantos pedaços sobraram?</strong>
+                            <div class="answer-space"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 12: CONVERSÃO PARA DECIMAIS -->
+            <div class="section">
+                <div class="section-title">12. Converta as frações para números decimais</div>
+                <div class="question-group">
+                    <div class="question">
+                        <strong>a)</strong>
+                        1/2 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>b)</strong>
+                        1/4 = 
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>c)</strong>
+                        3/4 = 
+                        <div class="answer-space"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 13: FRAÇÕES EQUIVALENTES -->
+            <div class="section">
+                <div class="section-title">13. Encontre frações equivalentes</div>
+                <div class="question-group">
+                    <div class="question">
+                        <strong>a)</strong>
+                        1/2 = __/4
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>b)</strong>
+                        2/3 = __/6
+                        <div class="answer-space"></div>
+                    </div>
+                    <div class="question">
+                        <strong>c)</strong>
+                        1/4 = __/8
+                        <div class="answer-space"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 14: PROBLEMA DO ATLETA -->
+            <div class="section">
+                <div class="section-title">14. Problema - Atleta em Corrida</div>
+                <div class="problem-section">
+                    <div class="image-container">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/badece17-3e59-475b-a11d-b2249fe0998e.png" alt="Atleta em percurso de corrida">
+                    </div>
+                    <h3>Um atleta corre 3/4 de um percurso de 400 metros. Depois ele caminha 1/8 do mesmo percurso.</h3>
+                    <div class="problem-answers">
+                        <div class="answer-option">
+                            <strong>a) Quantos metros ele correu?</strong>
+                            <div class="input-field"></div> m
+                            <div class="answer-space"></div>
+                        </div>
+                        <div class="answer-option">
+                            <strong>b) Quantos metros ele caminhou?</strong>
+                            <div class="input-field"></div> m
+                            <div class="answer-space"></div>
+                        </div>
+                        <div class="answer-option">
+                            <strong>c) Quantos metros faltam para completar?</strong>
+                            <div class="input-field"></div> m
+                            <div class="answer-space"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 15: PROBLEMA DA LIVRARIA -->
+            <div class="section">
+                <div class="section-title">15. Problema - Livraria</div>
+                <div class="problem-section">
+                    <div class="image-container">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/b2e906d8-b942-4dff-8a5b-6731be8bcaca.png" alt="Livraria com estante de livros">
+                    </div>
+                    <h3>Uma livraria tinha 120 livros. Vendeu 1/4 dos livros na primeira semana e 1/3 dos livros restantes na segunda semana.</h3>
+                    <div class="problem-answers">
+                        <div class="answer-option">
+                            <strong>a) Quantos livros foram vendidos na primeira semana?</strong>
+                            <div class="answer-space"></div>
+                        </div>
+                        <div class="answer-option">
+                            <strong>b) Quantos livros restaram após a primeira semana?</strong>
+                            <div class="answer-space"></div>
+                        </div>
+                        <div class="answer-option">
+                            <strong>c) Quantos livros foram vendidos na segunda semana?</strong>
+                            <div class="answer-space"></div>
+                        </div>
+                        <div class="answer-option">
+                            <strong>d) Quantos livros restaram ao final?</strong>
+                            <div class="answer-space"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

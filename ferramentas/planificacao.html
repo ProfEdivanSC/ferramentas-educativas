@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planificação de Poliedros - Simulação</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            color: #333;
+            user-select: none;
+            height: 100vh;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* Modo Escuro */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+        }
+
+        #home-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode #home-screen {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .home-container {
+            text-align: center;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .home-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .home-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+        }
+
+        .option-button {
+            padding: 40px 24px;
+            border: none;
+            border-radius: 16px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+
+        .option-icon { font-size: 48px; }
+
+        .cuboid-button {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .pyramid-button {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .prism-button {
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+        }
+
+        /* Botão Modo Escuro/Claro */
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 12px 18px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle-text {
+            font-size: 12px;
+            font-weight: 600;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .theme-toggle-text {
+                display: inline;
+            }
+        }
+
+        footer {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.9);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 5;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode footer {
+            background: rgba(30, 30, 30, 0.9);
+            color: #e0e0e0;
+        }
+
+        footer a {
+            color: #2980b9;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode footer a {
+            color: #5dade2;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        #simulation-screen {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            background: #ecf0f1;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode #simulation-screen {
+            background: #1a1a2e;
+        }
+
+        #simulation-screen.active { display: flex; }
+
+        .simulation-layout {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            gap: 0;
+        }
+
+        .controls-column {
+            width: 320px;
+            background: #fff;
+            border-right: 2px solid #bdc3c7;
+            overflow-y: auto;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-mode .controls-column {
+            background: #16213e;
+            border-right: 2px solid #0f3460;
+        }
+
+        .canvas-column {
+            flex: 1;
+            position: relative;
+            background: #ecf0f1;
+            overflow: hidden;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .canvas-column {
+            background: #1a1a2e;
+        }
+
+        .canvas-wrapper {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            border: 3px solid #95a5a6;
+            overflow: hidden;
+            position: relative;
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body.dark-mode .canvas-wrapper {
+            background: #0f3460;
+            border: 3px solid #533483;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        #canvas-container-cuboid,
+        #canvas-container-pyramid,
+        #canvas-container-prism {
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            display: none;
+        }
+
+        #canvas-container-cuboid.active,
+        #canvas-container-pyramid.active,
+        #canvas-container-prism.active {
+            display: block;
+        }
+
+        .hidden { display: none; }
+
+        .controls-panel {
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .controls-panel.hidden { display: none; }
+
+        .back-button {
+            padding: 12px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            width: 100%;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .back-button:hover {
+            background: #2980b9;
+        }
+
+        .controls-panel h2 {
+            font-size: 14px;
+            margin-bottom: 12px;
+            margin-top: 16px;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 6px;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-mode .controls-panel h2 {
+            color: #5dade2;
+            border-bottom: 2px solid #5dade2;
+        }
+
+        .controls-panel h2:first-child {
+            margin-top: 0;
+        }
+
+        .control-group { margin-bottom: 14px; }
+
+        .slider-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .slider-label {
+            color: #b8c5d6;
+        }
+
+        .slider-value {
+            color: #3498db;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .slider-value {
+            color: #5dade2;
+        }
+
+        input[type=range] {
+            width: 100%;
+            cursor: pointer;
+            height: 6px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        button.action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #3498db;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 11px;
+            transition: all 0.2s;
+            min-width: 80px;
+        }
+
+        button.action-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        button.action-btn:active { transform: translateY(0); }
+
+        button#btn-reset,
+        button#btn-reset-prism { background: #e74c3c; }
+
+        button#btn-reset:hover,
+        button#btn-reset-prism:hover { background: #c0392b; }
+
+        button#btn-cycle { background: #9b59b6; }
+        button#btn-cycle:hover { background: #8e44ad; }
+
+        button#btn-stop-cycle { background: #95a5a6; display: none; }
+        button#btn-stop-cycle:hover { background: #7f8c8d; }
+
+        button#btn-default,
+        button#btn-default-pyr,
+        button#btn-default-prism {
+            background: #27ae60;
+        }
+
+        button#btn-default:hover,
+        button#btn-default-pyr:hover,
+        button#btn-default-prism:hover {
+            background: #229954;
+        }
+
+        .camera-pad {
+            background: #ecf0f1;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #bdc3c7;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-mode .camera-pad {
+            background: #0f3460;
+            border: 1px solid #533483;
+        }
+
+        .pad-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pad-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            width: 70px;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .pad-label {
+            color: #85929e;
+        }
+
+        .pad-controls {
+            display: flex;
+            gap: 6px;
+            flex: 1;
+        }
+
+        button.pad-btn {
+            flex: 1;
+            padding: 10px 0;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            background: white;
+            color: #2c3e50;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 0 #bdc3c7;
+        }
+
+        body.dark-mode button.pad-btn {
+            background: #16213e;
+            color: #b8c5d6;
+            border: 1px solid #533483;
+            box-shadow: 0 2px 0 #533483;
+        }
+
+        button.pad-btn:hover { 
+            background: #f7f9f9;
+            transform: translateY(-1px);
+        }
+
+        body.dark-mode button.pad-btn:hover {
+            background: #1a2940;
+        }
+
+        button.pad-btn:active {
+            background: #e0e0e0;
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        body.dark-mode button.pad-btn:active {
+            background: #0f1f35;
+        }
+
+        .pad-icon { font-size: 14px; font-weight: bold; }
+
+        .info-panel {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            max-width: 280px;
+            z-index: 10;
+            border: 2px solid #3498db;
+            transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode .info-panel {
+            background: rgba(22, 33, 62, 0.95);
+            border: 2px solid #5dade2;
+            color: #b8c5d6;
+        }
+
+        .info-item { 
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        h3 {
+            font-size: 12px;
+            margin-bottom: 8px;
+            margin-top: 12px;
+            color: #34495e;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode h3 {
+            color: #85929e;
+        }
+
+        .control-group div {
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .hint-text {
+            font-size: 10px;
+            margin-top: 8px;
+            color: #7f8c8d;
+            font-style: italic;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .hint-text {
+            color: #85929e;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema">
+        <span id="theme-icon">🌙</span>
+        <span class="theme-toggle-text" id="theme-text">Escuro</span>
+    </button>
+
+    <div id="home-screen">
+        <div class="home-container">
+            <h1 class="home-title">🎓 Planificação de Poliedros</h1>
+            <p class="home-subtitle">Explorar visualizações interativas de sólidos geométricos</p>
+            <div class="button-grid">
+                <button class="option-button cuboid-button" onclick="startSimulation('cuboid')">
+                    <span class="option-icon">📦</span>
+                    <span>Cuboide</span>
+                </button>
+                <button class="option-button pyramid-button" onclick="startSimulation('pyramid')">
+                    <span class="option-icon">🔺</span>
+                    <span>Pirâmides</span>
+                </button>
+                <button class="option-button prism-button" onclick="startSimulation('prism')">
+                    <span class="option-icon">▭</span>
+                    <span>Prismas</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="simulation-screen">
+        <div class="simulation-layout">
+            <!-- Coluna de Controles -->
+            <div class="controls-column">
+                <button class="back-button" onclick="backToHome()">← Voltar ao Menu</button>
+
+                <!-- Controles Cuboide -->
+                <div class="controls-panel" id="controls-cuboid">
+                    <h2>📦 Cuboide</h2>
+                    <h3>Dobra (rad)</h3>
+                    <div class="control-group">
+                        <div class="slider-label">
+                            <span>Ângulo:</span>
+                            <span class="slider-value" id="fold-cuboid-value">0.000</span>
+                        </div>
+                        <input type="range" id="fold-slider" min="0" max="1.5708" value="0" step="0.01">
+                    </div>
+                    <div class="button-group">
+                        <button class="action-btn" id="btn-animate">Animar</button>
+                        <button class="action-btn" id="btn-reset">Redefinir</button>
+                    </div>
+                    <div class="button-group">
+                        <button class="action-btn" id="btn-cycle">Ciclo</button>
+                        <button class="action-btn" id="btn-stop-cycle">Parar</button>
+                    </div>
+                    <div class="control-group">
+                        <div class="slider-label">
+                            <span>Velocidade:</span>
+                            <span class="slider-value" id="speed-value-cuboid">1.0x</span>
+                        </div>
+                        <input type="range" id="speed-slider-cuboid" min="0.2" max="3" step="0.1" value="1">
+                    </div>
+
+                    <h2>📷 Câmera</h2>
+                    <div class="button-group">
+                        <button class="action-btn" id="btn-default" style="width:100%;">📐 Padrão</button>
+                    </div>
+
+                    <div class="camera-pad">
+                        <div class="pad-row">
+                            <span class="pad-label">Giro horizontal</span>
+                            <div class="pad-controls">
+                                <button class="pad-btn" id="btn-left" title="Girar esquerda">
+                                    <span class="pad-icon">↺</span>
+                                </button>
+                                <button class="pad-btn" id="btn-right" title="Girar direita">
+                                    <span class="pad-icon">↻</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="pad-row">
+                            <span class="pad-label">Altura</span>
+                            <div class="pad-controls">
+                                <button class="pad-btn" id="btn-up" title="Subir">
+                                    <span class="pad-icon">▲</span>
+                                </button>
+                                <button class="pad-btn" id="btn-down" title="Descer">
+                                    <span class="pad-icon">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="hint-text">💡 Arraste a região de simulação para controlar a câmera.</p>
+                </div>
+
+                <!-- Controles Pirâmides -->
+                <div class="controls-panel hidden" id="controls-pyramid">
+                    <h2>🔺 Pirâmides</h2>
+
+                    <h3>Polígono da base</h3>
+                    <div class="control-group">
+                        <div class="slider-label">
+                            <span>Quantidade de lados:</span>
+                            <span class="slider-value" id="sides-value">3</span>
+                        </div>
+                        <input type="range" id="sides-slider" min="3" max="12" value="3" step="1">
+                    </div>
+
+                    <h3>Raio da base (u.m)</h3>
+                    <div class="control-group">
+                        <div class="slider-label">
+                            <span>Raio R:</span>
+                            <span class="slider-value" id="radius-value">2.5</span>
+                        </div>
+                        <input type="range" id="radius-slider" min="0.5" max="5" value="2.5" step="0.1">
+                    </div>
+
+                    <h3>Altura dos triângulos laterais (u.m)</h3>
+                    <div class="control-group">
+                        <div class="slider-label">
+                            <span>Altura a:</span>
+                            <span class="slider-value" id="height-value">3.0</span>
+                        </div>
+                        <input type="range" id="height-slider" min="0.5" max="6" value="3.0" step="0.1">
+                    </div>
+
+                    <h3>Controle angular faces</h3>
+                    <div class="control-group">
+                        <div class="slider-label">
+                            <span>w:</span>
+                            <span class="slider-value" id="fold-angle-value">0.000 rad (0.0°)</span>
+                        </div>
+                        <input type="range" id="fold-angle-slider" min="0" max="3.1416" value="0" step="0.001">
+                    </div>
+
+                    <h3>Velocidade da animação</h3>
+                    <div class="control-group">
+                        <div class="slider-label">
+                            <span>Fator:</span>
+                            <span class="slider-value" id="speed-value">1.0x</span>
+                        </div>
+                        <input type="range" id="speed-slider" min="0.2" max="3" value="1" step="0.1">
+                    </div>
+
+                    <div class="button-group">
+                        <button class="action-btn" id="btn-simulate-fold" style="width:100%;">Animar w de k → π</button>
+                    </div>
+
+                    <h3>Dados geométricos</h3>
+                    <div class="control-group" style="font-size:10px;line-height:1.5;">
+                        <div>a (altura do triângulo, u.m): <span id="a-val">3.000</span></div>
+                        <div>b (apótema do polígono, u.m): <span id="b-val">0.000</span></div>
+                        <div>k = ângulo de rotação (rad): <span id="k-val">0.000</span></div>
+                     
+                    </div>
+
+                    <h2>📷 Câmera</h2>
+                    <div class="button-group">
+                        <button class="action-btn" id="btn-default-pyr" style="width:100%;">📐 Padrão</button>
+                    </div>
+
+                    <div class="camera-pad">
+                        <div class="pad-row">
+                            <span class="pad-label">Giro horizontal</span>
+                            <div class="pad-controls">
+                                <button class="pad-btn" id="btn-left-pyr" title="Girar esquerda">
+                                    <span class="pad-icon">↺</span>
+                                </button>
+                                <button class="pad-btn" id="btn-right-pyr" title="Girar direita">
+                                    <span class="pad-icon">↻</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="pad-row">
+                            <span class="pad-label">Altura</span>
+                            <div class="pad-controls">
+                                <button class="pad-btn" id="btn-up-pyr" title="Subir">
+                                    <span class="pad-icon">▲</span>
+                                </button>
+                                <button class="pad-btn" id="btn-down-pyr" title="Descer">
+                                    <span class="pad-icon">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="hint-text">💡 Arraste a região de simulação para controlar a câmera.</p>
+                </div>
+
+                <!-- Controles Prismas -->
+                <div class="controls-panel hidden" id="controls-prism">
+                    <h2>▭ Prismas</h2>
+
+                    <h3>Polígono da base</h3>
+                    <div class="control-group">
+                        <div class="slider-label">
+                            <span>Quantidade de lado</span>
+                            <span class="slider-value" id="sides-value-prism">3</span>
+                        </div>
+                        <input type="range" id="sides-slider-prism" min="3" max="12" value="3" step="1">
+                    </div>
+
+                    <h3>Raio da base (u.m)</h3>
+                    <div class="control-group">
+                        <div class="slider-label">
+                            <span>Raio R:</span>
+                            <span class="slider-value" id="radius-value-prism">2.5</span>
+                        </div>
+                        <input type="range" id="radius-slider-prism" min="0.5" max="5" value="2.5" step="0.1">
+                    </div>
+
+                    <h3>Altura das faces laterais (u.m)</h3>
+                    <div class="control-group">
+                        <div class="slider-label">
+                            <span>Altura a:</span>
+                            <span class="slider-value" id="height-value-prism">3.0</span>
+                        </div>
+                        <input type="range" id="height-slider-prism" min="0.5" max="6" value="3.0" step="0.1">
+                    </div>
+
+                    <h3>Progresso da animação</h3>
+                    <div class="control-group">
+                        <div class="slider-label">
+                            <span>t:</span>
+                            <span class="slider-value" id="anim-progress-value-prism">0.00</span>
+                        </div>
+                        <input type="range" id="anim-progress-slider-prism" min="0" max="1" value="0" step="0.01">
+                    </div>
+
+                    <h3>Velocidade da animação</h3>
+                    <div class="control-group">
+                        <div class="slider-label">
+                            <span>Fator:</span>
+                            <span class="slider-value" id="speed-value-prism">1.0x</span>
+                        </div>
+                        <input type="range" id="speed-slider-prism" min="0.2" max="3" value="1" step="0.1">
+                    </div>
+
+                    <div class="button-group">
+                        <button class="action-btn" id="btn-simulate-fold-prism" style="width:100%;">Animar (t: 0→1→0)</button>
+                    </div>
+
+                    <h3>Dados geométricos</h3>
+                    <div class="control-group" style="font-size:10px;line-height:1.5;">
+                        <div>a (altura da face, u.m): <span id="a-val-prism">3.000</span></div>
+                        <div>b (apótema do polígono, u.m): <span id="b-val-prism">0.000</span></div>
+                        <div> ângulo inicial(rad): <span id="k-val-prism">0.000</span></div>
+                        
+                    </div>
+
+                    <h2>📷 Câmera</h2>
+                    <div class="button-group">
+                        <button class="action-btn" id="btn-default-prism" style="width:100%;">📐 Padrão</button>
+                    </div>
+
+                    <div class="camera-pad">
+                        <div class="pad-row">
+                            <span class="pad-label">Giro horizontal</span>
+                            <div class="pad-controls">
+                                <button class="pad-btn" id="btn-left-prism" title="Girar esquerda">
+                                    <span class="pad-icon">↺</span>
+                                </button>
+                                <button class="pad-btn" id="btn-right-prism" title="Girar direita">
+                                    <span class="pad-icon">↻</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="pad-row">
+                            <span class="pad-label">Altura</span>
+                            <div class="pad-controls">
+                                <button class="pad-btn" id="btn-up-prism" title="Subir">
+                                    <span class="pad-icon">▲</span>
+                                </button>
+                                <button class="pad-btn" id="btn-down-prism" title="Descer">
+                                    <span class="pad-icon">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="hint-text">💡 Arraste a região de simulação para controlar a câmera.</p>
+                </div>
+            </div>
+
+            <!-- Coluna do Canvas -->
+            <div class="canvas-column">
+                <div class="canvas-wrapper">
+                    <div id="canvas-container-cuboid"></div>
+                    <div id="canvas-container-pyramid"></div>
+                    <div id="canvas-container-prism"></div>
+
+                    <div class="info-panel" id="info-panel">
+                        <div class="info-item"><strong>Dica:</strong> Clique na simulação ou nos botões da câmera para uma melhor experiência.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        let currentMode = null;
+        let sceneCuboid = null;
+        let scenePyramid = null;
+        let scenePrism = null;
+        let rendererCuboid = null;
+        let rendererPyramid = null;
+        let rendererPrism = null;
+        let animationId = null;
+
+        // Função para alternar tema
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.classList.contains('dark-mode');
+            const icon = document.getElementById('theme-icon');
+            const text = document.getElementById('theme-text');
+
+            if (isDark) {
+                body.classList.remove('dark-mode');
+                icon.textContent = '☀️';
+                text.textContent = 'Claro';
+                localStorage.setItem('theme', 'light');
+                updateSceneBackgrounds('light');
+            } else {
+                body.classList.add('dark-mode');
+                icon.textContent = '🌙';
+                text.textContent = 'Escuro';
+                localStorage.setItem('theme', 'dark');
+                updateSceneBackgrounds('dark');
+            }
+        }
+
+        // Carregar preferência de tema
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.remove('dark-mode');
+                document.getElementById('theme-icon').textContent = '☀️';
+                document.getElementById('theme-text').textContent = 'Claro';
+            }
+        });
+
+        // Atualizar background das cenas 3D
+        function updateSceneBackgrounds(theme) {
+            const bgColor = theme === 'dark' ? 0x0f3460 : 0xffffff;
+            if (sceneCuboid) sceneCuboid.background = new THREE.Color(bgColor);
+            if (scenePyramid) scenePyramid.background = new THREE.Color(bgColor);
+            if (scenePrism) scenePrism.background = new THREE.Color(bgColor);
+        }
+
+        function startSimulation(mode) {
+            currentMode = mode;
+            document.getElementById('home-screen').style.display = 'none';
+            document.getElementById('simulation-screen').classList.add('active');
+
+            document.getElementById('canvas-container-cuboid').classList.remove('active');
+            document.getElementById('canvas-container-pyramid').classList.remove('active');
+            document.getElementById('canvas-container-prism').classList.remove('active');
+            document.getElementById('controls-cuboid').classList.add('hidden');
+            document.getElementById('controls-pyramid').classList.add('hidden');
+            document.getElementById('controls-prism').classList.add('hidden');
+
+            if (mode === 'cuboid') {
+                document.getElementById('canvas-container-cuboid').classList.add('active');
+                document.getElementById('controls-cuboid').classList.remove('hidden');
+                initCuboidSimulation();
+            } else if (mode === 'pyramid') {
+                document.getElementById('canvas-container-pyramid').classList.add('active');
+                document.getElementById('controls-pyramid').classList.remove('hidden');
+                initPyramidSimulation();
+            } else {
+                document.getElementById('canvas-container-prism').classList.add('active');
+                document.getElementById('controls-prism').classList.remove('hidden');
+                initPrismSimulation();
+            }
+        }
+
+        function backToHome() {
+            document.getElementById('simulation-screen').classList.remove('active');
+            document.getElementById('home-screen').style.display = 'flex';
+
+            if (rendererCuboid) {
+                rendererCuboid.dispose();
+                const cont = document.getElementById('canvas-container-cuboid');
+                while (cont.firstChild) cont.removeChild(cont.firstChild);
+                rendererCuboid = null;
+            }
+            if (rendererPyramid) {
+                rendererPyramid.dispose();
+                const cont = document.getElementById('canvas-container-pyramid');
+                while (cont.firstChild) cont.removeChild(cont.firstChild);
+                rendererPyramid = null;
+            }
+            if (rendererPrism) {
+                rendererPrism.dispose();
+                const cont = document.getElementById('canvas-container-prism');
+                while (cont.firstChild) cont.removeChild(cont.firstChild);
+                rendererPrism = null;
+            }
+            if (animationId) cancelAnimationFrame(animationId);
+
+            currentMode = null;
+        }
+
+        // Função auxiliar para drag (mouse e touch)
+        function setupDragCamera(container, state) {
+            let isDragging = false;
+            let lastX = 0;
+            let lastY = 0;
+
+            const dragSensitivityX = 0.005;
+            const dragSensitivityY = 0.02;
+
+            function startDrag(clientX, clientY) {
+                isDragging = true;
+                lastX = clientX;
+                lastY = clientY;
+                state.usePerspective();
+            }
+
+            function moveDrag(clientX, clientY) {
+                if (!isDragging) return;
+                const dx = clientX - lastX;
+                const dy = clientY - lastY;
+                lastX = clientX;
+                lastY = clientY;
+
+                state.angle += -dx * dragSensitivityX;
+                state.height = Math.min(state.maxHeight, Math.max(state.minHeight, state.height + dy * dragSensitivityY));
+            }
+
+            function endDrag() {
+                isDragging = false;
+            }
+
+            container.addEventListener('mousedown', e => {
+                e.preventDefault();
+                startDrag(e.clientX, e.clientY);
+            });
+
+            window.addEventListener('mousemove', e => {
+                if (!isDragging) return;
+                moveDrag(e.clientX, e.clientY);
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isDragging) return;
+                endDrag();
+            });
+
+            container.addEventListener('touchstart', e => {
+                if (e.touches.length !== 1) return;
+                const t = e.touches[0];
+                e.preventDefault();
+                startDrag(t.clientX, t.clientY);
+            }, { passive: false });
+
+            container.addEventListener('touchmove', e => {
+                if (!isDragging || e.touches.length !== 1) return;
+                const t = e.touches[0];
+                e.preventDefault();
+                moveDrag(t.clientX, t.clientY);
+            }, { passive: false });
+
+            container.addEventListener('touchend', e => {
+                if (!isDragging) return;
+                e.preventDefault();
+                endDrag();
+            });
+
+            container.addEventListener('touchcancel', e => {
+                if (!isDragging) return;
+                e.preventDefault();
+                endDrag();
+            });
+        }
+
+        // ====== CUBOIDE ======
+function initCuboidSimulation() {
+    const isDark = document.body.classList.contains('dark-mode');
+    sceneCuboid = new THREE.Scene();
+    sceneCuboid.background = new THREE.Color(isDark ? 0x0f3460 : 0xffffff);
+
+    const container = document.getElementById('canvas-container-cuboid');
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    const perspCameraCuboid = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+    const orthoCameraCuboid = new THREE.OrthographicCamera(
+        width / -40,
+        width / 40,
+        height / 40,
+        height / -40,
+        0.1,
+        1000
+    );
+    orthoCameraCuboid.position.set(0, 0, 20);
+    orthoCameraCuboid.lookAt(0, 0, 0);
+
+    let activeCameraCuboid = orthoCameraCuboid;
+    let cameraAngleCuboid = 0;
+    let cameraHeightCuboid = 3;
+
+    container.innerHTML = '';
+    rendererCuboid = new THREE.WebGLRenderer({ antialias: true });
+    rendererCuboid.setSize(width, height);
+    rendererCuboid.shadowMap.enabled = true;
+    container.appendChild(rendererCuboid.domElement);
+
+    const ambientLightCuboid = new THREE.AmbientLight(0xffffff, 0.8);
+    sceneCuboid.add(ambientLightCuboid);
+
+    const dirLightCuboid = new THREE.DirectionalLight(0xffffff, 0.6);
+    dirLightCuboid.position.set(0, 0, 10);
+    dirLightCuboid.castShadow = true;
+    sceneCuboid.add(dirLightCuboid);
+
+    const gridCuboid = new THREE.GridHelper(20, 20, 0xbdc3c7, 0xe0e0e0);
+    gridCuboid.rotation.x = Math.PI / 2;
+    gridCuboid.position.z = -0.05;
+    sceneCuboid.add(gridCuboid);
+
+    const axesHelper = new THREE.AxesHelper(8);
+    sceneCuboid.add(axesHelper);
+
+    const squareGeo = new THREE.PlaneGeometry(2, 2);
+    const materials = [0x3498db, 0xe74c3c, 0x2ecc71, 0xf1c40f, 0x9b59b6, 0xe67e22].map(c =>
+        new THREE.MeshStandardMaterial({
+            color: c,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.9
+        })
+    );
+
+    const rootGroup = new THREE.Group();
+    sceneCuboid.add(rootGroup);
+
+    const centerMesh = new THREE.Mesh(squareGeo, materials[0]);
+    rootGroup.add(centerMesh);
+
+    const leftPivot = new THREE.Group();
+    leftPivot.position.set(-1, 0, 0);
+    rootGroup.add(leftPivot);
+    const leftMesh = new THREE.Mesh(squareGeo, materials[1]);
+    leftMesh.position.set(-1, 0, 0);
+    leftPivot.add(leftMesh);
+
+    const rightPivot = new THREE.Group();
+    rightPivot.position.set(1, 0, 0);
+    rootGroup.add(rightPivot);
+    const rightMesh = new THREE.Mesh(squareGeo, materials[2]);
+    rightMesh.position.set(1, 0, 0);
+    rightPivot.add(rightMesh);
+
+    const topPivot = new THREE.Group();
+    topPivot.position.set(0, 1, 0);
+    rootGroup.add(topPivot);
+    const topMesh = new THREE.Mesh(squareGeo, materials[3]);
+    topMesh.position.set(0, 1, 0);
+    topPivot.add(topMesh);
+
+    const bottomPivot1 = new THREE.Group();
+    bottomPivot1.position.set(0, -1, 0);
+    rootGroup.add(bottomPivot1);
+    const bottomMesh1 = new THREE.Mesh(squareGeo, materials[4]);
+    bottomMesh1.position.set(0, -1, 0);
+    bottomPivot1.add(bottomMesh1);
+
+    const bottomPivot2 = new THREE.Group();
+    bottomPivot2.position.set(0, -2, 0);
+    bottomPivot1.add(bottomPivot2);
+    const bottomMesh2 = new THREE.Mesh(squareGeo, materials[5]);
+    bottomMesh2.position.set(0, -1, 0);
+    bottomPivot2.add(bottomMesh2);
+
+    const slider = document.getElementById('fold-slider');
+    const sliderVal = document.getElementById('fold-cuboid-value');
+
+    let speedFactorCuboid = 1.0;
+    const speedSliderCuboid = document.getElementById('speed-slider-cuboid');
+    const speedValueCuboid  = document.getElementById('speed-value-cuboid');
+
+    speedSliderCuboid.addEventListener('input', e => {
+        speedFactorCuboid = parseFloat(e.target.value);
+        speedValueCuboid.textContent = speedFactorCuboid.toFixed(1) + 'x';
+    });
+
+    function updateFold(rad) {
+        leftPivot.rotation.y = rad;
+        rightPivot.rotation.y = -rad;
+        topPivot.rotation.x = rad;
+        bottomPivot1.rotation.x = -rad;
+        bottomPivot2.rotation.x = -rad;
+    }
+
+    slider.addEventListener('input', e => {
+        const v = parseFloat(e.target.value);
+        updateFold(v);
+        sliderVal.textContent = v.toFixed(3);
+    });
+
+    let isAnimating = false;
+    let isCycling = false;
+
+    function animateOnceCuboid() {
+        return new Promise(resolve => {
+            if (isAnimating) return resolve();
+            isAnimating = true;
+            const start = performance.now();
+            const baseDuration = 1000;
+            const duration = baseDuration / speedFactorCuboid;
+            const maxRad = Math.PI / 2;
+
+            function step(now) {
+                const t = Math.min(1, (now - start) / duration);
+                const angle = t * maxRad;
+                slider.value = angle.toFixed(4);
+                sliderVal.textContent = angle.toFixed(3);
+                updateFold(angle);
+                if (t < 1) requestAnimationFrame(step);
+                else {
+                    isAnimating = false;
+                    resolve();
+                }
+            }
+            requestAnimationFrame(step);
+        });
+    }
+
+    async function startCycleCuboid() {
+        isCycling = true;
+        document.getElementById('btn-cycle').style.display = 'none';
+        document.getElementById('btn-stop-cycle').style.display = 'inline-block';
+        while (isCycling) {
+            await animateOnceCuboid();
+            await new Promise(r => setTimeout(r, 1000 / speedFactorCuboid));
+            slider.value = 0;
+            sliderVal.textContent = '0.000';
+            updateFold(0);
+            await new Promise(r => setTimeout(r, 500 / speedFactorCuboid));
+        }
+        document.getElementById('btn-cycle').style.display = 'inline-block';
+        document.getElementById('btn-stop-cycle').style.display = 'none';
+    }
+
+    document.getElementById('btn-animate').onclick = animateOnceCuboid;
+    document.getElementById('btn-reset').onclick = () => {
+        slider.value = 0;
+        sliderVal.textContent = '0.000';
+        updateFold(0);
+    };
+    document.getElementById('btn-cycle').onclick = startCycleCuboid;
+    document.getElementById('btn-stop-cycle').onclick = () => isCycling = false;
+
+    let isMovingLeftCuboid = false, isMovingRightCuboid = false, isMovingUpCuboid = false, isMovingDownCuboid = false;
+
+    const btnLeft  = document.getElementById('btn-left');
+    const btnRight = document.getElementById('btn-right');
+    const btnUp    = document.getElementById('btn-up');
+    const btnDown  = document.getElementById('btn-down');
+
+    btnLeft.addEventListener('mousedown', () => { isMovingLeftCuboid = true; activeCameraCuboid = perspCameraCuboid; });
+    btnLeft.addEventListener('mouseup',   () => { isMovingLeftCuboid = false; });
+    btnLeft.addEventListener('mouseleave',() => { isMovingLeftCuboid = false; });
+
+    btnRight.addEventListener('mousedown', () => { isMovingRightCuboid = true; activeCameraCuboid = perspCameraCuboid; });
+    btnRight.addEventListener('mouseup',   () => { isMovingRightCuboid = false; });
+    btnRight.addEventListener('mouseleave',() => { isMovingRightCuboid = false; });
+
+    btnUp.addEventListener('mousedown', () => { isMovingUpCuboid = true; activeCameraCuboid = perspCameraCuboid; });
+    btnUp.addEventListener('mouseup',   () => { isMovingUpCuboid = false; });
+    btnUp.addEventListener('mouseleave',() => { isMovingUpCuboid = false; });
+
+    btnDown.addEventListener('mousedown', () => { isMovingDownCuboid = true; activeCameraCuboid = perspCameraCuboid; });
+    btnDown.addEventListener('mouseup',   () => { isMovingDownCuboid = false; });
+    btnDown.addEventListener('mouseleave',() => { isMovingDownCuboid = false; });
+
+    btnLeft.addEventListener('touchstart', e => {
+        e.preventDefault();
+        isMovingLeftCuboid = true;
+        activeCameraCuboid = perspCameraCuboid;
+    });
+    btnLeft.addEventListener('touchend', e => {
+        e.preventDefault();
+        isMovingLeftCuboid = false;
+    });
+    btnLeft.addEventListener('touchcancel', e => {
+        e.preventDefault();
+        isMovingLeftCuboid = false;
+    });
+
+    btnRight.addEventListener('touchstart', e => {
+        e.preventDefault();
+        isMovingRightCuboid = true;
+        activeCameraCuboid = perspCameraCuboid;
+    });
+    btnRight.addEventListener('touchend', e => {
+        e.preventDefault();
+        isMovingRightCuboid = false;
+    });
+    btnRight.addEventListener('touchcancel', e => {
+        e.preventDefault();
+        isMovingRightCuboid = false;
+    });
+
+    btnUp.addEventListener('touchstart', e => {
+        e.preventDefault();
+        isMovingUpCuboid = true;
+        activeCameraCuboid = perspCameraCuboid;
+    });
+    btnUp.addEventListener('touchend', e => {
+        e.preventDefault();
+        isMovingUpCuboid = false;
+    });
+    btnUp.addEventListener('touchcancel', e => {
+        e.preventDefault();
+        isMovingUpCuboid = false;
+    });
+
+    btnDown.addEventListener('touchstart', e => {
+        e.preventDefault();
+        isMovingDownCuboid = true;
+        activeCameraCuboid = perspCameraCuboid;
+    });
+    btnDown.addEventListener('touchend', e => {
+        e.preventDefault();
+        isMovingDownCuboid = false;
+    });
+    btnDown.addEventListener('touchcancel', e => {
+        e.preventDefault();
+        isMovingDownCuboid = false;
+    });
+
+    document.getElementById('btn-default').onclick = () => {
+        activeCameraCuboid = orthoCameraCuboid;
+        cameraAngleCuboid = 0;
+        cameraHeightCuboid = 3;
+    };
+
+    function updatePerspCameraCuboid() {
+        const x = 12 * Math.cos(cameraAngleCuboid);
+        const y = 12 * Math.sin(cameraAngleCuboid);
+        const z = cameraHeightCuboid;
+        perspCameraCuboid.position.set(x, y, z);
+        perspCameraCuboid.lookAt(0, 0, 0);
+        perspCameraCuboid.up.set(0, 0, 1);
+    }
+
+    setupDragCamera(container, {
+        get angle() { return cameraAngleCuboid; },
+        set angle(v) { cameraAngleCuboid = v; },
+        get height() { return cameraHeightCuboid; },
+        set height(v) { cameraHeightCuboid = v; },
+        minHeight: 0.5,
+        maxHeight: 20,
+        usePerspective: () => { activeCameraCuboid = perspCameraCuboid; }
+    });
+
+    function animateCuboid() {
+        if (currentMode !== 'cuboid') return;
+        animationId = requestAnimationFrame(animateCuboid);
+
+        if (isMovingLeftCuboid) cameraAngleCuboid += 0.03;
+        if (isMovingRightCuboid) cameraAngleCuboid -= 0.03;
+        if (isMovingUpCuboid) cameraHeightCuboid = Math.min(20, cameraHeightCuboid + 0.1);
+        if (isMovingDownCuboid) cameraHeightCuboid = Math.max(0.5, cameraHeightCuboid - 0.1);
+
+        updatePerspCameraCuboid();
+        rendererCuboid.render(sceneCuboid, activeCameraCuboid);
+    }
+
+    animateCuboid();
+}
+
+
+        // ====== PIRÂMIDES ======
+        function initPyramidSimulation() {
+            const isDark = document.body.classList.contains('dark-mode');
+            scenePyramid = new THREE.Scene();
+            scenePyramid.background = new THREE.Color(isDark ? 0x0f3460 : 0xffffff);
+
+            const container = document.getElementById('canvas-container-pyramid');
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            const aspect = width / height;
+            const orthoSize = 15;
+
+            const perspCameraPyramid = new THREE.PerspectiveCamera(45, aspect, 0.1, 1000);
+            const orthoCameraPyramid = new THREE.OrthographicCamera(
+                -orthoSize * aspect,
+                 orthoSize * aspect,
+                 orthoSize,
+                -orthoSize,
+                0.1,
+                1000
+            );
+
+            orthoCameraPyramid.position.set(0, 0, 50);
+            orthoCameraPyramid.lookAt(0, 0, 0);
+            orthoCameraPyramid.up.set(0, 1, 0);
+
+            let activeCameraPyramid = orthoCameraPyramid;
+            let cameraAnglePyramid = 0;
+            let cameraHeightPyramid = 8;
+
+            let numSides = 3;
+            let baseRadius = 2.5;
+            let triangleHeight = 3.0;
+
+            let foldAngleRad = 0;
+            let wMinRad = 0;
+            let wMaxRad = Math.PI;
+
+            let speedFactor = 1.0;
+
+            container.innerHTML = '';
+            rendererPyramid = new THREE.WebGLRenderer({ antialias: true });
+            rendererPyramid.setSize(width, height);
+            rendererPyramid.shadowMap.enabled = true;
+            container.appendChild(rendererPyramid.domElement);
+
+            const ambientLightPyramid = new THREE.AmbientLight(0xffffff, 0.8);
+            scenePyramid.add(ambientLightPyramid);
+
+            const dirLightPyramid = new THREE.DirectionalLight(0xffffff, 0.7);
+            dirLightPyramid.position.set(10, -10, 15);
+            dirLightPyramid.castShadow = true;
+            scenePyramid.add(dirLightPyramid);
+
+            const gridPyramid = new THREE.GridHelper(40, 40, 0xaaaaaa, 0xdddddd);
+            gridPyramid.rotation.x = Math.PI / 2;
+            gridPyramid.position.z = 0;
+            scenePyramid.add(gridPyramid);
+
+            const axesHelper = new THREE.AxesHelper(10);
+            scenePyramid.add(axesHelper);
+
+            const pyrRootGroup = new THREE.Group();
+            scenePyramid.add(pyrRootGroup);
+
+            let currentPolygonMesh = null;
+            let currentTrianglePivots = [];
+
+            const apothemSpan = document.getElementById('b-val');
+            const kSpan = document.getElementById('k-val');
+            const aSpan = document.getElementById('a-val');
+
+            const sidesSlider = document.getElementById('sides-slider');
+            const sidesValue = document.getElementById('sides-value');
+            const radiusSlider = document.getElementById('radius-slider');
+            const radiusValue = document.getElementById('radius-value');
+            const heightSlider = document.getElementById('height-slider');
+            const heightValue = document.getElementById('height-value');
+            const foldAngleSlider = document.getElementById('fold-angle-slider');
+            const foldAngleValue = document.getElementById('fold-angle-value');
+            const btnSimulateFold = document.getElementById('btn-simulate-fold');
+
+            const speedSlider = document.getElementById('speed-slider');
+            const speedValue = document.getElementById('speed-value');
+
+            speedSlider.addEventListener('input', e => {
+                speedFactor = parseFloat(e.target.value);
+                speedValue.textContent = speedFactor.toFixed(1) + 'x';
+            });
+
+            function radToDeg(rad) {
+                return rad * 180 / Math.PI;
+            }
+
+            function computeKAndW() {
+                const a = triangleHeight;
+                const R = baseRadius;
+                const b = R * Math.cos(Math.PI / numSides);
+
+                const ratio = Math.min(Math.max(b / a, -1), 1);
+                const kRad = Math.acos(ratio);
+
+                wMinRad = kRad;
+                wMaxRad = Math.PI;
+
+                foldAngleSlider.min = wMinRad;
+                foldAngleSlider.max = wMaxRad;
+
+                if (foldAngleRad < wMinRad) foldAngleRad = wMinRad;
+                if (foldAngleRad > wMaxRad) foldAngleRad = wMaxRad;
+
+                apothemSpan.textContent = b.toFixed(3);
+                kSpan.textContent = kRad.toFixed(3);
+                aSpan.textContent = a.toFixed(3);
+            }
+
+            function buildGeometry(sides, height, radius) {
+                if (currentPolygonMesh) {
+                    pyrRootGroup.remove(currentPolygonMesh);
+                    if (currentPolygonMesh.geometry) currentPolygonMesh.geometry.dispose();
+                    currentPolygonMesh = null;
+                }
+                currentTrianglePivots.forEach(p => {
+                    pyrRootGroup.remove(p);
+                    p.children.forEach(ch => ch.geometry && ch.geometry.dispose());
+                });
+                currentTrianglePivots = [];
+
+                const shape = new THREE.Shape();
+                for (let i = 0; i < sides; i++) {
+                    const ang = (i / sides) * Math.PI * 2;
+                    const x = Math.cos(ang) * radius;
+                    const y = Math.sin(ang) * radius;
+                    if (i === 0) shape.moveTo(x, y);
+                    else shape.lineTo(x, y);
+                }
+                shape.closePath();
+
+                const baseGeo = new THREE.ShapeGeometry(shape);
+                const baseMat = new THREE.MeshStandardMaterial({
+                    color: 0x3498db,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.9,
+                    roughness: 0.5,
+                    metalness: 0.1
+                });
+                const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+                baseMesh.position.set(0, 0, 0);
+                baseMesh.receiveShadow = true;
+                pyrRootGroup.add(baseMesh);
+                currentPolygonMesh = baseMesh;
+
+                const triMat = new THREE.MeshStandardMaterial({
+                    color: 0xe74c3c,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.9,
+                    roughness: 0.5,
+                    metalness: 0.1
+                });
+
+                const a = height;
+
+                for (let i = 0; i < sides; i++) {
+                    const ang1 = (i / sides) * Math.PI * 2;
+                    const ang2 = ((i + 1) / sides) * Math.PI * 2;
+
+                    const v1 = new THREE.Vector3(Math.cos(ang1) * radius, Math.sin(ang1) * radius, 0);
+                    const v2 = new THREE.Vector3(Math.cos(ang2) * radius, Math.sin(ang2) * radius, 0);
+
+                    const edgeCenter = new THREE.Vector3().addVectors(v1, v2).multiplyScalar(0.5);
+
+                    const edge = v2.clone().sub(v1);
+                    const edgeDir = edge.clone().normalize();
+
+                    const outDir = new THREE.Vector3(-edgeDir.y, edgeDir.x, 0).normalize();
+
+                    const apexPlanar = edgeCenter.clone().add(outDir.clone().multiplyScalar(a));
+
+                    const pivot = new THREE.Group();
+                    pivot.position.copy(edgeCenter);
+                    pyrRootGroup.add(pivot);
+
+                    const v1Rel = v1.clone().sub(edgeCenter);
+                    const v2Rel = v2.clone().sub(edgeCenter);
+                    const apexRel = apexPlanar.clone().sub(edgeCenter);
+
+                    const triGeo = new THREE.BufferGeometry();
+                    const positions = new Float32Array([
+                        v1Rel.x, v1Rel.y, v1Rel.z,
+                        v2Rel.x, v2Rel.y, v2Rel.z,
+                        apexRel.x, apexRel.y, apexRel.z
+                    ]);
+                    triGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                    triGeo.computeVertexNormals();
+
+                    const triMesh = new THREE.Mesh(triGeo, triMat);
+                    triMesh.castShadow = true;
+                    pivot.add(triMesh);
+
+                    pivot.userData.edgeDir = edgeDir;
+                    currentTrianglePivots.push(pivot);
+                }
+
+                scenePyramid.updateMatrixWorld(true);
+            }
+
+            function setFoldAngle(angleRad) {
+                currentTrianglePivots.forEach(pivot => {
+                    const axis = pivot.userData.edgeDir;
+                    pivot.setRotationFromAxisAngle(axis, angleRad);
+                });
+                scenePyramid.updateMatrixWorld(true);
+            }
+
+            function updateSliderDisplay() {
+                foldAngleSlider.value = foldAngleRad;
+                const deg = radToDeg(foldAngleRad);
+                foldAngleValue.textContent = foldAngleRad.toFixed(3) + ' rad (' + deg.toFixed(1) + '°)';
+            }
+
+            computeKAndW();
+            buildGeometry(numSides, triangleHeight, baseRadius);
+            foldAngleRad = wMinRad;
+            setFoldAngle(foldAngleRad);
+            updateSliderDisplay();
+
+            sidesSlider.addEventListener('input', e => {
+                numSides = parseInt(e.target.value, 10);
+                sidesValue.textContent = numSides;
+                computeKAndW();
+                buildGeometry(numSides, triangleHeight, baseRadius);
+                if (foldAngleRad < wMinRad) foldAngleRad = wMinRad;
+                if (foldAngleRad > wMaxRad) foldAngleRad = wMaxRad;
+                setFoldAngle(foldAngleRad);
+                updateSliderDisplay();
+            });
+
+            radiusSlider.addEventListener('input', e => {
+                baseRadius = parseFloat(e.target.value);
+                radiusValue.textContent = baseRadius.toFixed(1);
+                computeKAndW();
+                buildGeometry(numSides, triangleHeight, baseRadius);
+                if (foldAngleRad < wMinRad) foldAngleRad = wMinRad;
+                if (foldAngleRad > wMaxRad) foldAngleRad = wMaxRad;
+                setFoldAngle(foldAngleRad);
+                updateSliderDisplay();
+            });
+
+            heightSlider.addEventListener('input', e => {
+                triangleHeight = parseFloat(e.target.value);
+                heightValue.textContent = triangleHeight.toFixed(1);
+                computeKAndW();
+                buildGeometry(numSides, triangleHeight, baseRadius);
+                if (foldAngleRad < wMinRad) foldAngleRad = wMinRad;
+                if (foldAngleRad > wMaxRad) foldAngleRad = wMaxRad;
+                setFoldAngle(foldAngleRad);
+                updateSliderDisplay();
+            });
+
+            foldAngleSlider.addEventListener('input', e => {
+                const val = parseFloat(e.target.value);
+                foldAngleRad = Math.min(Math.max(val, wMinRad), wMaxRad);
+                setFoldAngle(foldAngleRad);
+                updateSliderDisplay();
+            });
+
+            let isSimulatingFold = false;
+            let loopSimulate = false;
+
+            btnSimulateFold.onclick = () => {
+                if (isSimulatingFold) {
+                    loopSimulate = false;
+                    return;
+                }
+                loopSimulate = true;
+
+                const runCycle = () => {
+                    if (!loopSimulate || currentMode !== 'pyramid') {
+                        isSimulatingFold = false;
+                        return;
+                    }
+
+                    isSimulatingFold = true;
+                    const minAngle = wMinRad;
+                    const maxAngle = wMaxRad;
+                    const baseDuration = 2000;
+                    const duration = baseDuration / speedFactor;
+
+                    const startTime = performance.now();
+
+                    const step = now => {
+                        const t = Math.min(1, (now - startTime) / duration);
+                        foldAngleRad = minAngle + t * (maxAngle - minAngle);
+                        setFoldAngle(foldAngleRad);
+                        updateSliderDisplay();
+
+                        if (t < 1 && loopSimulate && currentMode === 'pyramid') {
+                            requestAnimationFrame(step);
+                        } else if (loopSimulate && currentMode === 'pyramid') {
+                            foldAngleRad = minAngle;
+                            setFoldAngle(foldAngleRad);
+                            updateSliderDisplay();
+                            runCycle();
+                        } else {
+                            isSimulatingFold = false;
+                        }
+                    };
+
+                    foldAngleRad = minAngle;
+                    setFoldAngle(foldAngleRad);
+                    updateSliderDisplay();
+                    requestAnimationFrame(step);
+                };
+
+                runCycle();
+            };
+
+            let isMovingLeftPyr = false, isMovingRightPyr = false, isMovingUpPyr = false, isMovingDownPyr = false;
+
+            const btnLeftPyr  = document.getElementById('btn-left-pyr');
+            const btnRightPyr = document.getElementById('btn-right-pyr');
+            const btnUpPyr    = document.getElementById('btn-up-pyr');
+            const btnDownPyr  = document.getElementById('btn-down-pyr');
+
+            btnLeftPyr.addEventListener('mousedown', () => { isMovingLeftPyr = true; activeCameraPyramid = perspCameraPyramid; });
+            btnLeftPyr.addEventListener('mouseup',   () => { isMovingLeftPyr = false; });
+            btnLeftPyr.addEventListener('mouseleave',() => { isMovingLeftPyr = false; });
+
+            btnRightPyr.addEventListener('mousedown', () => { isMovingRightPyr = true; activeCameraPyramid = perspCameraPyramid; });
+            btnRightPyr.addEventListener('mouseup',   () => { isMovingRightPyr = false; });
+            btnRightPyr.addEventListener('mouseleave',() => { isMovingRightPyr = false; });
+
+            btnUpPyr.addEventListener('mousedown', () => { isMovingUpPyr = true; activeCameraPyramid = perspCameraPyramid; });
+            btnUpPyr.addEventListener('mouseup',   () => { isMovingUpPyr = false; });
+            btnUpPyr.addEventListener('mouseleave',() => { isMovingUpPyr = false; });
+
+            btnDownPyr.addEventListener('mousedown', () => { isMovingDownPyr = true; activeCameraPyramid = perspCameraPyramid; });
+            btnDownPyr.addEventListener('mouseup',   () => { isMovingDownPyr = false; });
+            btnDownPyr.addEventListener('mouseleave',() => { isMovingDownPyr = false; });
+
+            btnLeftPyr.addEventListener('touchstart', e => {
+                e.preventDefault();
+                isMovingLeftPyr = true;
+                activeCameraPyramid = perspCameraPyramid;
+            });
+            btnLeftPyr.addEventListener('touchend', e => {
+                e.preventDefault();
+                isMovingLeftPyr = false;
+            });
+            btnLeftPyr.addEventListener('touchcancel', e => {
+                e.preventDefault();
+                isMovingLeftPyr = false;
+            });
+
+            btnRightPyr.addEventListener('touchstart', e => {
+                e.preventDefault();
+                isMovingRightPyr = true;
+                activeCameraPyramid = perspCameraPyramid;
+            });
+            btnRightPyr.addEventListener('touchend', e => {
+                e.preventDefault();
+                isMovingRightPyr = false;
+            });
+            btnRightPyr.addEventListener('touchcancel', e => {
+                e.preventDefault();
+                isMovingRightPyr = false;
+            });
+
+            btnUpPyr.addEventListener('touchstart', e => {
+                e.preventDefault();
+                isMovingUpPyr = true;
+                activeCameraPyramid = perspCameraPyramid;
+            });
+            btnUpPyr.addEventListener('touchend', e => {
+                e.preventDefault();
+                isMovingUpPyr = false;
+            });
+            btnUpPyr.addEventListener('touchcancel', e => {
+                e.preventDefault();
+                isMovingUpPyr = false;
+            });
+
+            btnDownPyr.addEventListener('touchstart', e => {
+                e.preventDefault();
+                isMovingDownPyr = true;
+                activeCameraPyramid = perspCameraPyramid;
+            });
+            btnDownPyr.addEventListener('touchend', e => {
+                e.preventDefault();
+                isMovingDownPyr = false;
+            });
+            btnDownPyr.addEventListener('touchcancel', e => {
+                e.preventDefault();
+                isMovingDownPyr = false;
+            });
+
+            document.getElementById('btn-default-pyr').onclick = () => {
+                activeCameraPyramid = orthoCameraPyramid;
+                cameraAnglePyramid = 0;
+                cameraHeightPyramid = 8;
+                orthoCameraPyramid.position.set(0, 0, 50);
+                orthoCameraPyramid.lookAt(0, 0, 0);
+                orthoCameraPyramid.up.set(0, 1, 0);
+            };
+
+            function updatePerspCameraPyramid() {
+                const radiusCam = 20;
+                const x = radiusCam * Math.cos(cameraAnglePyramid);
+                const y = radiusCam * Math.sin(cameraAnglePyramid);
+                const z = cameraHeightPyramid;
+                perspCameraPyramid.position.set(x, y, z);
+                perspCameraPyramid.lookAt(0, 0, 0);
+                perspCameraPyramid.up.set(0, 0, 1);
+            }
+
+            setupDragCamera(container, {
+                get angle() { return cameraAnglePyramid; },
+                set angle(v) { cameraAnglePyramid = v; },
+                get height() { return cameraHeightPyramid; },
+                set height(v) { cameraHeightPyramid = v; },
+                minHeight: 1,
+                maxHeight: 30,
+                usePerspective: () => { activeCameraPyramid = perspCameraPyramid; }
+            });
+
+            function animatePyramid() {
+                if (currentMode !== 'pyramid') return;
+                animationId = requestAnimationFrame(animatePyramid);
+
+                if (isMovingLeftPyr) cameraAnglePyramid += 0.03;
+                if (isMovingRightPyr) cameraAnglePyramid -= 0.03;
+                if (isMovingUpPyr) cameraHeightPyramid = Math.min(30, cameraHeightPyramid + 0.1);
+                if (isMovingDownPyr) cameraHeightPyramid = Math.max(1, cameraHeightPyramid - 0.1);
+
+                updatePerspCameraPyramid();
+                rendererPyramid.render(scenePyramid, activeCameraPyramid);
+            }
+
+            animatePyramid();
+        }
+
+        // ====== PRISMAS ======
+function initPrismSimulation() {
+    const isDark = document.body.classList.contains('dark-mode');
+    scenePrism = new THREE.Scene();
+    scenePrism.background = new THREE.Color(isDark ? 0x0f3460 : 0xffffff);
+
+    const container = document.getElementById('canvas-container-prism');
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    const aspect = width / height;
+    const orthoSize = 15;
+
+    const perspCameraPrism = new THREE.PerspectiveCamera(45, aspect, 0.1, 1000);
+    const orthoCameraPrism = new THREE.OrthographicCamera(
+        -orthoSize * aspect,
+         orthoSize * aspect,
+         orthoSize,
+        -orthoSize,
+        0.1,
+        1000
+    );
+
+    orthoCameraPrism.position.set(0, 0, 50);
+    orthoCameraPrism.lookAt(0, 0, 0);
+    orthoCameraPrism.up.set(0, 1, 0);
+
+    let activeCameraPrism = orthoCameraPrism;
+    let cameraAnglePrism = 0;
+    let cameraHeightPrism = 8;
+
+    let numSides   = 3;
+    let baseRadius = 2.5;
+    let faceHeight = 3.0;
+
+    let foldFacesRad = Math.PI / 2;
+    let baseSelfAngleRad = 0;
+    let baseAroundBaseAngleRad = 0;
+
+    let speedFactor  = 1.0;
+
+    container.innerHTML = '';
+    rendererPrism = new THREE.WebGLRenderer({ antialias: true });
+    rendererPrism.setSize(width, height);
+    rendererPrism.shadowMap.enabled = true;
+    container.appendChild(rendererPrism.domElement);
+
+    const ambientLightPrism = new THREE.AmbientLight(0xffffff, 0.8);
+    scenePrism.add(ambientLightPrism);
+
+    const dirLightPrism = new THREE.DirectionalLight(0xffffff, 0.7);
+    dirLightPrism.position.set(10, -10, 15);
+    dirLightPrism.castShadow = true;
+    scenePrism.add(dirLightPrism);
+
+    const gridPrism = new THREE.GridHelper(40, 40, 0xaaaaaa, 0xdddddd);
+    gridPrism.rotation.x = Math.PI / 2;
+    gridPrism.position.z = 0;
+    scenePrism.add(gridPrism);
+
+    const axesHelper = new THREE.AxesHelper(10);
+    scenePrism.add(axesHelper);
+
+    const prismRootGroup = new THREE.Group();
+    scenePrism.add(prismRootGroup);
+
+    let baseMesh1 = null;
+    let baseMesh2 = null;
+
+    let baseSelfPivot = null;
+    let baseAroundBasePivot = null;
+    let baseEdgeDir = null;
+
+    let lateralPivots = [];
+
+    const apothemSpan = document.getElementById('b-val-prism');
+    const kSpan       = document.getElementById('k-val-prism');
+    const aSpan       = document.getElementById('a-val-prism');
+
+    const sidesSlider     = document.getElementById('sides-slider-prism');
+    const sidesValue      = document.getElementById('sides-value-prism');
+    const radiusSlider    = document.getElementById('radius-slider-prism');
+    const radiusValue     = document.getElementById('radius-value-prism');
+    const heightSlider    = document.getElementById('height-slider-prism');
+    const heightValue     = document.getElementById('height-value-prism');
+
+    const animSlider      = document.getElementById('anim-progress-slider-prism');
+    const animValue       = document.getElementById('anim-progress-value-prism');
+
+    const btnSimulateFold = document.getElementById('btn-simulate-fold-prism');
+
+    const speedSlider = document.getElementById('speed-slider-prism');
+    const speedValue  = document.getElementById('speed-value-prism');
+
+    speedSlider.addEventListener('input', e => {
+        speedFactor = parseFloat(e.target.value);
+        speedValue.textContent = speedFactor.toFixed(1) + 'x';
+    });
+
+    function computeKAndW() {
+        const a = faceHeight;
+        const R = baseRadius;
+        const b = R * Math.cos(Math.PI / numSides);
+
+        const ratio = Math.min(Math.max(b / a, -1), 1);
+        const kRad  = Math.acos(ratio);
+
+        apothemSpan.textContent = b.toFixed(3);
+        kSpan.textContent       = kRad.toFixed(3);
+        aSpan.textContent       = a.toFixed(3);
+    }
+
+    function disposeBasePivots() {
+        if (baseSelfPivot && baseMesh2) {
+            baseSelfPivot.remove(baseMesh2);
+        }
+        if (baseAroundBasePivot && baseSelfPivot) {
+            baseAroundBasePivot.remove(baseSelfPivot);
+        }
+        if (baseSelfPivot) {
+            prismRootGroup.remove(baseSelfPivot);
+            baseSelfPivot = null;
+        }
+        if (baseAroundBasePivot) {
+            prismRootGroup.remove(baseAroundBasePivot);
+            baseAroundBasePivot = null;
+        }
+    }
+
+    function buildGeometry(sides, height, radius) {
+        if (baseMesh1) {
+            prismRootGroup.remove(baseMesh1);
+            baseMesh1.geometry.dispose();
+            baseMesh1 = null;
+        }
+        if (baseMesh2) {
+            disposeBasePivots();
+            baseMesh2.geometry && baseMesh2.geometry.dispose();
+            baseMesh2 = null;
+        }
+
+        lateralPivots.forEach(p => {
+            prismRootGroup.remove(p);
+            p.children.forEach(ch => ch.geometry && ch.geometry.dispose());
+        });
+        lateralPivots = [];
+        baseEdgeDir   = null;
+
+        const shape = new THREE.Shape();
+        const vertices = [];
+        for (let i = 0; i < sides; i++) {
+            const theta = (i / sides) * Math.PI * 2;
+            const x   = Math.cos(theta) * radius;
+            const y   = Math.sin(theta) * radius;
+            vertices.push(new THREE.Vector3(x, y, 0));
+            if (i === 0) shape.moveTo(x, y);
+            else shape.lineTo(x, y);
+        }
+        shape.closePath();
+
+        const baseGeo = new THREE.ShapeGeometry(shape);
+        const baseMat1 = new THREE.MeshStandardMaterial({
+            color: 0xFFA500,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.9,
+            roughness: 0.5,
+            metalness: 0.1
+        });
+        const baseMat2 = new THREE.MeshStandardMaterial({
+            color: 0xFFA500,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.9,
+            roughness: 0.5,
+            metalness: 0.1
+        });
+
+        baseMesh1 = new THREE.Mesh(baseGeo, baseMat1);
+        baseMesh1.position.set(0, 0, 0);
+        baseMesh1.receiveShadow = true;
+        prismRootGroup.add(baseMesh1);
+
+        const v0 = vertices[0].clone();
+        const v1 = vertices[1].clone();
+        const edge = v1.clone().sub(v0);
+        baseEdgeDir = edge.clone().normalize();
+
+        const faceMat = new THREE.MeshStandardMaterial({
+            color: 0x3498db,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.9,
+            roughness: 0.5,
+            metalness: 0.1
+        });
+
+        for (let i = 0; i < sides; i++) {
+            const a = vertices[i].clone();
+            const b = vertices[(i + 1) % sides].clone();
+
+            const edgeAB = b.clone().sub(a);
+            const dirAB  = edgeAB.clone().normalize();
+            const outAB  = new THREE.Vector3(-dirAB.y, dirAB.x, 0).normalize();
+
+            const a2 = a.clone().add(outAB.clone().multiplyScalar(height));
+            const b2 = b.clone().add(outAB.clone().multiplyScalar(height));
+
+            const edgeCenter = new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5);
+
+            const pivot = new THREE.Group();
+            pivot.position.copy(edgeCenter);
+            prismRootGroup.add(pivot);
+
+            const aRel  = a.clone().sub(edgeCenter);
+            const bRel  = b.clone().sub(edgeCenter);
+            const a2Rel = a2.clone().sub(edgeCenter);
+            const b2Rel = b2.clone().sub(edgeCenter);
+
+            const faceGeo = new THREE.BufferGeometry();
+            const positions = new Float32Array([
+                aRel.x,  aRel.y,  aRel.z,
+                bRel.x,  bRel.y,  bRel.z,
+                b2Rel.x, b2Rel.y, b2Rel.z,
+
+                aRel.x,  aRel.y,  aRel.z,
+                b2Rel.x, b2Rel.y, b2Rel.z,
+                a2Rel.x, a2Rel.y, a2Rel.z
+            ]);
+            faceGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            faceGeo.computeVertexNormals();
+
+            const faceMesh = new THREE.Mesh(faceGeo, faceMat);
+            faceMesh.castShadow = true;
+            pivot.add(faceMesh);
+
+            pivot.userData.edgeDir = dirAB;
+            lateralPivots.push(pivot);
+        }
+
+        baseMesh2 = new THREE.Mesh(baseGeo.clone(), baseMat2);
+        baseMesh2.position.set(0, 0, height);
+        baseMesh2.receiveShadow = true;
+
+        baseSelfPivot = new THREE.Group();
+        const midTopEdge = new THREE.Vector3().addVectors(v0, v1).multiplyScalar(0.5);
+        baseSelfPivot.position.set(midTopEdge.x, midTopEdge.y, height);
+        prismRootGroup.add(baseSelfPivot);
+
+        baseMesh2.position.sub(baseSelfPivot.position);
+        baseSelfPivot.add(baseMesh2);
+
+        baseAroundBasePivot = new THREE.Group();
+        const midBaseEdge = new THREE.Vector3().addVectors(v0, v1).multiplyScalar(0.5);
+        baseAroundBasePivot.position.copy(midBaseEdge);
+        prismRootGroup.add(baseAroundBasePivot);
+
+        baseSelfPivot.position.sub(midBaseEdge);
+        baseAroundBasePivot.add(baseSelfPivot);
+
+        scenePrism.updateMatrixWorld(true);
+    }
+
+    function setFacesAngle(angleRad) {
+        lateralPivots.forEach(pivot => {
+            const axis = pivot.userData.edgeDir;
+            pivot.setRotationFromAxisAngle(axis, angleRad);
+        });
+        scenePrism.updateMatrixWorld(true);
+    }
+
+    function setBaseSelfAngle(angleRad) {
+        if (!baseSelfPivot || !baseEdgeDir) return;
+        const clamped = Math.min(Math.max(angleRad, 0), Math.PI/2);
+        baseSelfAngleRad = clamped;
+        baseSelfPivot.setRotationFromAxisAngle(baseEdgeDir, baseSelfAngleRad);
+        scenePrism.updateMatrixWorld(true);
+    }
+
+    function setBaseAroundBaseAngle(angleRad) {
+        if (!baseAroundBasePivot || !baseEdgeDir) return;
+        const clamped = Math.min(Math.max(angleRad, 0), Math.PI / 2);
+        baseAroundBaseAngleRad = clamped;
+        baseAroundBasePivot.setRotationFromAxisAngle(baseEdgeDir, baseAroundBaseAngleRad);
+        scenePrism.updateMatrixWorld(true);
+    }
+
+    function applyPrismAnimation(t) {
+        t = Math.min(Math.max(t, 0), 1);
+
+        const facesStart = Math.PI / 2;
+        const facesEnd   = Math.PI;
+        foldFacesRad = facesStart + t * (facesEnd - facesStart);
+        setFacesAngle(foldFacesRad);
+
+        const selfStart = 0;
+        const selfEnd   = Math.PI;
+        setBaseSelfAngle(selfStart + t * (selfEnd - selfStart));
+
+        const aroundStart = 0;
+        const aroundEnd   = Math.PI / 2;
+        setBaseAroundBaseAngle(aroundStart + t * (aroundEnd - aroundStart));
+    }
+
+    function updateAnimSliderDisplay(t) {
+        animSlider.value = t.toFixed(2);
+        animValue.textContent = t.toFixed(2);
+    }
+
+    computeKAndW();
+    buildGeometry(numSides, faceHeight, baseRadius);
+
+    applyPrismAnimation(0);
+    updateAnimSliderDisplay(0);
+
+    sidesSlider.addEventListener('input', e => {
+        numSides = parseInt(e.target.value, 10);
+        sidesValue.textContent = numSides;
+        computeKAndW();
+        buildGeometry(numSides, faceHeight, baseRadius);
+        applyPrismAnimation(parseFloat(animSlider.value));
+    });
+
+    radiusSlider.addEventListener('input', e => {
+        baseRadius = parseFloat(e.target.value);
+        radiusValue.textContent = baseRadius.toFixed(1);
+        computeKAndW();
+        buildGeometry(numSides, faceHeight, baseRadius);
+        applyPrismAnimation(parseFloat(animSlider.value));
+    });
+
+    heightSlider.addEventListener('input', e => {
+        faceHeight = parseFloat(e.target.value);
+        heightValue.textContent = faceHeight.toFixed(1);
+        computeKAndW();
+        buildGeometry(numSides, faceHeight, baseRadius);
+        applyPrismAnimation(parseFloat(animSlider.value));
+    });
+
+    animSlider.addEventListener('input', e => {
+        const t = parseFloat(e.target.value);
+        applyPrismAnimation(t);
+        updateAnimSliderDisplay(t);
+    });
+
+    let isSimulatingFold = false;
+    let loopSimulate = false;
+
+    btnSimulateFold.onclick = () => {
+        if (isSimulatingFold) {
+            loopSimulate = false;
+            return;
+        }
+        loopSimulate = true;
+
+        const runCycle = () => {
+            if (!loopSimulate || currentMode !== 'prism') {
+                isSimulatingFold = false;
+                return;
+            }
+
+            isSimulatingFold = true;
+            const baseDuration = 2500;
+            const duration = baseDuration / speedFactor;
+            const startTime = performance.now();
+
+            const step = now => {
+                const elapsed = now - startTime;
+                const t = Math.min(1, elapsed / duration);
+                applyPrismAnimation(t);
+                updateAnimSliderDisplay(t);
+
+                if (t < 1 && loopSimulate && currentMode === 'prism') {
+                    requestAnimationFrame(step);
+                } else if (loopSimulate && currentMode === 'prism') {
+                    applyPrismAnimation(0);
+                    updateAnimSliderDisplay(0);
+                    runCycle();
+                } else {
+                    isSimulatingFold = false;
+                }
+            };
+
+            applyPrismAnimation(0);
+            updateAnimSliderDisplay(0);
+            requestAnimationFrame(step);
+        };
+
+        runCycle();
+    };
+
+    let isMovingLeftPrism = false, isMovingRightPrism = false, isMovingUpPrism = false, isMovingDownPrism = false;
+
+    const btnLeftPrism  = document.getElementById('btn-left-prism');
+    const btnRightPrism = document.getElementById('btn-right-prism');
+    const btnUpPrism    = document.getElementById('btn-up-prism');
+    const btnDownPrism  = document.getElementById('btn-down-prism');
+
+    btnLeftPrism.addEventListener('mousedown', () => { isMovingLeftPrism = true; activeCameraPrism = perspCameraPrism; });
+    btnLeftPrism.addEventListener('mouseup',   () => { isMovingLeftPrism = false; });
+    btnLeftPrism.addEventListener('mouseleave',() => { isMovingLeftPrism = false; });
+
+    btnRightPrism.addEventListener('mousedown', () => { isMovingRightPrism = true; activeCameraPrism = perspCameraPrism; });
+    btnRightPrism.addEventListener('mouseup',   () => { isMovingRightPrism = false; });
+    btnRightPrism.addEventListener('mouseleave',() => { isMovingRightPrism = false; });
+
+    btnUpPrism.addEventListener('mousedown', () => { isMovingUpPrism = true; activeCameraPrism = perspCameraPrism; });
+    btnUpPrism.addEventListener('mouseup',   () => { isMovingUpPrism = false; });
+    btnUpPrism.addEventListener('mouseleave',() => { isMovingUpPrism = false; });
+
+    btnDownPrism.addEventListener('mousedown', () => { isMovingDownPrism = true; activeCameraPrism = perspCameraPrism; });
+    btnDownPrism.addEventListener('mouseup',   () => { isMovingDownPrism = false; });
+    btnDownPrism.addEventListener('mouseleave',() => { isMovingDownPrism = false; });
+
+    btnLeftPrism.addEventListener('touchstart', e => {
+        e.preventDefault();
+        isMovingLeftPrism = true;
+        activeCameraPrism = perspCameraPrism;
+    });
+    btnLeftPrism.addEventListener('touchend', e => {
+        e.preventDefault();
+        isMovingLeftPrism = false;
+    });
+    btnLeftPrism.addEventListener('touchcancel', e => {
+        e.preventDefault();
+        isMovingLeftPrism = false;
+    });
+
+    btnRightPrism.addEventListener('touchstart', e => {
+        e.preventDefault();
+        isMovingRightPrism = true;
+        activeCameraPrism = perspCameraPrism;
+    });
+    btnRightPrism.addEventListener('touchend', e => {
+        e.preventDefault();
+        isMovingRightPrism = false;
+    });
+    btnRightPrism.addEventListener('touchcancel', e => {
+        e.preventDefault();
+        isMovingRightPrism = false;
+    });
+
+    btnUpPrism.addEventListener('touchstart', e => {
+        e.preventDefault();
+        isMovingUpPrism = true;
+        activeCameraPrism = perspCameraPrism;
+    });
+    btnUpPrism.addEventListener('touchend', e => {
+        e.preventDefault();
+        isMovingUpPrism = false;
+    });
+    btnUpPrism.addEventListener('touchcancel', e => {
+        e.preventDefault();
+        isMovingUpPrism = false;
+    });
+
+    btnDownPrism.addEventListener('touchstart', e => {
+        e.preventDefault();
+        isMovingDownPrism = true;
+        activeCameraPrism = perspCameraPrism;
+    });
+    btnDownPrism.addEventListener('touchend', e => {
+        e.preventDefault();
+        isMovingDownPrism = false;
+    });
+    btnDownPrism.addEventListener('touchcancel', e => {
+        e.preventDefault();
+        isMovingDownPrism = false;
+    });
+
+    document.getElementById('btn-default-prism').onclick = () => {
+        activeCameraPrism = orthoCameraPrism;
+        cameraAnglePrism  = 0;
+        cameraHeightPrism = 8;
+        orthoCameraPrism.position.set(0, 0, 50);
+        orthoCameraPrism.lookAt(0, 0, 0);
+        orthoCameraPrism.up.set(0, 1, 0);
+    };
+
+    function updatePerspCameraPrism() {
+        const radiusCam = 20;
+        const x = radiusCam * Math.cos(cameraAnglePrism);
+        const y = radiusCam * Math.sin(cameraAnglePrism);
+        const z = cameraHeightPrism;
+        perspCameraPrism.position.set(x, y, z);
+        perspCameraPrism.lookAt(0, 0, 0);
+        perspCameraPrism.up.set(0, 0, 1);
+    }
+
+    setupDragCamera(container, {
+        get angle() { return cameraAnglePrism; },
+        set angle(v) { cameraAnglePrism = v; },
+        get height() { return cameraHeightPrism; },
+        set height(v) { cameraHeightPrism = v; },
+        minHeight: 1,
+        maxHeight: 30,
+        usePerspective: () => { activeCameraPrism = perspCameraPrism; }
+    });
+
+    function animatePrism() {
+        if (currentMode !== 'prism') return;
+        animationId = requestAnimationFrame(animatePrism);
+
+        if (isMovingLeftPrism)  cameraAnglePrism += 0.03;
+        if (isMovingRightPrism) cameraAnglePrism -= 0.03;
+        if (isMovingUpPrism)    cameraHeightPrism = Math.min(30, cameraHeightPrism + 0.1);
+        if (isMovingDownPrism)  cameraHeightPrism = Math.max(1,  cameraHeightPrism - 0.1);
+
+        updatePerspCameraPrism();
+        rendererPrism.render(scenePrism, activeCameraPrism);
+    }
+
+    animatePrism();
+}
+
+        window.addEventListener('resize', () => {
+            if (currentMode === 'cuboid' && rendererCuboid) {
+                const container = document.getElementById('canvas-container-cuboid');
+                rendererCuboid.setSize(container.clientWidth, container.clientHeight);
+            } else if (currentMode === 'pyramid' && rendererPyramid) {
+                const container = document.getElementById('canvas-container-pyramid');
+                rendererPyramid.setSize(container.clientWidth, container.clientHeight);
+            } else if (currentMode === 'prism' && rendererPrism) {
+                const container = document.getElementById('canvas-container-prism');
+                rendererPrism.setSize(container.clientWidth, container.clientHeight);
+            }
+        });
+    </script>
+<!-- LICENÇA -->
+    <footer>
+        © 2025 Edivan Sousa Cardoso. Todos os direitos reservados.<br>
+        Proibida reprodução, distribuição ou cópia sem autorização prévia.<br>
+        <small>Para autorização ou dúvidas: <a href="mailto:edywansk@hotmail.com">edywansk@hotmail.com</a></small>
+    </footer>
+</body>
+</html>

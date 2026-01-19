@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <title>Figuras em Simetria + Quiz</title>
+    <style>
+        :root {
+            --bg-main-dark: #020617;
+            --bg-panel-dark: rgba(15,23,42,0.9);
+            --bg-main-light: #f3f4f6;
+            --bg-panel-light: #ffffff;
+
+            --text-dark: #e5e7eb;
+            --text-light: #111827;
+
+            --border-neutral-dark: rgba(148,163,184,0.6);
+            --border-neutral-light: rgba(55,65,81,0.6);
+
+            --grid-line-dark: rgba(148,163,184,0.45);
+            --grid-line-light: rgba(148,163,184,0.7);
+
+            --axis-color-dark: #ef4444;
+            --axis-color-light: #b91c1c;
+
+            --orig-color-dark: #38bdf8;
+            --orig-fill-dark: rgba(56,189,248,0.35);
+            --ref-color-dark: #22c55e;
+            --ref-fill-dark: rgba(34,197,94,0.35);
+
+            --orig-color-light: #2563eb;
+            --orig-fill-light: rgba(59,130,246,0.25);
+            --ref-color-light: #16a34a;
+            --ref-fill-light: rgba(22,163,74,0.25);
+
+            --info-bg-dark: #0b1120;
+            --info-border-dark: #1d4ed8;
+            --info-bg-light: #e0ebff;
+            --info-border-light: #1d4ed8;
+
+            --title-bg-dark: #020617;
+            --title-border-dark: #1d4ed8;
+            --title-bg-light: #1d4ed8;
+            --title-border-light: #1d4ed8;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: var(--bg-main-dark);
+            --bg-panel: var(--bg-panel-dark);
+            --text-color: var(--text-dark);
+            --border-neutral: var(--border-neutral-dark);
+            --grid-line: var(--grid-line-dark);
+            --axis-color: var(--axis-color-dark);
+            --orig-color: var(--orig-color-dark);
+            --orig-fill: var(--orig-fill-dark);
+            --ref-color: var(--ref-color-dark);
+            --ref-fill: var(--ref-fill-dark);
+            --info-bg: var(--info-bg-dark);
+            --info-border: var(--info-border-dark);
+            --title-bg: var(--title-bg-dark);
+            --title-border: var(--title-border-dark);
+            --title-text: #e5e7eb;
+            --title-subtext: #9ca3af;
+        }
+
+        [data-theme="light"] {
+            --bg-main: var(--bg-main-light);
+            --bg-panel: var(--bg-panel-light);
+            --text-color: var(--text-light);
+            --border-neutral: var(--border-neutral-light);
+            --grid-line: var(--grid-line-light);
+            --axis-color: var(--axis-color-light);
+            --orig-color: var(--orig-color-light);
+            --orig-fill: var(--orig-fill-light);
+            --ref-color: var(--ref-color-light);
+            --ref-fill: var(--ref-fill-light);
+            --info-bg: var(--info-bg-light);
+            --info-border: var(--info-border-light);
+            --title-bg: var(--title-bg-light);
+            --title-border: var(--title-border-light);
+            --title-text: #e5e7eb;
+            --title-subtext: #e0f2fe;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--bg-main);
+            color: var(--text-color);
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+        .app-shell {
+            width: 100%;
+            max-width: 1200px;
+            padding: 24px;
+        }
+        .glass-panel {
+            background: var(--bg-panel);
+            border-radius: 18px;
+            padding: 20px 24px 24px;
+            box-shadow:
+                0 18px 40px rgba(15,23,42,0.4),
+                0 0 0 1px var(--border-neutral);
+            transition: background 0.25s ease, box-shadow 0.25s ease;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .title-box {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: var(--title-bg);
+            border: 1px solid var(--title-border);
+            box-shadow: 0 8px 20px rgba(15,23,42,0.6);
+        }
+        .title-box h1 {
+            font-size: 18px;
+            margin: 0;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--title-text);
+        }
+        .title-box span {
+            font-size: 11px;
+            color: var(--title-subtext);
+        }
+        .top-right-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .mode-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .mode-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-right: 4px;
+        }
+
+        .main-row {
+            display: grid;
+            grid-template-columns: minmax(0,1.5fr) minmax(0,1.2fr);
+            gap: 16px;
+            align-items: flex-start;
+        }
+        canvas {
+            border-radius: 12px;
+            background: #000000;
+            box-shadow: inset 0 0 0 1px var(--border-neutral);
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .group-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        button {
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 12px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: 1px solid var(--border-neutral);
+            background: transparent;
+            color: var(--text-color);
+            box-shadow: none;
+            transition: background 0.16s ease-out, color 0.16s ease-out, transform 0.16s ease-out, border-color 0.16s ease-out;
+        }
+        button:hover:enabled {
+            background: rgba(148,163,184,0.15);
+            transform: translateY(-1px);
+        }
+        button.toggle-active {
+            background: rgba(34,197,94,0.25);
+            border-color: #22c55e;
+        }
+        button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+        #btnRefletir {
+            background: #22c55e;
+            border-color: #16a34a;
+            color: #022c22;
+            font-weight: 600;
+        }
+        [data-theme="light"] #btnRefletir {
+            background: #16a34a;
+            border-color: #15803d;
+            color: #ecfdf5;
+        }
+        #btnRefletir:hover:enabled {
+            background: #16a34a;
+            transform: translateY(-1px);
+        }
+
+        .hint {
+            font-size: 11px;
+            line-height: 1.4;
+            opacity: 0.88;
+        }
+        .legend {
+            font-size: 11px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+        }
+        .legend-dot.orig { background: var(--orig-color); }
+        .legend-dot.rot  { background: var(--ref-color); }
+        .legend-dot.axis { background: var(--axis-color); }
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .slider-row input[type="range"] {
+            width: 100%;
+        }
+        .slider-value {
+            font-size: 11px;
+        }
+
+        .info-box {
+            background: var(--info-bg);
+            border: 1px solid var(--info-border);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 11px;
+            line-height: 1.4;
+            color: #dbeafe;
+        }
+        [data-theme="light"] .info-box {
+            color: #0f172a;
+        }
+        .info-box-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #bfdbfe;
+        }
+        [data-theme="light"] .info-box-title {
+            color: #1d4ed8;
+        }
+
+        .quiz-container {
+            border-radius: 12px;
+            border: 1px solid var(--border-neutral);
+            padding: 10px 12px;
+            margin-top: 4px;
+            background: rgba(15,23,42,0.4);
+        }
+        [data-theme="light"] .quiz-container {
+            background: #f9fafb;
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+        .quiz-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+        .quiz-pill {
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: #0ea5e9;
+            color: #022c22;
+            font-weight: 600;
+        }
+        .quiz-question {
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 6px;
+        }
+        .quiz-option {
+            border-radius: 999px;
+            border: 1px solid var(--border-neutral);
+            padding: 4px 8px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            background: transparent;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .quiz-option input {
+            accent-color: #0ea5e9;
+        }
+        .quiz-option.correct {
+            border-color: #22c55e;
+            background: rgba(34,197,94,0.12);
+        }
+        .quiz-option.wrong {
+            border-color: #ef4444;
+            background: rgba(239,68,68,0.12);
+        }
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+        .quiz-feedback {
+            min-height: 16px;
+        }
+        .quiz-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .quiz-small-btn {
+            padding: 3px 8px;
+            font-size: 10px;
+        }
+        .quiz-score-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--border-neutral);
+        }
+
+        .tabs-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+            margin-bottom: 4px;
+        }
+        .tab-btn {
+            padding: 4px 10px;
+            font-size: 11px;
+        }
+        .tab-btn.active {
+            background: #0ea5e9;
+            border-color: #0ea5e9;
+            color: #022c22;
+            font-weight: 600;
+        }
+        .block {
+            display: block;
+        }
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 960px) {
+            .main-row { grid-template-columns: minmax(0,1fr); }
+        }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <div class="glass-panel">
+        <div class="header">
+            <div class="title-box">
+                <h1>Figuras em Simetria</h1>
+                <span>Reflexos em malha quadriculada + quiz</span>
+            </div>
+            <div class="top-right-controls">
+                <button id="btnTheme">Fundo claro/escuro</button>
+            </div>
+        </div>
+
+        <div class="mode-row">
+            <span class="mode-label">Modo:</span>
+            <button id="btnModoLivre" class="toggle-active">1 – Livre</button>
+            <button id="btnModoCelulas">2 – Figuras em células</button>
+        </div>
+
+        <div class="main-row">
+            <canvas id="grid" width="600" height="600"></canvas>
+
+            <div class="side-panel">
+                <div class="tabs-row">
+                    <button id="tabFerramenta" class="tab-btn active">Ferramenta</button>
+                    <button id="tabQuiz" class="tab-btn">Quiz gamificado</button>
+                </div>
+
+                <div id="paneFerramenta" class="block">
+                    <div class="info-box">
+                        <div class="info-box-title">Instruções rápidas</div>
+                        Clique em “Criar figura” e depois na malha para adicionar vértices azuis no modo livre. Use “Mover” para arrastar a figura e “Refletir figura” para gerar o reflexo no outro lado do eixo vermelho.
+                    </div>
+
+                    <div>
+                        <div class="group-label">Figuras pré-definidas</div>
+                        <div class="button-row" id="figuras">
+                            <button data-shape="quadrado">Quadrado</button>
+                            <button data-shape="triangulo">Triângulo</button>
+                            <button data-shape="retangulo">Retângulo</button>
+                            <button data-shape="casinha">Casinha</button>
+                            <button data-shape="l">Letra L</button>
+                            <button data-shape="setaDireita">Seta →</button>
+                            <button data-shape="setaCima">Seta ↑</button>
+                            <button data-shape="setaL">Seta L</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="group-label">Construção de figura</div>
+                        <div class="button-row">
+                            <button id="btnCriar">Criar figura</button>
+                            <button id="btnMover">Mover</button>
+                            <button id="btnRefletir">Refletir figura</button>
+                            <button id="btnLimpar">Limpar tudo</button>
+                        </div>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="group-label">Ângulo do eixo (°)</div>
+                        <input type="range" id="angleSlider" min="-90" max="90" value="90" step="1">
+                        <div class="slider-value" id="angleLabel">Ângulo do eixo: 90°</div>
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="group-label">Giro da figura (°)</div>
+                        <input type="range" id="rotateSlider" min="-180" max="180" value="0" step="1">
+                        <div class="slider-value" id="rotateLabel">Ângulo da figura: 0°</div>
+                    </div>
+
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="legend-dot orig"></span><span>Original</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot rot"></span><span>Refletida</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot axis"></span><span>Eixo de simetria</span>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-title">Exploração sugerida</div>
+                        No modo células, use o botão “Mover” para trocar a figura de quadradinho antes e depois de refletir.
+                    </div>
+
+                  </div>
+
+                <div id="paneQuiz" class="hidden">
+                    <div class="quiz-container">
+                        <div class="quiz-header">
+                            <div class="quiz-title">Quiz gamificado</div>
+                            <div class="quiz-pill">Use a malha!</div>
+                        </div>
+                        <div class="quiz-question" id="quizQuestionText"></div>
+                        <div class="quiz-options" id="quizOptions"></div>
+                        <div class="quiz-footer">
+                            <div class="quiz-feedback" id="quizFeedback"></div>
+                            <div class="quiz-actions">
+                                <span class="quiz-score-badge" id="quizScoreBadge">0/0 acertos</span>
+                                <button class="quiz-small-btn" id="quizShow">Mostrar resposta</button>
+                                <button class="quiz-small-btn" id="quizSkip">Pular</button>
+                                <button class="quiz-small-btn" id="quizNext">Próxima</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hint" style="margin-top:6px;">
+                        Dica: leia a missão, tente fazer mentalmente ou na malha e só depois use “Mostrar resposta” para ver a figura e seu reflexo desenhados.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const html   = document.documentElement;
+const canvas = document.getElementById('grid');
+const ctx    = canvas.getContext('2d');
+
+const width  = canvas.width;
+const height = canvas.height;
+
+const gridSize      = 10;
+const cellSize      = 50;
+const gridPixelSize = gridSize * cellSize;
+const offsetX       = (width  - gridPixelSize) / 2 + 20;
+const offsetY       = (height - gridPixelSize) / 2 + 20;
+
+const gridCenter = {
+    x: offsetX + gridPixelSize / 2,
+    y: offsetY + gridPixelSize / 2
+};
+
+let axisAngleDeg   = 90;
+let figureAngleDeg = 0;
+
+let basePolygon       = [];
+let currentPolygon    = [];
+let reflectedPolygon  = null;
+
+let isDragging  = false;
+let dragStart   = null;
+let drawingMode = false;
+let moveMode    = false;
+
+let modoCelulas = false;
+
+let cellRowOriginal = null;
+let cellColOriginal = null;
+
+let reflectionEnabled = false;
+
+const btnCriar       = document.getElementById('btnCriar');
+const btnMover       = document.getElementById('btnMover');
+const btnRefletir    = document.getElementById('btnRefletir');
+const btnLimpar      = document.getElementById('btnLimpar');
+const btnTheme       = document.getElementById('btnTheme');
+const angleSlider    = document.getElementById('angleSlider');
+const angleLabel     = document.getElementById('angleLabel');
+const rotateSlider   = document.getElementById('rotateSlider');
+const rotateLabel    = document.getElementById('rotateLabel');
+const btnModoLivre   = document.getElementById('btnModoLivre');
+const btnModoCelulas = document.getElementById('btnModoCelulas');
+const hintText       = document.getElementById('hintText');
+
+function drawGrid() {
+    ctx.clearRect(0, 0, width, height);
+
+    const grd = ctx.createLinearGradient(0, 0, 0, height);
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    grd.addColorStop(0, isDark ? '#020617' : '#e5e7eb');
+    grd.addColorStop(1, isDark ? '#020617' : '#ffffff');
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, 0, width, height);
+
+    if (modoCelulas && cellRowOriginal !== null && cellColOriginal !== null) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.12)';
+        const colX = offsetX + cellColOriginal * cellSize;
+        ctx.fillRect(colX, offsetY, cellSize, gridPixelSize);
+        const rowY = offsetY + (gridSize - 1 - cellRowOriginal) * cellSize;
+        ctx.fillRect(offsetX, rowY, gridPixelSize, cellSize);
+        ctx.restore();
+    }
+
+    ctx.save();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = getComputedStyle(document.documentElement)
+        .getPropertyValue('--grid-line').trim();
+
+    for (let i = 0; i <= gridSize; i++) {
+        const x = offsetX + i * cellSize + 0.5;
+        const y = offsetY + i * cellSize + 0.5;
+
+        ctx.beginPath();
+        ctx.moveTo(x, offsetY);
+        ctx.lineTo(x, offsetY + gridPixelSize);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(offsetX, y);
+        ctx.lineTo(offsetX + gridPixelSize, y);
+        ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.strokeStyle = getComputedStyle(document.documentElement)
+        .getPropertyValue('--border-neutral').trim();
+    ctx.lineWidth   = 2;
+    ctx.strokeRect(offsetX + 0.5, offsetY + 0.5, gridPixelSize - 1, gridPixelSize - 1);
+    ctx.restore();
+
+    ctx.save();
+    ctx.fillStyle = getComputedStyle(document.documentElement)
+        .getPropertyValue('--text-color').trim();
+    ctx.font      = '11px system-ui';
+    ctx.textBaseline = 'alphabetic';
+
+    const letters = 'ABCDEFGHIJ';
+
+    for (let col = 0; col < gridSize; col++) {
+        const label = letters[col];
+        const x     = offsetX + col * cellSize + cellSize / 2;
+        const yTop  = offsetY - 6;
+        ctx.textAlign    = 'center';
+        ctx.fillText(label, x, yTop);
+    }
+
+    for (let row = 0; row < gridSize; row++) {
+        const label = (row + 1).toString();
+        const y     = offsetY + (gridSize - row - 1) * cellSize + cellSize / 2;
+        const xLeft = offsetX - 6;
+        ctx.textAlign    = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, xLeft, y);
+    }
+    ctx.restore();
+
+    const theta = axisAngleDeg * Math.PI / 180;
+    const dir   = { x: Math.cos(theta), y: Math.sin(theta) };
+    const L     = Math.max(width, height);
+
+    const p1 = { x: gridCenter.x - dir.x * L, y: gridCenter.y - dir.y * L };
+    const p2 = { x: gridCenter.x + dir.x * L, y: gridCenter.y + dir.y * L };
+
+    ctx.save();
+    ctx.strokeStyle = getComputedStyle(document.documentElement)
+        .getPropertyValue('--axis-color').trim();
+    ctx.lineWidth   = 3;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.restore();
+}
+
+function reflectPointAcrossAxis(p) {
+    const theta = axisAngleDeg * Math.PI / 180;
+    const vx    = Math.cos(theta);
+    const vy    = Math.sin(theta);
+
+    const rx = p.x - gridCenter.x;
+    const ry = p.y - gridCenter.y;
+
+    const dot = rx * vx + ry * vy;
+    const rx_parallel = dot * vx;
+    const ry_parallel = dot * vy;
+    const rx_perp     = rx - rx_parallel;
+    const ry_perp     = ry - ry_parallel;
+
+    const rx_ref = rx_parallel - rx_perp;
+    const ry_ref = ry_parallel - ry_perp;
+
+    return {
+        x: gridCenter.x + rx_ref,
+        y: gridCenter.y + ry_ref
+    };
+}
+
+function computeReflection() {
+    if (currentPolygon.length >= 1) {
+        reflectedPolygon = currentPolygon.map(reflectPointAcrossAxis);
+    } else {
+        reflectedPolygon = null;
+    }
+}
+
+function drawPolygon(points, options = {}) {
+    if (!points || points.length < 1) return;
+
+    const { stroke, fill, vertices = true, close = false } = options;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (let i = 1; i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+    }
+    if (close && points.length >= 3) {
+        ctx.closePath();
+        if (fill) {
+            ctx.fillStyle = fill;
+            ctx.fill();
+        }
+    }
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth   = 2;
+    ctx.stroke();
+
+    if (vertices) {
+        ctx.fillStyle = stroke;
+        for (const p of points) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    ctx.restore();
+}
+
+function redraw() {
+    drawGrid();
+
+    const rootStyle = getComputedStyle(document.documentElement);
+    const origStroke = rootStyle.getPropertyValue('--orig-color').trim();
+    const origFill   = rootStyle.getPropertyValue('--orig-fill').trim();
+    const refStroke  = rootStyle.getPropertyValue('--ref-color').trim();
+    const refFill    = rootStyle.getPropertyValue('--ref-fill').trim();
+
+    if (currentPolygon.length >= 1) {
+        const isCelulas = modoCelulas;
+
+        drawPolygon(currentPolygon, {
+            stroke: origStroke,
+            fill:   isCelulas ? null : origFill,
+            close:  currentPolygon.length >= 3,
+            vertices: !isCelulas
+        });
+    }
+
+    if (reflectedPolygon && reflectedPolygon.length >= 1) {
+        const isCelulasRef = modoCelulas;
+
+        drawPolygon(reflectedPolygon, {
+            stroke: refStroke,
+            fill:   isCelulasRef ? null : refFill,
+            close:  reflectedPolygon.length >= 3,
+            vertices: !isCelulasRef
+        });
+    }
+}
+
+function getMousePosCanvas(evt) {
+    const rect   = canvas.getBoundingClientRect();
+    const scaleX = canvas.width  / rect.width;
+    const scaleY = canvas.height / rect.height;
+    return {
+        x: (evt.clientX - rect.left) * scaleX,
+        y: (evt.clientY - rect.top)  * scaleY
+    };
+}
+
+function pointInPolygon(point, vs) {
+    let x = point.x, y = point.y;
+    let inside = false;
+    for (let i = 0, j = vs.length - 1; i < vs.length; j = i++) {
+        let xi = vs[i].x, yi = vs[i].y;
+        let xj = vs[j].x, yj = vs[j].y;
+        let intersect = ((yi > y) !== (yj > y)) &&
+            (x < (xj - xi) * (y - yi) / (yj - yi + 0.0000001) + xi);
+        if (intersect) inside = !inside;
+    }
+    return inside;
+}
+
+function gridCoordToPixel(colLetter, rowNumber) {
+    const letters = 'ABCDEFGHIJ';
+    const colIndex = letters.indexOf(colLetter.toUpperCase());
+    const rowIndex = rowNumber - 1;
+    const x = offsetX + colIndex * cellSize + cellSize / 2;
+    const y = offsetY + (gridSize - 1 - rowIndex) * cellSize + cellSize / 2;
+    return { x, y };
+}
+
+/* Eventos do canvas */
+canvas.addEventListener('mousedown', (evt) => {
+    const pos = getMousePosCanvas(evt);
+
+    if (
+        pos.x < offsetX || pos.x > offsetX + gridPixelSize ||
+        pos.y < offsetY || pos.y > offsetY + gridPixelSize
+    ) return;
+
+    // criação livre
+    if (drawingMode && !modoCelulas) {
+        basePolygon = [];
+        figureAngleDeg = 0;
+        rotateSlider.value = 0;
+        rotateLabel.textContent = 'Ângulo da figura: 0°';
+
+        currentPolygon.push({ x: pos.x, y: pos.y });
+        if (reflectionEnabled) {
+            computeReflection();
+        }
+        redraw();
+        return;
+    }
+
+    // mover
+    if (moveMode) {
+        if (!modoCelulas) {
+            if (currentPolygon.length >= 3 && pointInPolygon(pos, currentPolygon)) {
+                isDragging = true;
+                dragStart  = pos;
+            }
+        } else {
+            // Modo células: mover para célula clicada
+            const colIndex = Math.floor((pos.x - offsetX) / cellSize);
+            const rowIndex = gridSize - 1 - Math.floor((pos.y - offsetY) / cellSize);
+            if (colIndex >= 0 && colIndex < gridSize && rowIndex >= 0 && rowIndex < gridSize) {
+                const colLetter = 'ABCDEFGHIJ'[colIndex];
+                const rowNumber = rowIndex + 1;
+                const cellCenter = gridCoordToPixel(colLetter, rowNumber);
+                const cxNew = cellCenter.x;
+                const cyNew = cellCenter.y;
+
+                if (currentPolygon.length > 0) {
+                    let cx = 0, cy = 0;
+                    currentPolygon.forEach(p => { cx += p.x; cy += p.y; });
+                    cx /= currentPolygon.length;
+                    cy /= currentPolygon.length;
+
+                    const dx = cxNew - cx;
+                    const dy = cyNew - cy;
+
+                    currentPolygon = currentPolygon.map(p => ({
+                        x: p.x + dx,
+                        y: p.y + dy
+                    }));
+
+                    cellColOriginal = colIndex;
+                    cellRowOriginal = rowIndex;
+
+                    if (reflectionEnabled) {
+                        computeReflection();
+                    } else {
+                        reflectedPolygon = null;
+                    }
+                    redraw();
+                }
+            }
+        }
+    }
+});
+
+canvas.addEventListener('mousemove', (evt) => {
+    if (!isDragging || !dragStart) return;
+    if (!moveMode) return;
+
+    const pos = getMousePosCanvas(evt);
+    const dx  = pos.x - dragStart.x;
+    const dy  = pos.y - dragStart.y;
+
+    if (!modoCelulas) {
+        if (currentPolygon.length >= 1) {
+            currentPolygon = currentPolygon.map(p => ({
+                x: p.x + dx,
+                y: p.y + dy
+            }));
+        }
+        if (reflectionEnabled && currentPolygon.length >= 1) {
+            computeReflection();
+        } else if (!reflectionEnabled) {
+            reflectedPolygon = null;
+        }
+        dragStart = pos;
+        redraw();
+    }
+});
+
+canvas.addEventListener('mouseup', () => {
+    isDragging = false;
+    dragStart  = null;
+});
+
+canvas.addEventListener('mouseleave', () => {
+    isDragging = false;
+    dragStart  = null;
+});
+
+/* Figuras pré-definidas – bases */
+const baseShapesLivre = {
+    quadrado: [
+        { x: -0.5, y: -0.5 },
+        { x:  0.5, y: -0.5 },
+        { x:  0.5, y:  0.5 },
+        { x: -0.5, y:  0.5 }
+    ],
+    triangulo: [
+        { x: -0.5, y: -0.5 },
+        { x:  0.5, y: -0.5 },
+        { x:  0.0, y:  0.5 }
+    ],
+    retangulo: [
+        { x: -0.8, y: -0.4 },
+        { x:  0.8, y: -0.4 },
+        { x:  0.8, y:  0.4 },
+        { x: -0.8, y:  0.4 }
+    ],
+    casinha: [
+        { x: -0.5, y: -0.5 },
+        { x:  0.5, y: -0.5 },
+        { x:  0.5, y:  0.0 },
+        { x:  0.0, y:  0.6 },
+        { x: -0.5, y:  0.0 }
+    ],
+    l: [
+        { x: -0.5, y: -0.5 },
+        { x:  0.0, y: -0.5 },
+        { x:  0.0, y:  0.5 },
+        { x: -0.5, y:  0.5 }
+    ],
+    setaDireita: [
+        { x: -0.5, y: -0.2 },
+        { x:  0.0, y: -0.2 },
+        { x:  0.0, y: -0.5 },
+        { x:  0.5, y:  0.0 },
+        { x:  0.0, y:  0.5 },
+        { x:  0.0, y:  0.2 },
+        { x: -0.5, y:  0.2 }
+    ],
+    setaCima: [
+        { x: -0.2, y: -0.5 },
+        { x:  0.2, y: -0.5 },
+        { x:  0.2, y:  0.0 },
+        { x:  0.5, y:  0.0 },
+        { x:  0.0, y:  0.5 },
+        { x: -0.5, y:  0.0 },
+        { x: -0.2, y:  0.0 }
+    ],
+    setaL: [
+        { x: -0.5, y: -0.2 },
+        { x:  0.0, y: -0.2 },
+        { x:  0.0, y: -0.5 },
+        { x:  0.2, y: -0.5 },
+        { x:  0.2, y:  0.5 },
+        { x: -0.5, y:  0.5 }
+    ]
+};
+
+/* Posicionamento e escala: modo livre (maior) x modo células (cabe na célula) */
+function placePredefinedShapeLivre(name) {
+    basePolygon      = [];
+    currentPolygon   = [];
+    reflectedPolygon = null;
+    cellRowOriginal  = null;
+    cellColOriginal  = null;
+    figureAngleDeg   = 0;
+    rotateSlider.value = 0;
+    rotateLabel.textContent = 'Ângulo da figura: 0°';
+
+    const base = baseShapesLivre[name];
+    if (!base) {
+        redraw();
+        return;
+    }
+
+    let cx, cy;
+    const letters = 'ABCDEFGHIJ';
+
+    if (!modoCelulas) {
+        // Livre: célula aleatória à esquerda (A–E)
+        const possibleCols = ['A','B','C','D','E'];
+        const colLetter = possibleCols[Math.floor(Math.random() * possibleCols.length)];
+        const rowNumber = Math.floor(Math.random() * 10) + 1;
+
+        const colIndex = letters.indexOf(colLetter);
+        const rowIndex = rowNumber - 1;
+        const cellCenter = gridCoordToPixel(colLetter, rowNumber);
+
+        cellColOriginal = colIndex;
+        cellRowOriginal = rowIndex;
+
+        cx = cellCenter.x;
+        cy = cellCenter.y;
+    } else {
+        let colLetter = 'C';
+        let rowNumber = 4;
+
+        switch (name) {
+            case 'quadrado':
+                colLetter = 'C'; rowNumber = 4; break;
+            case 'triangulo':
+                colLetter = 'D'; rowNumber = 6; break;
+            case 'retangulo':
+                colLetter = 'B'; rowNumber = 3; break;
+            case 'casinha':
+                colLetter = 'E'; rowNumber = 5; break;
+            case 'l':
+                colLetter = 'C'; rowNumber = 6; break;
+            case 'setaDireita':
+                colLetter = 'D'; rowNumber = 4; break;
+            case 'setaCima':
+                colLetter = 'F'; rowNumber = 4; break;
+            case 'setaL':
+                colLetter = 'E'; rowNumber = 3; break;
+        }
+
+        const targetCol = letters.indexOf(colLetter);
+        const targetRow = rowNumber - 1;
+        cellColOriginal = targetCol;
+        cellRowOriginal = targetRow;
+
+        const cellCenter = gridCoordToPixel(colLetter, rowNumber);
+        cx = cellCenter.x;
+        cy = cellCenter.y;
+    }
+
+    const scaleLivre  = 1.8; // maior no modo livre
+    const scaleCelula = 1.0; // cabe na célula
+    const scale       = modoCelulas ? scaleCelula : scaleLivre;
+
+    currentPolygon = base.map(p => ({
+        x: cx + p.x * cellSize * scale,
+        y: cy - p.y * cellSize * scale
+    }));
+
+    if (reflectionEnabled) {
+        computeReflection();
+    } else {
+        reflectedPolygon = null;
+    }
+    redraw();
+}
+
+/* Botões figuras */
+document.querySelectorAll('#figuras button[data-shape]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const shape = btn.getAttribute('data-shape');
+        placePredefinedShapeLivre(shape);
+    });
+});
+
+btnLimpar.addEventListener('click', () => {
+    currentPolygon   = [];
+    reflectedPolygon = null;
+    drawingMode      = false;
+    moveMode         = false;
+    reflectionEnabled = false;
+    btnCriar.classList.remove('toggle-active');
+    btnMover.classList.remove('toggle-active');
+    figureAngleDeg   = 0;
+    rotateSlider.value = 0;
+    rotateLabel.textContent = 'Ângulo da figura: 0°';
+    redraw();
+});
+
+btnCriar.addEventListener('click', () => {
+    drawingMode = !drawingMode;
+    if (drawingMode) {
+        moveMode = false;
+        btnMover.classList.remove('toggle-active');
+    }
+    currentPolygon   = drawingMode ? [] : currentPolygon;
+    reflectedPolygon = null;
+    reflectionEnabled = false;
+    figureAngleDeg = 0;
+    rotateSlider.value = 0;
+    rotateLabel.textContent = 'Ângulo da figura: 0°';
+    btnCriar.classList.toggle('toggle-active', drawingMode);
+    redraw();
+});
+
+btnMover.addEventListener('click', () => {
+    moveMode = !moveMode;
+    if (moveMode) {
+        drawingMode = false;
+        btnCriar.classList.remove('toggle-active');
+    }
+    btnMover.classList.toggle('toggle-active', moveMode);
+});
+
+btnRefletir.addEventListener('click', () => {
+    if (currentPolygon.length === 0) return;
+    reflectionEnabled = true;
+    computeReflection();
+    redraw();
+});
+
+btnTheme.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme') || 'dark';
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    redraw();
+});
+
+angleSlider.addEventListener('input', () => {
+    axisAngleDeg = parseInt(angleSlider.value, 10);
+    angleLabel.textContent = `Ângulo do eixo: ${axisAngleDeg}°`;
+    if (currentPolygon.length >= 1 && reflectionEnabled) {
+        computeReflection();
+    }
+    redraw();
+});
+
+rotateSlider.addEventListener('input', () => {
+    figureAngleDeg = parseInt(rotateSlider.value, 10);
+    rotateLabel.textContent = `Ângulo da figura: ${figureAngleDeg}°`;
+    if (currentPolygon.length > 0) {
+        let cx = 0, cy = 0;
+        for (const p of currentPolygon) { cx += p.x; cy += p.y; }
+        cx /= currentPolygon.length;
+        cy /= currentPolygon.length;
+
+        const rad = figureAngleDeg * Math.PI / 180;
+        currentPolygon = currentPolygon.map(p => {
+            const x = p.x - cx;
+            const y = p.y - cy;
+            const xr = x * Math.cos(rad) - y * Math.sin(rad);
+            const yr = x * Math.sin(rad) + y * Math.cos(rad);
+            return { x: cx + xr, y: cy + yr };
+        });
+        if (reflectionEnabled) {
+            computeReflection();
+        } else {
+            reflectedPolygon = null;
+        }
+        redraw();
+    }
+});
+
+btnModoLivre.addEventListener('click', () => {
+    modoCelulas = false;
+    btnModoLivre.classList.add('toggle-active');
+    btnModoCelulas.classList.remove('toggle-active');
+    hintText.innerHTML =
+        '• Modo 1 – Livre: “Criar figura” adiciona vértices na malha; “Mover” permite arrastar a figura.<br/>' +
+        '• As figuras pré-definidas aparecem em células aleatórias à esquerda do eixo e podem ser arrastadas com o mouse.<br/>' +
+        '• O reflexo só aparece após clicar em “Refletir figura”, e depois acompanha a figura.';
+    drawingMode       = false;
+    moveMode          = false;
+    btnCriar.disabled = false;
+    btnCriar.classList.remove('toggle-active');
+    btnMover.classList.remove('toggle-active');
+    reflectionEnabled = false;
+    reflectedPolygon  = null;
+    redraw();
+});
+
+btnModoCelulas.addEventListener('click', () => {
+    modoCelulas = true;
+    btnModoCelulas.classList.add('toggle-active');
+    btnModoLivre.classList.remove('toggle-active');
+    hintText.innerHTML =
+        '• Modo 2 – Células: “Mover” troca a figura de célula, sempre encaixando no centro.<br/>' +
+        '• O reflexo só aparece após clicar em “Refletir figura”, e depois acompanha a figura.';
+    drawingMode       = false;
+    moveMode          = false;
+    btnCriar.disabled = true;
+    btnCriar.classList.remove('toggle-active');
+    btnMover.classList.remove('toggle-active');
+    reflectionEnabled = false;
+    reflectedPolygon  = null;
+    redraw();
+});
+
+/* Tabs Ferramenta / Quiz */
+const tabFerramenta = document.getElementById('tabFerramenta');
+const tabQuiz       = document.getElementById('tabQuiz');
+const paneFerramenta= document.getElementById('paneFerramenta');
+const paneQuiz      = document.getElementById('paneQuiz');
+
+tabFerramenta.addEventListener('click', () => {
+    tabFerramenta.classList.add('active');
+    tabQuiz.classList.remove('active');
+    paneFerramenta.classList.remove('hidden');
+    paneFerramenta.classList.add('block');
+    paneQuiz.classList.add('hidden');
+});
+
+tabQuiz.addEventListener('click', () => {
+    tabQuiz.classList.add('active');
+    tabFerramenta.classList.remove('active');
+    paneQuiz.classList.remove('hidden');
+    paneFerramenta.classList.add('hidden');
+});
+
+/* QUIZ (idêntico) */
+const quizQuestions = [
+    {
+        text: "Missão 1. Considere uma figura reduzida a um ponto em A4. Ela é refletida em relação ao eixo vertical vermelho (entre E e F). Em qual posição ficará o ponto do reflexo?",
+        options: ["A4.", "J4.", "F4.", "G4."],
+        correctIndex: 1,
+        showAnswer: () => {
+            axisAngleDeg = 90;
+            angleSlider.value = 90;
+            angleLabel.textContent = "Ângulo do eixo: 90°";
+            const p = gridCoordToPixel("A",4);
+            currentPolygon = [p];
+            reflectedPolygon = [ reflectPointAcrossAxis(p) ];
+            redraw();
+        }
+    },
+    {
+        // Q2 – resposta agora é H7
+        text: "Missão 2. Um ponto está em C7 e é refletido no mesmo eixo vertical central. Qual é a posição correta do reflexo na malha?",
+        options: ["H7.", "I7.", "G7.", "C7."],
+        correctIndex: 0, // H7
+        showAnswer: () => {
+            axisAngleDeg = 90;
+            angleSlider.value = 90;
+            angleLabel.textContent = "Ângulo do eixo: 90°";
+            const p = gridCoordToPixel("C",7);
+            currentPolygon = [p];
+            reflectedPolygon = [ reflectPointAcrossAxis(p) ];
+            redraw();
+        }
+    },
+    {
+        // Q3 – resposta agora é I3
+        text: "Missão 3. Imagine um quadradinho cujos vértices ocupam a célula B3 (podemos representar apenas o centro em B3). Ao refletir no eixo central, em que célula ficará o centro da figura refletida?",
+        options: ["C3.", "I3.", "H3.", "E3."],
+        correctIndex: 1, // I3
+        showAnswer: () => {
+            axisAngleDeg = 90;
+            angleSlider.value = 90;
+            angleLabel.textContent = "Ângulo do eixo: 90°";
+            const p = gridCoordToPixel("B",3);
+            currentPolygon = [p];
+            reflectedPolygon = [ reflectPointAcrossAxis(p) ];
+            redraw();
+        }
+    },
+    {
+        text: "Missão 4. Uma figura é reduzida a um ponto em A6. Após a reflexão no eixo vermelho, onde ficará o ponto refletido?",
+        options: [
+            "Na própria A6, só que colorida de verde.",
+            "Em uma posição simétrica na linha 6, do outro lado do eixo.",
+            "Em qualquer célula aleatória da malha.",
+            "Ela desaparece da malha."
+        ],
+        correctIndex: 1,
+        showAnswer: () => {
+            axisAngleDeg = 90;
+            angleSlider.value = 90;
+            angleLabel.textContent = "Ângulo do eixo: 90°";
+            const p = gridCoordToPixel("A",6);
+            currentPolygon = [p];
+            reflectedPolygon = [ reflectPointAcrossAxis(p) ];
+            redraw();
+        }
+    },
+    {
+        text: "Missão 5. Um segmento vai de A2 até A8 (dois pontos na coluna A). Depois da reflexão, qual desenho aparece do outro lado?",
+        options: [
+            "Um segmento na coluna J, de J2 a J8.",
+            "Um segmento na coluna E.",
+            "Um segmento na linha 2.",
+            "Nenhum segmento é desenhado."
+        ],
+        correctIndex: 0,
+        showAnswer: () => {
+            axisAngleDeg = 90;
+            angleSlider.value = 90;
+            angleLabel.textContent = "Ângulo do eixo: 90°";
+            const p1 = gridCoordToPixel("A",2);
+            const p2 = gridCoordToPixel("A",8);
+            currentPolygon = [p1,p2];
+            reflectedPolygon = [ reflectPointAcrossAxis(p1), reflectPointAcrossAxis(p2) ];
+            redraw();
+        }
+    },
+    {
+        text: "Missão 6. Um triângulo tem vértices em B3, D3 e C6. Você o reflete no eixo vertical. O que pode ser observado sobre a forma do triângulo refletido?",
+        options: [
+            "Ele perde completamente o formato.",
+            "Mantém o formato, mudando apenas de posição em relação ao eixo.",
+            "Fica exatamente em cima do triângulo original.",
+            "Não aparece nada após a reflexão."
+        ],
+        correctIndex: 1,
+        showAnswer: () => {
+            axisAngleDeg = 90;
+            angleSlider.value = 90;
+            angleLabel.textContent = "Ângulo do eixo: 90°";
+            const p1 = gridCoordToPixel("B",3);
+            const p2 = gridCoordToPixel("D",3);
+            const p3 = gridCoordToPixel("C",6);
+            currentPolygon = [p1,p2,p3];
+            reflectedPolygon = [
+                reflectPointAcrossAxis(p1),
+                reflectPointAcrossAxis(p2),
+                reflectPointAcrossAxis(p3)
+            ];
+            redraw();
+        }
+    },
+    {
+        // Q7 – texto e resposta ajustados para surgir em F4
+        text: "Missão 7. Um ponto está exatamente em E4. Ao refletir, qual é o efeito na posição desse ponto?",
+        options: [
+            "Surge um novo ponto em J4.",
+            "Surge um novo ponto em F4.",
+            "O ponto refletido coincide com o original.",
+            "O ponto some."
+        ],
+        correctIndex: 1, // F4
+        showAnswer: () => {
+            axisAngleDeg = 90;
+            angleSlider.value = 90;
+            angleLabel.textContent = "Ângulo do eixo: 90°";
+            const p = gridCoordToPixel("E",4);
+            currentPolygon = [p];
+            reflectedPolygon = [ reflectPointAcrossAxis(p) ];
+            redraw();
+        }
+    },
+    {
+        text: "Missão 8. Um retângulo tem vértices nas linhas 2 e 8 (por exemplo, A2, C2, C8, A8). Ao refletir esse retângulo, que descrição ajuda a entender a simetria?",
+        options: [
+            "Cada vértice ‘atravessa o espelho’ e vai parar na mesma linha, trocando apenas de coluna.",
+            "Os vértices descem até a linha 1.",
+            "Os vértices sobem até a linha 10.",
+            "A figura gira automaticamente 180°."
+        ],
+        correctIndex: 0,
+        showAnswer: () => {
+            axisAngleDeg = 90;
+            angleSlider.value = 90;
+            angleLabel.textContent = "Ângulo do eixo: 90°";
+            const p1 = gridCoordToPixel("A",2);
+            const p2 = gridCoordToPixel("C",2);
+            const p3 = gridCoordToPixel("C",8);
+            const p4 = gridCoordToPixel("A",8);
+            currentPolygon = [p1,p2,p3,p4];
+            reflectedPolygon = currentPolygon.map(reflectPointAcrossAxis);
+            redraw();
+        }
+    },
+    {
+        // Q9 – resposta agora é coluna G
+        text: "Missão 9. Uma figura reduzida a um ponto está em D5. Antes de responder, tente imaginar o reflexo. Depois de refletir, que coluna o ponto refletido ocupará?",
+        options: [
+            "Coluna G.",
+            "Coluna I.",
+            "Coluna E.",
+            "Coluna D."
+        ],
+        correctIndex: 0, // Coluna G
+        showAnswer: () => {
+            axisAngleDeg = 90;
+            angleSlider.value = 90;
+            angleLabel.textContent = "Ângulo do eixo: 90°";
+            const p = gridCoordToPixel("D",5);
+            currentPolygon = [p];
+            reflectedPolygon = [ reflectPointAcrossAxis(p) ];
+            redraw();
+        }
+    },
+    {
+        // Q10 – resposta agora é coluna H
+        text: "Missão 10. Um ‘tesouro’ está escondido em C4. O reflexo no eixo vermelho mostra a posição do ‘tesouro espelhado’. Em qual coluna o tesouro espelhado aparece?",
+        options: [
+            "Na coluna H.",
+            "Na coluna I.",
+            "Na coluna J.",
+            "Na coluna F."
+        ],
+        correctIndex: 0, // Coluna H
+        showAnswer: () => {
+            axisAngleDeg = 90;
+            angleSlider.value = 90;
+            angleLabel.textContent = "Ângulo do eixo: 90°";
+            const p = gridCoordToPixel("C",4);
+            currentPolygon = [p];
+            reflectedPolygon = [ reflectPointAcrossAxis(p) ];
+            redraw();
+        }
+    }
+];
+
+let quizIndex = 0;
+let quizCorrect = 0;
+let quizAnswered = 0;
+
+const quizQuestionText = document.getElementById('quizQuestionText');
+const quizOptions      = document.getElementById('quizOptions');
+const quizFeedback     = document.getElementById('quizFeedback');
+const quizScoreBadge   = document.getElementById('quizScoreBadge');
+const quizShow         = document.getElementById('quizShow');
+const quizSkip         = document.getElementById('quizSkip');
+const quizNext         = document.getElementById('quizNext');
+
+function renderQuizQuestion() {
+    const q = quizQuestions[quizIndex];
+    quizQuestionText.textContent = `Q${quizIndex + 1}. ${q.text}`;
+    quizOptions.innerHTML = '';
+    quizFeedback.textContent = '';
+
+    q.options.forEach((opt, idx) => {
+        const id = `quiz-opt-${quizIndex}-${idx}`;
+        const label = document.createElement('label');
+        label.className = 'quiz-option';
+        label.htmlFor = id;
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'quizOption';
+        input.id = id;
+        input.value = idx;
+
+        const span = document.createElement('span');
+        span.textContent = opt;
+
+        label.appendChild(input);
+        label.appendChild(span);
+        quizOptions.appendChild(label);
+
+        label.addEventListener('click', () => handleQuizAnswer(idx));
+    });
+
+    updateQuizScoreBadge();
+}
+
+function handleQuizAnswer(selectedIndex) {
+    const q = quizQuestions[quizIndex];
+    const optionLabels = quizOptions.querySelectorAll('.quiz-option');
+
+    optionLabels.forEach((label, idx) => {
+        label.classList.remove('correct', 'wrong');
+        const input = label.querySelector('input');
+        input.disabled = true;
+        if (idx === q.correctIndex) {
+            label.classList.add('correct');
+        }
+    });
+
+    if (selectedIndex === q.correctIndex) {
+        quizCorrect++;
+        quizFeedback.textContent = 'Correto! Confira visualmente na malha usando “Mostrar resposta”.';
+    } else {
+        optionLabels[selectedIndex].classList.add('wrong');
+        quizFeedback.textContent = 'Ainda não. Use “Mostrar resposta” para visualizar a situação na malha.';
+    }
+
+    quizAnswered++;
+    updateQuizScoreBadge();
+}
+
+function updateQuizScoreBadge() {
+    quizScoreBadge.textContent = `${quizCorrect}/${quizAnswered} acertos`;
+}
+
+quizNext.addEventListener('click', () => {
+    quizIndex = (quizIndex + 1) % quizQuestions.length;
+    renderQuizQuestion();
+});
+
+quizSkip.addEventListener('click', () => {
+    quizIndex = (quizIndex + 1) % quizQuestions.length;
+    renderQuizQuestion();
+});
+
+quizShow.addEventListener('click', () => {
+    const q = quizQuestions[quizIndex];
+    if (typeof q.showAnswer === 'function') {
+        q.showAnswer();
+    }
+
+    // Após mostrar a resposta, exibir também as funcionalidades da ferramenta
+    // junto com o quiz, para permitir uso da malha.
+    paneFerramenta.classList.remove('hidden');
+    paneFerramenta.classList.add('block');
+    // Mantém o quiz visível
+    paneQuiz.classList.remove('hidden');
+    paneQuiz.classList.add('block');
+});
+
+renderQuizQuestion();
+redraw();
+</script>
+
+<!-- LICENÇA -->
+<footer style="text-align: center; padding: 20px; margin-top: 10px; background: #f0f0f0; color: #666; font-size: 0.85em; border-top: 1px solid #ddd; width: 100%;">
+    © 2025 Edivan Sousa Cardoso. Todos os direitos reservados.<br>
+    Proibida reprodução, distribuição ou cópia sem autorização prévia.<br>
+    <small>Para autorização ou dúvidas: <a href="mailto:edywansk@hotmail.com" style="color: #667eea; text-decoration: none;">edywansk@hotmail.com</a></small>
+</footer>
+
+</body>
+</html>

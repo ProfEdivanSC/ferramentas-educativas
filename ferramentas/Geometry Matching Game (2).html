@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GeoLink Master</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        :root {
+            /* Cores Gerais */
+            --bg-gradient: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            --text-main: #2d3436;
+            --card-bg: #ffffff;
+            
+            /* Tema Polígonos (Roxo/Azul) */
+            --theme-poly-primary: #6c5ce7;
+            --theme-poly-bg: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            
+            /* Tema Poliedros (Verde/Teal) */
+            --theme-solid-primary: #00b894;
+            --theme-solid-bg: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+
+            /* Cordas */
+            --rope-stroke: #fdcb6e;
+            --rope-shadow: rgba(0,0,0,0.2);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-main);
+            transition: background 0.5s ease;
+        }
+
+        /* --- TELA INICIAL (MENU) --- */
+        #menu-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            z-index: 200;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .menu-title {
+            font-size: 2.5rem;
+            color: #2d3436;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .menu-cards-container {
+            display: flex;
+            gap: 20px;
+            padding: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .menu-card {
+            background: white;
+            width: 220px; /* Mais compacto */
+            height: 260px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card:hover { transform: translateY(-5px) scale(1.03); }
+        .card-2d:hover { border-color: var(--theme-poly-primary); }
+        .card-3d:hover { border-color: var(--theme-solid-primary); }
+
+        .menu-icon { width: 80px; height: 80px; margin-bottom: 15px; z-index: 2; }
+        .menu-card h2 { font-size: 1.3rem; margin: 10px 0 5px 0; z-index: 2; }
+        .menu-card p { font-size: 0.85rem; color: #636e72; z-index: 2; }
+
+        .menu-bg-shape {
+            position: absolute; width: 150px; height: 150px;
+            border-radius: 50%; opacity: 0.1; z-index: 1;
+        }
+
+        /* --- TELA DO JOGO --- */
+        #game-screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Header Compacto */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            padding: 8px 20px; /* Reduzido */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 50;
+            height: 60px; /* Altura fixa menor */
+        }
+
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        
+        .back-btn {
+            background: none; border: 2px solid #b2bec3;
+            border-radius: 50%; width: 32px; height: 32px;
+            cursor: pointer; font-size: 1rem; display: flex;
+            align-items: center; justify-content: center;
+            transition: all 0.2s; color: #636e72;
+        }
+        .back-btn:hover { background: #dfe6e9; color: var(--text-main); }
+
+        .game-title { font-size: 1.1rem; font-weight: 800; color: var(--text-main); }
+
+        .controls { display: flex; gap: 8px; }
+        
+        select, .btn-action {
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid #dfe6e9;
+            font-family: inherit; font-weight: 600; font-size: 0.85rem;
+            cursor: pointer; outline: none; background: white;
+            height: 32px;
+        }
+        
+        .btn-restart { background: var(--text-main); color: white; border: none; }
+        .btn-restart:hover { opacity: 0.9; }
+
+        /* Área de Ligar Compacta */
+        #game-area {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center; /* Centraliza as colunas */
+            gap: 15%; /* Espaço entre colunas controlado */
+            align-items: center;
+            padding: 10px;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .column {
+            display: flex; flex-direction: column; 
+            gap: 12px; /* Espaço vertical entre cards */
+            width: 35%; /* Colunas mais largas para caber figuras grandes */
+            max-width: 300px;
+            z-index: 2;
+        }
+
+        /* Cartões Otimizados */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 4px; /* Padding mínimo para maximizar figura */
+            height: 110px; /* Mais alto para caber figura grande */
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 3px solid transparent;
+            cursor: grab;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .card:hover { transform: scale(1.02); z-index: 10; }
+        .card:active { cursor: grabbing; }
+
+        .card.active { border-color: var(--rope-stroke); background: #fffdf0; }
+        .card.matched { opacity: 0.8; pointer-events: none; border-color: #00b894; background: #e6fffa; }
+        .card.error { animation: shake 0.4s; border-color: #ff7675; }
+
+        /* Figuras GRANDES */
+        .shape-svg { 
+            width: 90px; /* Gigante */
+            height: 90px; 
+            display: block; 
+            margin: 0 auto; 
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
+        }
+        
+        /* Texto Legível */
+        .text-label { 
+            font-size: 1rem; 
+            font-weight: 700; 
+            text-align: center; 
+            line-height: 1.2;
+            padding: 0 10px;
+        }
+
+        /* Âncoras */
+        .anchor {
+            position: absolute; top: 50%; width: 12px; height: 12px;
+            background: #dfe6e9; border-radius: 50%; transform: translateY(-50%);
+            border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .card.active .anchor { background: var(--rope-stroke); transform: translateY(-50%) scale(1.2); }
+        .card.matched .anchor { background: #00b894; }
+        #col-right .card .anchor { left: -6px; }
+        #col-left .card .anchor { right: -6px; }
+
+        /* Camada SVG */
+        #rope-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+        .rope-path {
+            fill: none; stroke: var(--rope-stroke); stroke-width: 6; /* Corda mais grossa */
+            stroke-linecap: round; filter: drop-shadow(0 2px 3px var(--rope-shadow));
+        }
+        .rope-path.confirmed { stroke: #00b894; filter: none; }
+
+        /* Modal Compacto */
+        #modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.7); backdrop-filter: blur(4px);
+            display: none; justify-content: center; align-items: center; z-index: 300;
+        }
+        .modal-box {
+            background: white; padding: 30px 40px; border-radius: 20px;
+            text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #dfe6e9;
+        }
+        .modal-box h2 { margin-top: 0; font-size: 1.8rem; color: #00b894; }
+
+        @keyframes shake { 0%,100%{transform:translateX(0)} 25%,75%{transform:translateX(-4px)} 50%{transform:translateX(4px)} }
+        @keyframes popUp { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+
+        /* Responsivo Mobile */
+        @media (max-width: 700px) {
+            header { height: auto; flex-wrap: wrap; padding: 10px; }
+            .controls { margin-top: 5px; width: 100%; justify-content: center; }
+            #game-area { gap: 10px; padding: 5px; }
+            .column { width: 45%; }
+            .card { height: 90px; }
+            .shape-svg { width: 70px; height: 70px; } /* Ainda grande no mobile */
+            .text-label { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TELA DE MENU -->
+    <div id="menu-screen">
+        <h1 class="menu-title">GeoLink Master</h1>
+        
+        <div class="menu-cards-container">
+            <!-- Cartão Polígonos -->
+            <div class="menu-card card-2d" onclick="enterGame('polygons')">
+                <div class="menu-bg-shape" style="background:var(--theme-poly-primary); top:-40px; right:-40px;"></div>
+                <div class="menu-icon">
+                    <svg viewBox="0 0 100 100">
+                        <polygon points="50,15 85,80 15,80" fill="none" stroke="#6c5ce7" stroke-width="5" stroke-linejoin="round"/>
+                        <circle cx="50" cy="55" r="5" fill="#6c5ce7" opacity="0.5"/>
+                    </svg>
+                </div>
+                <h2 style="color:var(--theme-poly-primary)">Polígonos</h2>
+                <p>Figuras Planas (2D)</p>
+            </div>
+
+            <!-- Cartão Poliedros -->
+            <div class="menu-card card-3d" onclick="enterGame('polyhedra')">
+                <div class="menu-bg-shape" style="background:var(--theme-solid-primary); bottom:-40px; left:-40px;"></div>
+                <div class="menu-icon">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M25,25 h50 v50 h-50 Z M40,10 h50 v50 h-50 Z M25,25 L40,10 M75,25 L90,10 M75,75 L90,60 M25,75 L40,60" 
+                              fill="none" stroke="#00b894" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2 style="color:var(--theme-solid-primary)">Poliedros</h2>
+                <p>Sólidos Geométricos (3D)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA DO JOGO -->
+    <div id="game-screen">
+        <header>
+            <div class="header-left">
+                <button class="back-btn" onclick="returnToMenu()" title="Voltar ao Menu">←</button>
+                <span class="game-title" id="game-section-title">Polígonos</span>
+            </div>
+            
+            <div class="controls">
+                <select id="level-select" onchange="resetGame()">
+                    <option value="basic">Básico</option>
+                    <option value="intermediate">Médio</option>
+                    <option value="advanced">Avançado</option>
+                </select>
+
+                <select id="mode-select" onchange="resetGame()">
+                    <option value="elements">Qtd. Elementos</option>
+                    <option value="names">Nomenclatura</option>
+                </select>
+                
+                <button class="btn-action btn-restart" onclick="resetGame()">↺</button>
+            </div>
+        </header>
+
+        <div id="game-area">
+            <svg id="rope-layer"></svg>
+            <div class="column" id="col-left"></div>
+            <div class="column" id="col-right"></div>
+        </div>
+    </div>
+
+    <!-- MODAL VITORIA -->
+    <div id="modal">
+        <div class="modal-box">
+            <h2 id="modal-title">Fantástico!</h2>
+            <p>Você completou esta sequência.</p>
+            <br>
+            <button class="btn-action btn-restart" onclick="nextLevel()" style="padding: 10px 20px; font-size:1rem;">Próximo ➔</button>
+        </div>
+    </div>
+
+<script>
+    // --- DATABASE COMPLETO ---
+    const DB = {
+        polygons: {
+            basic: [
+                { id: 'tri', name: "Triângulo", elements: "3 Lados", sides: 3 },
+                { id: 'qua', name: "Quadrado", elements: "4 Lados Iguais", sides: 4 },
+                { id: 'ret', name: "Retângulo", elements: "4 Ângulos Retos", sides: 4 },
+                { id: 'cir', name: "Círculo", elements: "Circunferência", sides: 0 },
+                { id: 'pen', name: "Pentágono", elements: "5 Lados", sides: 5 }
+            ],
+            intermediate: [
+                { id: 'hex', name: "Hexágono", elements: "6 Lados", sides: 6 },
+                { id: 'hep', name: "Heptágono", elements: "7 Lados", sides: 7 },
+                { id: 'oct', name: "Octógono", elements: "8 Lados", sides: 8 },
+                { id: 'los', name: "Losango", elements: "Lados Iguais (Obliquos)", sides: 4, variant: 'los' },
+                { id: 'trap', name: "Trapézio", elements: "1 Par Paralelo", sides: 4, variant: 'trap' },
+                { id: 'ene', name: "Eneágono", elements: "9 Lados", sides: 9 }
+            ],
+            advanced: [
+                { id: 'dec', name: "Decágono", elements: "10 Lados", sides: 10 },
+                { id: 'und', name: "Undecágono", elements: "11 Lados", sides: 11 },
+                { id: 'dod', name: "Dodecágono", elements: "12 Lados", sides: 12 },
+                { id: 'ico', name: "Icoságono", elements: "20 Lados", sides: 20 },
+                { id: 'star', name: "Polígono Estrelado", elements: "Não Convexo", sides: 10, variant: 'star' }
+            ]
+        },
+        polyhedra: {
+            basic: [
+                { id: 'cube', name: "Cubo", elements: "6 Faces Quadradas", type: 'cube' },
+                { id: 'tetra', name: "Tetraedro", elements: "4 Faces Triangulares", type: 'tetra' },
+                { id: 'esf', name: "Esfera", elements: "Superfície Curva", type: 'sphere' },
+                { id: 'cyl', name: "Cilindro", elements: "2 Bases Circulares", type: 'cylinder' },
+                { id: 'cone', name: "Cone", elements: "1 Base Circular", type: 'cone' }
+            ],
+            intermediate: [
+                { id: 'octa', name: "Octaedro", elements: "8 Faces Triangulares", type: 'octa' },
+                { id: 'prism_tri', name: "Prisma Triangular", elements: "Base Triangular", type: 'prism_tri' },
+                { id: 'piram_quad', name: "Pirâmide Quadrada", elements: "Base Quadrada", type: 'piram_quad' },
+                { id: 'paralel', name: "Paralelepípedo", elements: "Faces Retangulares", type: 'paralel' },
+                { id: 'prism_hex', name: "Prisma Hexagonal", elements: "Base Hexagonal", type: 'prism_hex' }
+            ],
+            advanced: [
+                { id: 'dodeca', name: "Dodecaedro", elements: "12 Faces Pentagonais", type: 'dodeca' },
+                { id: 'icosa', name: "Icosaedro", elements: "20 Faces Triangulares", type: 'icosa' },
+                { id: 'cuboct', name: "Cuboctaedro", elements: "14 Faces Mistas", type: 'cuboct' },
+                { id: 'trunc', name: "Cubo Truncado", elements: "Cantos Cortados", type: 'trunc' },
+                { id: 'bipiram', name: "Bipirâmide", elements: "Dupla Pirâmide", type: 'bipiram' }
+            ]
+        }
+    };
+
+    // --- GERADOR DE SVGS ---
+    function generateSVG(item, section) {
+        const strokeColor = section === 'polygons' ? '#6c5ce7' : '#00b894';
+        const fillColor = section === 'polygons' ? 'rgba(108, 92, 231, 0.1)' : 'none';
+        
+        if (section === 'polygons') {
+            if (item.sides === 0) return `<svg class="shape-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4"/></svg>`;
+            
+            let points = [];
+            const cx = 50, cy = 50, r = 40; // Raio aumentado
+            
+            if(item.variant === 'star') {
+                for(let i=0; i<10; i++) {
+                    const ang = i * Math.PI/5 - Math.PI/2;
+                    const rad = i%2===0 ? r : r/2.5;
+                    points.push(`${cx+rad*Math.cos(ang)},${cy+rad*Math.sin(ang)}`);
+                }
+            } else if (item.variant === 'trap') {
+                points = ["25,30", "75,30", "90,70", "10,70"];
+            } else if (item.variant === 'los') {
+                points = ["50,10", "85,50", "50,90", "15,50"];
+            } else if (item.id === 'ret') {
+                points = ["15,30", "85,30", "85,70", "15,70"];
+            } else {
+                for(let i=0; i<item.sides; i++){
+                    const ang = (i * 2 * Math.PI / item.sides) - Math.PI/2;
+                    points.push(`${cx+r*Math.cos(ang)},${cy+r*Math.sin(ang)}`);
+                }
+            }
+            return `<svg class="shape-svg" viewBox="0 0 100 100"><polygon points="${points.join(' ')}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="4" stroke-linejoin="round"/></svg>`;
+        } 
+        else {
+            const s = `stroke='${strokeColor}' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'`;
+            let p = '';
+            switch(item.type) {
+                case 'cube': p=`<path d="M25,25 h50 v50 h-50 Z M40,10 h50 v50 h-50 Z M25,25 L40,10 M75,25 L90,10 M75,75 L90,60 M25,75 L40,60" ${s}/>`; break;
+                case 'tetra': p=`<path d="M50,10 L15,75 L85,75 Z M50,10 L50,45 M15,75 L50,45 M85,75 L50,45" ${s}/>`; break;
+                case 'sphere': p=`<circle cx="50" cy="50" r="40" ${s}/><ellipse cx="50" cy="50" rx="40" ry="12" ${s}/>`; break;
+                case 'cylinder': p=`<ellipse cx="50" cy="20" rx="35" ry="10" ${s}/><path d="M15,20 v60 a35,10 0 0,0 70,0 v-60" ${s}/>`; break;
+                case 'cone': p=`<ellipse cx="50" cy="80" rx="40" ry="10" ${s}/><path d="M10,80 L50,10 L90,80" ${s}/>`; break;
+                case 'octa': p=`<path d="M50,10 L15,50 L50,90 L85,50 Z M15,50 L85,50 M50,10 L50,90" ${s}/>`; break;
+                case 'dodeca': p=`<path d="M50,15 L75,32 L65,60 L35,60 L25,32 Z M50,15 v25 M75,32 L58,42 M65,60 L50,50 M35,60 L42,42 M25,32 h17" ${s}/><circle cx="50" cy="50" r="38" ${s} stroke-dasharray="3,3"/>`; break;
+                default: p=`<path d="M30,30 h40 L85,45 v40 L70,100 h-40 L15,85 v-40 Z M30,30 L15,45 M70,30 L85,45 M70,100 L85,85 M30,100 L15,85" ${s}/>`;
+            }
+            return `<svg class="shape-svg" viewBox="0 0 100 100">${p}</svg>`;
+        }
+    }
+
+    // --- CONTROLE DE FLUXO E ESTADO ---
+    let state = {
+        section: null, items: [], matches: [],
+        dragOrigin: null, tempPath: null, isDragging: false
+    };
+
+    function enterGame(sectionType) {
+        state.section = sectionType;
+        const body = document.body;
+        const title = document.getElementById('game-section-title');
+        
+        if (sectionType === 'polygons') {
+            body.style.background = "var(--theme-poly-bg)";
+            title.textContent = "Polígonos";
+            title.style.color = "var(--theme-poly-primary)";
+        } else {
+            body.style.background = "var(--theme-solid-bg)";
+            title.textContent = "Poliedros";
+            title.style.color = "var(--theme-solid-primary)";
+        }
+
+        document.getElementById('menu-screen').style.opacity = '0';
+        setTimeout(() => {
+            document.getElementById('menu-screen').style.display = 'none';
+            const gameScreen = document.getElementById('game-screen');
+            gameScreen.style.display = 'flex';
+            requestAnimationFrame(() => gameScreen.style.opacity = '1');
+            initGame();
+        }, 400);
+    }
+
+    function returnToMenu() {
+        const gameScreen = document.getElementById('game-screen');
+        gameScreen.style.opacity = '0';
+        setTimeout(() => {
+            gameScreen.style.display = 'none';
+            const menuScreen = document.getElementById('menu-screen');
+            menuScreen.style.display = 'flex';
+            document.body.style.background = "linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)";
+            requestAnimationFrame(() => menuScreen.style.opacity = '1');
+        }, 400);
+    }
+
+    function initGame() {
+        const level = document.getElementById('level-select').value;
+        const mode = document.getElementById('mode-select').value;
+        
+        document.getElementById('col-left').innerHTML = '';
+        document.getElementById('col-right').innerHTML = '';
+        document.getElementById('rope-layer').innerHTML = '';
+        document.getElementById('modal').style.display = 'none';
+        state.matches = [];
+        state.dragOrigin = null;
+
+        let sourceArr = DB[state.section][level];
+        // Seleciona até 5 itens aleatórios
+        state.items = [...sourceArr].sort(()=>0.5-Math.random()).slice(0, 5);
+        
+        // Renderizar (Esquerda = Figuras)
+        state.items.forEach(item => {
+            createCard('col-left', item, generateSVG(item, state.section));
+        });
+
+        // Renderizar (Direita = Texto)
+        let rightItems = [...state.items].sort(()=>0.5-Math.random());
+        rightItems.forEach(item => {
+            const txt = mode === 'names' ? item.name : item.elements;
+            createCard('col-right', item, `<div class="text-label">${txt}</div>`);
+        });
+    }
+
+    function createCard(colId, item, contentHtml) {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.dataset.id = item.id;
+        div.dataset.type = colId === 'col-left' ? 'fig' : 'txt'; 
+        
+        const anchor = document.createElement('div');
+        anchor.className = 'anchor';
+        div.appendChild(anchor);
+        
+        div.innerHTML += `<div class="card-content">${contentHtml}</div>`;
+        div.addEventListener('mousedown', startDrag);
+        div.addEventListener('touchstart', startDrag, {passive:false});
+        document.getElementById(colId).appendChild(div);
+    }
+
+    // --- FÍSICA DA CORDA ---
+    function getAnchorPos(card) {
+        const rect = card.getBoundingClientRect();
+        const cont = document.getElementById('game-area').getBoundingClientRect();
+        const isLeft = card.parentElement.id === 'col-left';
+        return {
+            x: (isLeft ? rect.right : rect.left) - cont.left,
+            y: (rect.top + rect.height/2) - cont.top
+        };
+    }
+
+    function makePath(x1,y1,x2,y2) {
+        const dist = Math.abs(x2-x1);
+        const cp = Math.max(dist * 0.5, 40); // Curvatura menor para ficar mais "esticada"
+        return `M ${x1},${y1} C ${x1+cp},${y1} ${x2-cp},${y2} ${x2},${y2}`;
+    }
+
+    function startDrag(e) {
+        if(state.matches.includes(this.dataset.id) || this.classList.contains('matched')) return;
+        e.preventDefault();
+        
+        state.isDragging = true;
+        state.dragOrigin = this;
+        this.classList.add('active');
+
+        const svg = document.getElementById('rope-layer');
+        state.tempPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        state.tempPath.setAttribute("class", "rope-path");
+        
+        const p = getAnchorPos(this);
+        state.tempPath.setAttribute("d", makePath(p.x, p.y, p.x, p.y));
+        svg.appendChild(state.tempPath);
+
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('touchmove', onMove, {passive:false});
+        document.addEventListener('mouseup', onEnd);
+        document.addEventListener('touchend', onEnd);
+    }
+
+    function onMove(e) {
+        if(!state.isDragging) return;
+        const cont = document.getElementById('game-area').getBoundingClientRect();
+        const cx = e.clientX || e.touches[0].clientX;
+        const cy = e.clientY || e.touches[0].clientY;
+        
+        const start = getAnchorPos(state.dragOrigin);
+        state.tempPath.setAttribute("d", makePath(start.x, start.y, cx - cont.left, cy - cont.top));
+    }
+
+    function onEnd(e) {
+        if(!state.isDragging) return;
+        state.isDragging = false;
+        
+        let target = null;
+        if(e.type === 'touchend') {
+            const t = e.changedTouches[0];
+            state.tempPath.style.visibility = 'hidden';
+            target = document.elementFromPoint(t.clientX, t.clientY);
+            state.tempPath.style.visibility = 'visible';
+        } else { target = e.target; }
+        
+        if(target && !target.classList.contains('card')) target = target.closest('.card');
+
+        if(target && target.classList.contains('card') && target !== state.dragOrigin) {
+            if(state.dragOrigin.dataset.type !== target.dataset.type) {
+                if(state.dragOrigin.dataset.id === target.dataset.id) {
+                    doMatch(state.dragOrigin, target);
+                    return;
+                } else {
+                    doFail(state.dragOrigin, target);
+                    return;
+                }
+            }
+        }
+        cancelDrag();
+    }
+
+    function doMatch(c1, c2) {
+        const p1 = getAnchorPos(c1);
+        const p2 = getAnchorPos(c2);
+        state.tempPath.setAttribute("d", makePath(p1.x, p1.y, p2.x, p2.y));
+        state.tempPath.classList.add('confirmed');
+        
+        c1.classList.remove('active'); c1.classList.add('matched');
+        c2.classList.add('matched');
+        
+        state.matches.push(c1.dataset.id);
+        state.tempPath = null; state.dragOrigin = null;
+        cleanEvents();
+        
+        if(state.matches.length === state.items.length) {
+            setTimeout(()=>document.getElementById('modal').style.display='flex', 500);
+        }
+    }
+
+    function doFail(c1, c2) {
+        c1.classList.add('error'); c2.classList.add('error');
+        state.tempPath.style.stroke = '#ff7675';
+        setTimeout(()=>{
+            c1.classList.remove('error','active');
+            c2.classList.remove('error');
+            cancelDrag();
+        }, 500);
+        cleanEvents();
+    }
+
+    function cancelDrag() {
+        if(state.tempPath) state.tempPath.remove();
+        if(state.dragOrigin) state.dragOrigin.classList.remove('active');
+        state.tempPath = null; state.dragOrigin = null;
+        cleanEvents();
+    }
+
+    function cleanEvents() {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('touchmove', onMove);
+        document.removeEventListener('mouseup', onEnd);
+        document.removeEventListener('touchend', onEnd);
+    }
+
+    function resetGame() { initGame(); }
+    
+    function nextLevel() {
+        const sel = document.getElementById('level-select');
+        if(sel.value === 'basic') sel.value = 'intermediate';
+        else if(sel.value === 'intermediate') sel.value = 'advanced';
+        else {
+            alert("Nível máximo atingido!");
+            returnToMenu();
+            return;
+        }
+        resetGame();
+    }
+</script>
+</body>
+</html>

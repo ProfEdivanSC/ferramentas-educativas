@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>📊 Lista de Exercícios - Operações com Números Naturais</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    @media print {
+      body { margin: 0.5cm; }
+      .questao { page-break-inside: avoid; }
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 1cm;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      color: white;
+      border-radius: 8px;
+      border-left: 5px solid #0047a3;
+      border-right: 5px solid #0047a3;
+      box-shadow: 0 4px 6px rgba(0, 64, 128, 0.2);
+    }
+
+    .header h1 {
+      color: white;
+      font-size: 20px;
+      margin: 0;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header p {
+      color: #e0f0ff;
+      font-size: 12px;
+      margin: 3px 0 0 0;
+      font-style: italic;
+    }
+
+    .cabecalho {
+      background: white;
+      border-left: 4px solid #0066cc;
+      border-bottom: 2px solid #0066cc;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0, 102, 204, 0.1);
+    }
+
+    .cabecalho p {
+      margin: 3px 0;
+      color: #333;
+    }
+
+    h2 {
+      color: #004080;
+      font-size: 13px;
+      margin: 5px 0 3px 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: linear-gradient(180deg, #004080, #0066cc);
+      border-radius: 2px;
+    }
+
+    .questao {
+      margin-bottom: 10px;
+      padding: 8px;
+      border: 1px solid #dde8f5;
+      border-left: 4px solid #0066cc;
+      border-radius: 5px;
+      background: white;
+      font-size: 13px;
+      box-shadow: 0 2px 4px rgba(0, 102, 204, 0.08);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .questao:hover {
+      box-shadow: 0 4px 8px rgba(0, 102, 204, 0.15);
+    }
+
+    .enunciado {
+      margin-bottom: 4px;
+      line-height: 1.3;
+      color: #222;
+    }
+
+    .figura {
+      margin: 6px 0;
+      text-align: center;
+      padding: 6px;
+      background: linear-gradient(135deg, #f0f6ff 0%, #e6f0ff 100%);
+      border-radius: 4px;
+      border: 1px solid #d0e0f5;
+    }
+
+    .figura img {
+      max-width: 100%;
+      height: auto;
+      max-height: 70px;
+      margin: 4px 0;
+      border-radius: 3px;
+    }
+
+    .icon-tag {
+      display: inline-block;
+      padding: 4px 8px;
+      background: #fff3e0;
+      border: 1px solid #ffb74d;
+      border-radius: 4px;
+      color: #ef6c00;
+      font-size: 11px;
+      margin: 2px;
+      font-weight: 600;
+    }
+
+    .icon-money {
+      display: inline-block;
+      padding: 4px 8px;
+      background: #e6ffe6;
+      border: 1px solid #66bb66;
+      border-radius: 4px;
+      color: #2e7d32;
+      font-size: 11px;
+      margin: 2px;
+      font-weight: 600;
+    }
+
+    .input-resposta {
+      width: 70px;
+      padding: 3px 5px;
+      font-size: 12px;
+      border: 1.5px solid #0066cc;
+      border-radius: 3px;
+      background-color: #f0f6ff;
+    }
+
+    .input-resposta:focus {
+      outline: none;
+      background-color: white;
+      box-shadow: 0 0 4px #0066cc;
+    }
+
+    ol, ul {
+      margin: 3px 0 3px 20px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 2px 0;
+      line-height: 1.3;
+    }
+
+    .habilidade {
+      margin-top: 4px;
+      padding: 4px 5px;
+      border-top: 2px solid #0066cc;
+      font-size: 10.5px;
+      background: linear-gradient(135deg, #f0f6ff 0%, #e6f0ff 100%);
+      border-radius: 3px;
+      border-left: 3px solid #004080;
+    }
+
+    .codigo-habilidade {
+      font-weight: 700;
+      color: #0047a3;
+      font-size: 11px;
+    }
+
+    .desc-habilidade {
+      margin-top: 2px;
+      color: #333;
+      line-height: 1.2;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 Lista de Exercícios - Operações com Números Naturais</h1>
+  <p>Adição, subtração, multiplicação e divisão | 4º-5º ano</p>
+</div>
+
+<div class="cabecalho">
+  <p style="color: #0066cc; font-weight: 600;">⭐ Resolva problemas usando as quatro operações. Comece simples e evolua para situações mais complexas!</p>
+</div>
+
+<div class="questao">
+  <h2>Questão 1 - Adição</h2>
+  <p class="enunciado">
+    Resolva as adições simples:
+  </p>
+  <ol type="a">
+    <li>234 + 156 = _____</li>
+    <li>457 + 320 = _____</li>
+    <li>125 + 475 = _____</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> &nbsp;&nbsp; b) <input type="text" class="input-resposta"> &nbsp;&nbsp; c) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF04MA03</div>
+    <div class="desc-habilidade">Resolver e elaborar problemas com números naturais envolvendo adição, utilizando estratégias diversas de cálculo.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 2 - Subtração</h2>
+  <p class="enunciado">
+    Resolva as subtrações simples:
+  </p>
+  <ol type="a">
+    <li>456 - 234 = _____</li>
+    <li>789 - 321 = _____</li>
+    <li>600 - 275 = _____</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> &nbsp;&nbsp; b) <input type="text" class="input-resposta"> &nbsp;&nbsp; c) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF04MA03</div>
+    <div class="desc-habilidade">Resolver e elaborar problemas com números naturais envolvendo subtração, utilizando estratégias diversas de cálculo.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 3 - Multiplicação</h2>
+  <p class="enunciado">
+    Resolva as multiplicações:
+  </p>
+  <ol type="a">
+    <li>12 × 5 = _____</li>
+    <li>23 × 4 = _____</li>
+    <li>15 × 6 = _____</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> &nbsp;&nbsp; b) <input type="text" class="input-resposta"> &nbsp;&nbsp; c) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF04MA06</div>
+    <div class="desc-habilidade">Resolver e elaborar problemas com números naturais envolvendo multiplicação.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 4 - Divisão</h2>
+  <p class="enunciado">
+    Resolva as divisões:
+  </p>
+  <ol type="a">
+    <li>24 ÷ 6 = _____</li>
+    <li>35 ÷ 5 = _____</li>
+    <li>48 ÷ 8 = _____</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> &nbsp;&nbsp; b) <input type="text" class="input-resposta"> &nbsp;&nbsp; c) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF04MA07</div>
+    <div class="desc-habilidade">Resolver e elaborar problemas de divisão com números naturais.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 5 - Problema de Compras</h2>
+  <p class="enunciado">
+    Ana foi ao supermercado e comprou:
+    <br>• 3 kg de maçã a R$ 5,00 o kg
+    <br>• 2 kg de banana a R$ 3,00 o kg
+    <br>• 1 litro de leite a R$ 4,00
+  </p>
+  <div class="figura">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/7ffe5f8c-dcb5-4bd3-8871-3a13d8863085.png" alt="Supermercado">
+  </div>
+  <ol type="a">
+    <li>Quanto ela gastou com maçã? R$ _____</li>
+    <li>Quanto ela gastou com banana? R$ _____</li>
+    <li>Qual foi o gasto total? R$ _____</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> &nbsp;&nbsp; b) <input type="text" class="input-resposta"> &nbsp;&nbsp; c) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF04MA03 | EF04MA06</div>
+    <div class="desc-habilidade">Resolver problemas contextualizados envolvendo adição e multiplicação com números naturais.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 6 - Problema de Distribuição</h2>
+  <p class="enunciado">
+    Um agricultor colheu 240 tomates em sua fazenda. Ele quer colocar os tomates em caixas com 12 tomates cada uma.
+  </p>
+  <div class="figura">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/5d76cc84-3b85-41d3-aa4b-7db9261a18cf.png" alt="Fazenda">
+  </div>
+  <ol type="a">
+    <li>Quantas caixas ele conseguirá preencher completamente?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> caixas</p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF04MA07</div>
+    <div class="desc-habilidade">Resolver problemas contextualizados envolvendo divisão com números naturais.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 7 - Problema Combinado</h2>
+  <p class="enunciado">
+    João tinha R$ 500,00. Ele gastou R$ 150,00 em livros e R$ 200,00 em alimentos.
+  </p>
+  <div class="figura">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/30c312f9-8db5-4bb6-8a30-db05c0f68c21.png" alt="Biblioteca">
+  </div>
+  <ol type="a">
+    <li>Quanto ele gastou ao todo?</li>
+    <li>Quanto dinheiro sobrou?</li>
+  </ol>
+  <p>a) R$ <input type="text" class="input-resposta"> &nbsp;&nbsp; b) R$ <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF04MA03</div>
+    <div class="desc-habilidade">Resolver problemas que envolvem adição e subtração de números naturais.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 8 - Problema de Grupos</h2>
+  <p class="enunciado">
+    Em uma escola, há 6 turmas de 5º ano. Cada turma tem 32 alunos. Qual é o total de alunos de 5º ano nessa escola?
+  </p>
+  <div class="figura">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/3d4f4f51-f10f-45db-90c1-156954ec5961.png" alt="Grupo de crianças">
+  </div>
+  <p>Total: <input type="text" class="input-resposta"> alunos</p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF04MA06</div>
+    <div class="desc-habilidade">Resolver problemas contextualizados envolvendo multiplicação de números naturais.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 9 - Problema com Múltiplas Operações</h2>
+  <p class="enunciado">
+    Uma loja recebeu 450 camisetas para vender. No primeiro dia vendeu 145 camisetas e no segundo dia vendeu 178 camisetas. Quantas camisetas ainda faltam vender?
+  </p>
+  <ol type="a">
+    <li>Quantas camisetas foram vendidas nos dois dias?</li>
+    <li>Quantas camisetas ainda faltam vender?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> &nbsp;&nbsp; b) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF04MA03</div>
+    <div class="desc-habilidade">Resolver problemas complexos envolvendo múltiplas operações com números naturais.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 10 - Problema de Raciocínio Lógico</h2>
+  <p class="enunciado">
+    Um livro tem 350 páginas. Marina lê 25 páginas por dia. Quantos dias ela levará para ler o livro inteiro? E quantas páginas ela terá lido após 10 dias?
+  </p>
+  <ol type="a">
+    <li>Em quantos dias ela terminará o livro?</li>
+    <li>Quantas páginas ela terá lido após 10 dias?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> dias &nbsp;&nbsp; b) <input type="text" class="input-resposta"> páginas</p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF05MA07 | EF05MA08</div>
+    <div class="desc-habilidade">Resolver problemas complexos envolvendo divisão e multiplicação de números naturais em situações significativas.</div>
+  </div>
+</div>
+
+</body>
+</html>

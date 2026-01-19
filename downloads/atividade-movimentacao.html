@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Exercícios - Deslocamentos e Giros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.3;
+            color: #2c3e50;
+            background: white;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 10px;
+            font-size: 13px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #764ba2;
+            padding-bottom: 5px;
+        }
+        
+        h1 {
+            color: #764ba2;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+        
+        .subtitle {
+            color: #667eea;
+            font-size: 11px;
+            margin: 2px 0;
+        }
+        
+        .questao {
+            page-break-inside: avoid;
+            margin-bottom: 12px;
+            border-left: 3px solid #764ba2;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        
+        .numero-questao {
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 12px;
+            display: inline-block;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid #764ba2;
+            margin-bottom: 4px;
+        }
+        
+        .enunciado {
+            color: #2c3e50;
+            font-size: 12px;
+            margin-top: 4px;
+            margin-bottom: 6px;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+        
+        .figura-container {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 6px;
+            margin: 6px 0;
+            border-radius: 4px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .opcoes {
+            margin-top: 6px;
+            padding: 6px;
+            background: white;
+            border-radius: 4px;
+        }
+        
+        .opcao {
+            margin: 3px 0;
+            padding: 3px 6px;
+            border-left: 2px solid #bdc3c7;
+            background: #f8f9fa;
+            border-radius: 2px;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        
+        .opcao strong {
+            color: #764ba2;
+            margin-right: 4px;
+        }
+        
+        .habilidade {
+            font-size: 10px;
+            color: #2c3e50;
+            margin-top: 4px;
+            padding-top: 4px;
+            border-top: 1px solid #bdc3c7;
+        }
+        
+        .habilidade strong {
+            color: #764ba2;
+        }
+        
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        footer {
+            margin-top: 8px;
+            padding-top: 5px;
+            border-top: 1px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 9px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 5px;
+            }
+            
+            .container {
+                height: auto;
+                max-width: 100%;
+                padding: 5px;
+            }
+            
+            .questao {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧭 Lista de Exercícios - Deslocamentos e Giros</h1>
+            <p class="subtitle">Movimentação Direcional na Malha Quadriculada | 4º-5º ano | 15 Questões</p>
+        </header>
+
+        <!-- QUESTÃO 1 -->
+        <div class="questao">
+            <div class="numero-questao">Q1</div>
+            <div class="enunciado">João está em A1 olhando para o LESTE (→). Ele anda 2 casas. Onde ele para?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="35" cy="40" r="4" fill="#FF0000" stroke="#8B0000" stroke-width="1"/>
+                    <text x="35" y="48" text-anchor="middle" font-size="8" font-weight="bold">João</text>
+                    <path d="M 40 40 L 50 40" stroke="#FF0000" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                            <polygon points="0 0, 10 3, 0 6" fill="#FF0000" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> B1</div>
+                <div class="opcao"><strong>b)</strong> D1</div>
+                <div class="opcao"><strong>c)</strong> C1</div>
+                <div class="opcao"><strong>d)</strong> A3</div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Descrever deslocamentos considerando direção e orientação.</div>
+        </div>
+
+        <!-- QUESTÃO 2 -->
+        <div class="questao">
+            <div class="numero-questao">Q2</div>
+            <div class="enunciado">Maria está em A1 olhando para NORTE (↑). Ela gira 90° no sentido HORÁRIO. Para qual direção ela está olhando agora?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="35" cy="40" r="4" fill="#FF00FF" stroke="#8B008B" stroke-width="1"/>
+                    <text x="35" y="48" text-anchor="middle" font-size="8" font-weight="bold">Maria</text>
+                    <path d="M 35 35 L 35 25" stroke="#FF00FF" stroke-width="1.5" marker-end="url(#arrowhead2)"/>
+                    <defs>
+                        <marker id="arrowhead2" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                            <polygon points="0 6, 10 3, 0 0" fill="#FF00FF" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> Para LESTE (→)</div>
+                <div class="opcao"><strong>b)</strong> Para SUL (↓)</div>
+                <div class="opcao"><strong>c)</strong> Para OESTE (←)</div>
+                <div class="opcao"><strong>d)</strong> Para NORTE (↑)</div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Descrever mudanças de direção através de giros de 90°.</div>
+        </div>
+
+        <!-- QUESTÃO 3 -->
+        <div class="questao">
+            <div class="numero-questao">Q3</div>
+            <div class="enunciado">Qual é a sequência CORRETA que descreve o trajeto traçado na malha?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="35" cy="40" r="3" fill="#FF0000"/>
+                    <path d="M 35 40 L 65 40 L 95 40 L 95 70 L 95 100" stroke="#FF0000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="95" cy="100" r="3" fill="#00AA00"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> Direita, direita, baixo, baixo</div>
+                <div class="opcao"><strong>b)</strong> Direita, baixo, direita, baixo</div>
+                <div class="opcao"><strong>c)</strong> Baixo, direita, direita, direita</div>
+                <div class="opcao"><strong>d)</strong> Direita, direita, direita, baixo, baixo</d></div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Observar e descrever trajetos desenhados na malha.</div>
+        </div>
+
+        <!-- QUESTÃO 4 -->
+        <div class="questao">
+            <div class="numero-questao">Q4</div>
+            <div class="enunciado">Pedro está em B1 olhando para LESTE (→). Ele anda 2 casas, depois gira 90° no sentido HORÁRIO e anda mais 2 casas. Onde ele para?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="65" cy="40" r="4" fill="#0066FF" stroke="#000088" stroke-width="1"/>
+                    <text x="65" y="48" text-anchor="middle" font-size="8" font-weight="bold">Pedro</text>
+                    <path d="M 70 40 L 80 40" stroke="#0066FF" stroke-width="1.5" marker-end="url(#arrowhead3)"/>
+                    <defs>
+                        <marker id="arrowhead3" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                            <polygon points="0 0, 10 3, 0 6" fill="#0066FF" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> B3</div>
+                <div class="opcao"><strong>b)</strong> D3</div>
+                <div class="opcao"><strong>c)</strong> C1</div>
+                <div class="opcao"><strong>d)</strong> D1</div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Descrever deslocamentos e giros combinados na malha.</div>
+        </div>
+
+        <!-- QUESTÃO 5 -->
+        <div class="questao">
+            <div class="numero-questao">Q5</div>
+            <div class="enunciado">Qual é a sequência CORRETA que descreve o trajeto traçado na malha?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="35" cy="70" r="3" fill="#FF0000"/>
+                    <path d="M 35 70 L 65 70 L 65 40 L 95 40" stroke="#FF0000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="95" cy="40" r="3" fill="#00AA00"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> Direita, cima, direita</div>
+                <div class="opcao"><strong>b)</strong> Cima, direita, direita</div>
+                <div class="opcao"><strong>c)</strong> Direita, direita, cima</d></div>
+                <div class="opcao"><strong>d)</strong> Cima, cima, direita</d></div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Observar e descrever trajetos desenhados na malha.</div>
+        </div>
+
+        <!-- QUESTÃO 6 -->
+        <div class="questao">
+            <div class="numero-questao">Q6</div>
+            <div class="enunciado">Ana está em C1 olhando para SUL (↓). Ela gira 90° no sentido ANTI-HORÁRIO. Para qual direção ela está olhando?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="95" cy="40" r="4" fill="#00AA00" stroke="#006600" stroke-width="1"/>
+                    <text x="95" y="48" text-anchor="middle" font-size="8" font-weight="bold">Ana</text>
+                    <path d="M 95 45 L 95 55" stroke="#00AA00" stroke-width="1.5" marker-end="url(#arrowhead4)"/>
+                    <defs>
+                        <marker id="arrowhead4" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                            <polygon points="0 0, 10 3, 0 6" fill="#00AA00" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> Para LESTE (→)</div>
+                <div class="opcao"><strong>b)</strong> Para OESTE (←)</div>
+                <div class="opcao"><strong>c)</strong> Para NORTE (↑)</div>
+                <div class="opcao"><strong>d)</strong> Para SUL (↓)</div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Descrever mudanças de direção através de giros de 90° anti-horários.</div>
+        </div>
+
+        <!-- QUESTÃO 7 -->
+        <div class="questao">
+            <div class="numero-questao">Q7</div>
+            <div class="enunciado">Lucas está em D3 olhando para OESTE (←). Ele anda 3 casas. Onde ele para?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="125" cy="100" r="4" fill="#FF9900" stroke="#996600" stroke-width="1"/>
+                    <text x="125" y="108" text-anchor="middle" font-size="8" font-weight="bold">Lucas</text>
+                    <path d="M 120 100 L 110 100" stroke="#FF9900" stroke-width="1.5" marker-end="url(#arrowhead5)"/>
+                    <defs>
+                        <marker id="arrowhead5" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                            <polygon points="10 0, 0 3, 10 6" fill="#FF9900" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> C3</div>
+                <div class="opcao"><strong>b)</strong> B3</div>
+                <div class="opcao"><strong>c)</strong> A3</c></div>
+                <div class="opcao"><strong>d)</strong> D1</d></div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Descrever deslocamentos considerando direção e sentido.</div>
+        </div>
+
+        <!-- QUESTÃO 8 -->
+        <div class="questao">
+            <div class="numero-questao">Q8</div>
+            <div class="enunciado">Qual é a sequência CORRETA que descreve o trajeto traçado na malha?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="35" cy="40" r="3" fill="#FF0000"/>
+                    <path d="M 35 40 L 35 70 L 35 100 L 65 100 L 95 100" stroke="#FF0000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="95" cy="100" r="3" fill="#00AA00"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> Direita, direita, baixo, baixo</div>
+                <div class="opcao"><strong>b)</strong> Baixo, direita, direita, direita</div>
+                <div class="opcao"><strong>c)</strong> Baixo, baixo, direita, direita</div>
+                <div class="opcao"><strong>d)</strong> Direita, baixo, direita, baixo</d></div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Observar e descrever trajetos desenhados na malha.</div>
+        </div>
+
+        <!-- QUESTÃO 9 -->
+        <div class="questao">
+            <div class="numero-questao">Q9</div>
+            <div class="enunciado">Felipe está em A1 olhando para NORTE (↑), gira 180° e anda 2 casas. Onde ele para?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="35" cy="40" r="4" fill="#00CCFF" stroke="#006699" stroke-width="1"/>
+                    <text x="35" y="48" text-anchor="middle" font-size="8" font-weight="bold">Felipe</text>
+                    <path d="M 35 35 L 35 25" stroke="#00CCFF" stroke-width="1.5" marker-end="url(#arrowhead9)"/>
+                    <defs>
+                        <marker id="arrowhead9" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                            <polygon points="0 6, 10 3, 0 0" fill="#00CCFF" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> B2</div>
+                <div class="opcao"><strong>b)</strong> A2</div>
+                <div class="opcao"><strong>c)</strong> C2</c></div>
+                <div class="opcao"><strong>d)</strong> A3</d></div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Descrever mudanças de direção através de giros de 180°.</div>
+        </div>
+
+        <!-- QUESTÃO 10 -->
+        <div class="questao">
+            <div class="numero-questao">Q10</div>
+            <div class="enunciado">Tiago está em D1 olhando para SUL (↓). Qual será sua posição final se ele gira 90° no sentido HORÁRIO e anda 2 casas?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="125" cy="40" r="4" fill="#FF6666" stroke="#990000" stroke-width="1"/>
+                    <text x="125" y="48" text-anchor="middle" font-size="8" font-weight="bold">Tiago</text>
+                    <path d="M 125 45 L 125 55" stroke="#FF6666" stroke-width="1.5" marker-end="url(#arrowhead10)"/>
+                    <defs>
+                        <marker id="arrowhead10" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                            <polygon points="0 0, 10 3, 0 6" fill="#FF6666" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> B1</div>
+                <div class="opcao"><strong>b)</strong> C1</div>
+                <div class="opcao"><strong>c)</strong> B2</c></div>
+                <div class="opcao"><strong>d)</strong> D3</d></div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Descrever deslocamentos com giros de 90° horários na malha quadriculada.</div>
+        </div>
+
+        <!-- QUESTÃO 11 (CORRIGIDA) -->
+        <div class="questao">
+            <div class="numero-questao">Q11</div>
+            <div class="enunciado">Pedro estava em A1 olhando para LESTE (→). Qual alternativa descreve CORRETAMENTE seu trajeto?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="35" cy="40" r="3" fill="#FF0000"/>
+                    <path d="M 35 40 L 65 40 L 65 70 L 65 100 L 95 100" stroke="#FF0000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="95" cy="100" r="3" fill="#00AA00"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> Andou 1, girou 90° horário, andou 2, girou 90° anti-horário, andou 1</div>
+                <div class="opcao"><strong>b)</strong> Andou 1, girou 90° anti-horário, andou 2, girou 90° horário, andou 1</div>
+                <div class="opcao"><strong>c)</strong> Andou 2, girou 90° horário, andou 1, girou 90° anti-horário, andou 2</div>
+                <div class="opcao"><strong>d)</strong> Andou 1, girou 90° horário, andou 1, girou 90° anti-horário, andou 1</d></div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Descrever trajetos com giros e deslocamentos.</div>
+        </div>
+
+        <!-- QUESTÃO 12 -->
+        <div class="questao">
+            <div class="numero-questao">Q12</div>
+            <div class="enunciado">Carla estava em C1 olhando para SUL (↓). Qual alternativa descreve CORRETAMENTE seu trajeto?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="95" cy="40" r="3" fill="#FF0000"/>
+                    <path d="M 95 40 L 95 70 L 65 70 L 35 70" stroke="#FF0000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="35" cy="70" r="3" fill="#00AA00"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> Andou 1, girou 90° anti-horário, andou 2</div>
+                <div class="opcao"><strong>b)</strong> Andou 1, girou 90° horário, andou 2</div>
+                <div class="opcao"><strong>c)</strong> Andou 2, girou 90° anti-horário, andou 1</div>
+                <div class="opcao"><strong>d)</strong> Andou 2, girou 90° horário, andou 1</d></div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Descrever trajetos com giros e deslocamentos.</div>
+        </div>
+
+        <!-- QUESTÃO 13 -->
+        <div class="questao">
+            <div class="numero-questao">Q13</div>
+            <div class="enunciado">Lucas estava em B3 olhando para NORTE (↑). Qual alternativa descreve CORRETAMENTE seu trajeto?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="65" cy="100" r="3" fill="#FF0000"/>
+                    <path d="M 65 100 L 65 70 L 65 40 L 95 40 L 125 40" stroke="#FF0000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="125" cy="40" r="3" fill="#00AA00"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> Andou 2, girou 90° anti-horário, andou 2</div>
+                <div class="opcao"><strong>b)</strong> Andou 2, girou 90° horário, andou 2</div>
+                <div class="opcao"><strong>c)</strong> Andou 1, girou 90° horário, andou 1, girou 90° horário, andou 1</div>
+                <div class="opcao"><strong>d)</strong> Andou 2, girou 180°, andou 2</d></div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Descrever trajetos com giros e deslocamentos.</div>
+        </div>
+
+        <!-- QUESTÃO 14 -->
+        <div class="questao">
+            <div class="numero-questao">Q14</div>
+            <div class="enunciado">Rute estava em D3 olhando para OESTE (←). Qual alternativa descreve CORRETAMENTE seu trajeto?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="125" cy="100" r="3" fill="#FF0000"/>
+                    <path d="M 125 100 L 95 100 L 65 100 L 65 70" stroke="#FF0000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="65" cy="70" r="3" fill="#00AA00"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> Andou 2, girou 90° horário, andou 1</div>
+                <div class="opcao"><strong>b)</strong> Andou 2, girou 90° anti-horário, andou 1</b></div>
+                <div class="opcao"><strong>c)</strong> Andou 1, girou 90° anti-horário, andou 2</div>
+                <div class="opcao"><strong>d)</strong> Andou 1, girou 90° horário, andou 2</d></div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Descrever trajetos com giros e deslocamentos.</div>
+        </div>
+
+        <!-- QUESTÃO 15 (CORRIGIDA) -->
+        <div class="questao">
+            <div class="numero-questao">Q15</div>
+            <div class="enunciado">Ana estava em A2 olhando para LESTE (→). Qual alternativa descreve CORRETAMENTE seu trajeto?</div>
+            <div class="figura-container">
+                <svg width="160" height="150" viewBox="0 0 160 150">
+                    <text x="30" y="18" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+                    <text x="60" y="18" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+                    <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+                    <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+                    
+                    <text x="12" y="45" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+                    <text x="12" y="75" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+                    <text x="12" y="105" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+                    
+                    <rect x="20" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="25" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="55" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <rect x="20" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="50" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="80" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    <rect x="110" y="85" width="30" height="30" fill="#FFF" stroke="#999" stroke-width="1"/>
+                    
+                    <circle cx="35" cy="70" r="3" fill="#FF0000"/>
+                    <path d="M 35 70 L 65 70 L 95 70 L 95 40 L 65 40 L 65 70" stroke="#FF0000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="65" cy="70" r="3" fill="#00AA00"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> Andou 2, girou 90° horário, andou 1, girou 90° horário, andou 1</div>
+                <div class="opcao"><strong>b)</strong> Andou 2, girou 90° anti-horário, andou 1, girou 90° anti-horário, andou 1, girou 90° anti-horário, andou 1</div>
+                <div class="opcao"><strong>c)</strong> Andou 1, girou 90° anti-horário, andou 2, girou 90° horário, andou 1</div>
+                <div class="opcao"><strong>d)</strong> Andou 2, girou 180°, andou 2</d></div>
+            </div>
+            <div class="habilidade"><strong>EF04MA16:</strong> Descrever trajetos complexos com múltiplos giros.</div>
+        </div>
+
+        <footer>
+            <p>Lista de Exercícios sobre Deslocamentos e Giros | Padrão BNCC (EF04MA16) | 15 Questões Corrigidas</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Exercícios - Frações</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.3;
+            color: #2c3e50;
+            background: white;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            padding: 10px;
+            font-size: 13px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+        
+        .subtitle {
+            color: #764ba2;
+            font-size: 11px;
+            margin: 2px 0;
+        }
+        
+        .questao {
+            page-break-inside: avoid;
+            margin-bottom: 12px;
+            border-left: 3px solid #667eea;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        
+        .numero-questao {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 12px;
+            display: inline-block;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid #667eea;
+            margin-bottom: 4px;
+        }
+        
+        .enunciado {
+            color: #2c3e50;
+            font-size: 12px;
+            margin-top: 4px;
+            margin-bottom: 6px;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+        
+        .figura-container {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 6px;
+            margin: 6px 0;
+            border-radius: 4px;
+            text-align: left;
+            min-height: 80px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        
+        .opcoes {
+            margin-top: 6px;
+            padding: 6px;
+            background: white;
+            border-radius: 4px;
+        }
+        
+        .opcao {
+            margin: 3px 0;
+            padding: 3px 6px;
+            border-left: 2px solid #bdc3c7;
+            background: #f8f9fa;
+            border-radius: 2px;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        
+        .opcao strong {
+            color: #667eea;
+            margin-right: 4px;
+        }
+        
+        .habilidade {
+            font-size: 10px;
+            color: #2c3e50;
+            margin-top: 4px;
+            padding-top: 4px;
+            border-top: 1px solid #bdc3c7;
+        }
+        
+        .habilidade strong {
+            color: #667eea;
+        }
+        
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        footer {
+            margin-top: 8px;
+            padding-top: 5px;
+            border-top: 1px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 9px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 5px;
+            }
+            
+            .container {
+                height: auto;
+                max-width: 100%;
+                padding: 5px;
+            }
+            
+            .questao {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Lista de Exercícios - Frações</h1>
+            <p class="subtitle">Representação: Próprias, Impróprias e Aparentes | 5º-6º ano</p>
+        </header>
+
+        <!-- QUESTÃO 1 -->
+        <div class="questao">
+            <div class="numero-questao">Q1</div>
+            <div class="enunciado">Pedro comprou uma pizza e dividiu em 8 pedaços. Comeu 3 pedaços. Qual fração ele comeu?</div>
+            <div class="figura-container">
+                <svg width="180" height="100" viewBox="0 0 180 100">
+                    <circle cx="90" cy="50" r="40" fill="#FFD700" stroke="#8B6914" stroke-width="1.5"/>
+                    <line x1="90" y1="50" x2="90" y2="10" stroke="#8B6914" stroke-width="1"/>
+                    <line x1="90" y1="50" x2="120" y2="25" stroke="#8B6914" stroke-width="1"/>
+                    <line x1="90" y1="50" x2="130" y2="50" stroke="#8B6914" stroke-width="1"/>
+                    <line x1="90" y1="50" x2="120" y2="75" stroke="#8B6914" stroke-width="1"/>
+                    <line x1="90" y1="50" x2="90" y2="90" stroke="#8B6914" stroke-width="1"/>
+                    <line x1="90" y1="50" x2="60" y2="75" stroke="#8B6914" stroke-width="1"/>
+                    <line x1="90" y1="50" x2="50" y2="50" stroke="#8B6914" stroke-width="1"/>
+                    <line x1="90" y1="50" x2="60" y2="25" stroke="#8B6914" stroke-width="1"/>
+                    <path d="M 90,50 L 90,10 A 40,40 0 0,1 120,25 Z" fill="#FF4444" opacity="0.8"/>
+                    <path d="M 90,50 L 120,25 A 40,40 0 0,1 130,50 Z" fill="#FF4444" opacity="0.8"/>
+                    <path d="M 90,50 L 130,50 A 40,40 0 0,1 120,75 Z" fill="#FF4444" opacity="0.8"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 1/8</div>
+                <div class="opcao"><strong>b)</strong> 3/8</div>
+                <div class="opcao"><strong>c)</strong> 5/8</div>
+                <div class="opcao"><strong>d)</strong> 8/3</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA03:</strong> Identificar e representar frações (menores e maiores que a unidade), convertendo números mistos em frações impróprias.</div>
+        </div>
+
+        <!-- QUESTÃO 2 -->
+        <div class="questao">
+            <div class="numero-questao">Q2</div>
+            <div class="enunciado">Chocolate com 10 quadradinhos: 7 marrons e 3 brancos. Qual fração está em branco?</div>
+            <div class="figura-container">
+                <svg width="180" height="70" viewBox="0 0 180 70">
+                    <rect x="20" y="10" width="15" height="15" fill="#8B4513" stroke="#654321" stroke-width="0.5"/>
+                    <rect x="35" y="10" width="15" height="15" fill="#8B4513" stroke="#654321" stroke-width="0.5"/>
+                    <rect x="50" y="10" width="15" height="15" fill="#ffffff" stroke="#654321" stroke-width="0.5"/>
+                    <rect x="65" y="10" width="15" height="15" fill="#ffffff" stroke="#654321" stroke-width="0.5"/>
+                    <rect x="80" y="10" width="15" height="15" fill="#ffffff" stroke="#654321" stroke-width="0.5"/>
+                    <rect x="20" y="25" width="15" height="15" fill="#8B4513" stroke="#654321" stroke-width="0.5"/>
+                    <rect x="35" y="25" width="15" height="15" fill="#8B4513" stroke="#654321" stroke-width="0.5"/>
+                    <rect x="50" y="25" width="15" height="15" fill="#8B4513" stroke="#654321" stroke-width="0.5"/>
+                    <rect x="65" y="25" width="15" height="15" fill="#ffffff" stroke="#654321" stroke-width="0.5"/>
+                    <rect x="80" y="25" width="15" height="15" fill="#ffffff" stroke="#654321" stroke-width="0.5"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 3/10</div>
+                <div class="opcao"><strong>b)</strong> 5/10</div>
+                <div class="opcao"><strong>c)</strong> 7/10</div>
+                <div class="opcao"><strong>d)</strong> 10/3</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA03:</strong> Identificar e representar frações (menores e maiores que a unidade), convertendo números mistos em frações impróprias.</div>
+        </div>
+
+        <!-- QUESTÃO 3 -->
+        <div class="questao">
+            <div class="numero-questao">Q3</div>
+            <div class="enunciado">Qual das frações é PRÓPRIA? (numerador menor que denominador)</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 7/5</div>
+                <div class="opcao"><strong>b)</strong> 8/8</div>
+                <div class="opcao"><strong>c)</strong> 3/4</div>
+                <div class="opcao"><strong>d)</strong> 9/2</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA03:</strong> Identificar e representar frações (menores e maiores que a unidade), convertendo números mistos em frações impróprias.</div>
+        </div>
+
+        <!-- QUESTÃO 4 -->
+        <div class="questao">
+            <div class="numero-questao">Q4</div>
+            <div class="enunciado">Ana comeu 1 bolo inteiro (4/4) + 3/4 de outro. Qual fração total?</div>
+            <div class="figura-container">
+                <svg width="180" height="80" viewBox="0 0 180 80">
+                    <circle cx="40" cy="40" r="25" fill="#FFB6C1" stroke="#FF69B4" stroke-width="1"/>
+                    <line x1="40" y1="15" x2="40" y2="65" stroke="#FF69B4" stroke-width="0.8"/>
+                    <line x1="15" y1="40" x2="65" y2="40" stroke="#FF69B4" stroke-width="0.8"/>
+                    <path d="M 40,40 L 40,15 A 25,25 0 0,1 65,40 Z" fill="#CC0000" opacity="0.7"/>
+                    <path d="M 40,40 L 65,40 A 25,25 0 0,1 40,65 Z" fill="#CC0000" opacity="0.7"/>
+                    <path d="M 40,40 L 40,65 A 25,25 0 0,1 15,40 Z" fill="#CC0000" opacity="0.7"/>
+                    <path d="M 40,40 L 15,40 A 25,25 0 0,1 40,15 Z" fill="#CC0000" opacity="0.7"/>
+                    
+                    <circle cx="130" cy="40" r="25" fill="#FFB6C1" stroke="#FF69B4" stroke-width="1"/>
+                    <line x1="130" y1="15" x2="130" y2="65" stroke="#FF69B4" stroke-width="0.8"/>
+                    <line x1="105" y1="40" x2="155" y2="40" stroke="#FF69B4" stroke-width="0.8"/>
+                    <path d="M 130,40 L 130,15 A 25,25 0 0,1 155,40 Z" fill="#CC0000" opacity="0.7"/>
+                    <path d="M 130,40 L 155,40 A 25,25 0 0,1 130,65 Z" fill="#CC0000" opacity="0.7"/>
+                    <path d="M 130,40 L 130,65 A 25,25 0 0,1 105,40 Z" fill="#CC0000" opacity="0.7"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 7/4</div>
+                <div class="opcao"><strong>b)</strong> 4/7</div>
+                <div class="opcao"><strong>c)</strong> 7/8</div>
+                <div class="opcao"><strong>d)</strong> 8/7</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA03:</strong> Identificar e representar frações (menores e maiores que a unidade), convertendo números mistos em frações impróprias.</div>
+        </div>
+
+        <!-- QUESTÃO 5 -->
+        <div class="questao">
+            <div class="numero-questao">Q5</div>
+            <div class="enunciado">Qual fração é APARENTE? (representa um número inteiro)</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 5/7</div>
+                <div class="opcao"><strong>b)</strong> 6/3</div>
+                <div class="opcao"><strong>c)</strong> 4/5</div>
+                <div class="opcao"><strong>d)</strong> 2/9</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA03:</strong> Identificar e representar frações (menores e maiores que a unidade), convertendo números mistos em frações impróprias.</div>
+        </div>
+
+        <!-- QUESTÃO 6 -->
+        <div class="questao">
+            <div class="numero-questao">Q6</div>
+            <div class="enunciado">Maria comeu 1 maçã inteira + 1/2 maçã. Qual fração imprópria?</div>
+            <div class="figura-container">
+                <svg width="180" height="80" viewBox="0 0 180 80">
+                    <circle cx="35" cy="40" r="20" fill="#FF0000" stroke="#8B0000" stroke-width="1"/>
+                    <rect x="31" y="15" width="8" height="15" fill="#8B4513"/>
+                    <ellipse cx="45" cy="25" rx="8" ry="6" fill="#228B22"/>
+                    
+                    <circle cx="120" cy="40" r="20" fill="#FF0000" stroke="#8B0000" stroke-width="1"/>
+                    <path d="M 120 20 A 20 20 0 0 1 120 60 Z" fill="#FFB6C1"/>
+                    <circle cx="120" cy="40" r="20" fill="none" stroke="#8B0000" stroke-width="1"/>
+                    <line x1="120" y1="20" x2="120" y2="60" stroke="#000000" stroke-width="2"/>
+                    <rect x="116" y="15" width="8" height="12" fill="#8B4513"/>
+                    <ellipse cx="130" cy="25" rx="8" ry="6" fill="#228B22"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 3/2</div>
+                <div class="opcao"><strong>b)</strong> 2/2</div>
+                <div class="opcao"><strong>c)</strong> 1/2</div>
+                <div class="opcao"><strong>d)</strong> 2/3</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA03:</strong> Identificar e representar frações (menores e maiores que a unidade), convertendo números mistos em frações impróprias.</div>
+        </div>
+
+        <!-- QUESTÃO 7 -->
+        <div class="questao">
+            <div class="numero-questao">Q7</div>
+            <div class="enunciado">Qual figura mostra fração PRÓPRIA? A: 3/5 | B: 7/4 | C: 6/3</div>
+            <div class="figura-container">
+                <svg width="180" height="65" viewBox="0 0 180 65">
+                    <!-- Figura A: 3/5 (própria) -->
+                    <rect x="10" y="20" width="12" height="12" fill="#90EE90" stroke="#228B22" stroke-width="0.5"/>
+                    <rect x="22" y="20" width="12" height="12" fill="#90EE90" stroke="#228B22" stroke-width="0.5"/>
+                    <rect x="34" y="20" width="12" height="12" fill="#90EE90" stroke="#228B22" stroke-width="0.5"/>
+                    <rect x="46" y="20" width="12" height="12" fill="#fff" stroke="#228B22" stroke-width="0.5"/>
+                    <rect x="58" y="20" width="12" height="12" fill="#fff" stroke="#228B22" stroke-width="0.5"/>
+                    <text x="37" y="55" text-anchor="middle" font-size="10">A: 3/5</text>
+                    
+                    <!-- Figura B: 7/4 (imprópria) - Duas barras SEPARADAS com 4 quadrados cada -->
+                    <!-- Primeira barra (todos pintados) -->
+                    <rect x="90" y="8" width="12" height="12" fill="#87CEEB" stroke="#4682B4" stroke-width="0.5"/>
+                    <rect x="102" y="8" width="12" height="12" fill="#87CEEB" stroke="#4682B4" stroke-width="0.5"/>
+                    <rect x="114" y="8" width="12" height="12" fill="#87CEEB" stroke="#4682B4" stroke-width="0.5"/>
+                    <rect x="126" y="8" width="12" height="12" fill="#87CEEB" stroke="#4682B4" stroke-width="0.5"/>
+                    <!-- Segunda barra (3 pintados, 1 vazio) - bem separada -->
+                    <rect x="90" y="32" width="12" height="12" fill="#87CEEB" stroke="#4682B4" stroke-width="0.5"/>
+                    <rect x="102" y="32" width="12" height="12" fill="#87CEEB" stroke="#4682B4" stroke-width="0.5"/>
+                    <rect x="114" y="32" width="12" height="12" fill="#87CEEB" stroke="#4682B4" stroke-width="0.5"/>
+                    <rect x="126" y="32" width="12" height="12" fill="#fff" stroke="#4682B4" stroke-width="0.5"/>
+                    <text x="122" y="55" text-anchor="middle" font-size="10">B: 7/4</text>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> Figura A</div>
+                <div class="opcao"><strong>b)</strong> Figura B</div>
+                <div class="opcao"><strong>c)</strong> Figura C</div>
+                <div class="opcao"><strong>d)</strong> Nenhuma</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA03:</strong> Identificar e representar frações (menores e maiores que a unidade), convertendo números mistos em frações impróprias.</div>
+        </div>
+
+        <!-- QUESTÃO 8 -->
+        <div class="questao">
+            <div class="numero-questao">Q8</div>
+            <div class="enunciado">2 + 3/4 xícaras de açúcar. Como escreve em fração imprópria?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 6/4</div>
+                <div class="opcao"><strong>b)</strong> 8/4</div>
+                <div class="opcao"><strong>c)</strong> 11/4</div>
+                <div class="opcao"><strong>d)</strong> 7/4</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA03:</strong> Identificar e representar frações (menores e maiores que a unidade), convertendo números mistos em frações impróprias.</div>
+        </div>
+
+        <!-- QUESTÃO 9 -->
+        <div class="questao">
+            <div class="numero-questao">Q9</div>
+            <div class="enunciado">Corda de 12m cortada em 5 partes iguais. Qual fração é 3 partes?</div>
+            <div class="figura-container">
+                <svg width="180" height="50" viewBox="0 0 180 50">
+                    <line x1="10" y1="25" x2="170" y2="25" stroke="#CD853F" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="50" y1="18" x2="50" y2="32" stroke="#333" stroke-width="1.5"/>
+                    <line x1="90" y1="18" x2="90" y2="32" stroke="#333" stroke-width="1.5"/>
+                    <line x1="130" y1="18" x2="130" y2="32" stroke="#333" stroke-width="1.5"/>
+                    <line x1="10" y1="25" x2="130" y2="25" stroke="#FF4444" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 3/5</div>
+                <div class="opcao"><strong>b)</strong> 5/3</div>
+                <div class="opcao"><strong>c)</strong> 3/12</div>
+                <div class="opcao"><strong>d)</strong> 5/12</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA03:</strong> Identificar e representar frações (menores e maiores que a unidade), convertendo números mistos em frações impróprias.</div>
+        </div>
+
+        <!-- QUESTÃO 10 -->
+        <div class="questao">
+            <div class="numero-questao">Q10</div>
+            <div class="enunciado">Qual afirmação sobre frações está CORRETA?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 4/6 é própria (4 &lt; 6) ✓</div>
+                <div class="opcao"><strong>b)</strong> 8/4 é aparente (8 é múltiplo de 4) ✓</div>
+                <div class="opcao"><strong>c)</strong> 5/3 é imprópria (5 &gt; 3) ✓</div>
+                <div class="opcao"><strong>d)</strong> Todas estão corretas ✓</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA03:</strong> Identificar e representar frações (menores e maiores que a unidade), convertendo números mistos em frações impróprias.</div>
+        </div>
+
+        <footer>
+            <p>Lista de Exercícios sobre Frações | Padrão BNCC (EF05MA03) | 10 Questões Originais</p>
+        </footer>
+    </div>
+</body>
+</html>

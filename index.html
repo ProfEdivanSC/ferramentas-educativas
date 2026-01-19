@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferramentas Educativas - Matemática Interativa</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primary: #667eea;
+      --color-secondary: #764ba2;
+      --color-accent: #f093fb;
+      --color-success: #4caf50;
+      --color-warning: #ff9800;
+      --color-danger: #f44336;
+      --color-bg: #f8f9fa;
+      --color-card: #ffffff;
+      --color-text: #1f2933;
+      --color-text-light: #62778d;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      --shadow-hover: 0 12px 32px rgba(102, 126, 234, 0.25);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      color: white;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8em;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      line-height: 1.2;
+    }
+
+    .tagline {
+      font-size: 0.55em;
+      opacity: 0.85;
+      display: block;
+      font-weight: 400;
+      margin-top: 2px;
+      max-width: 350px;
+      line-height: 1.3;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* MAIN */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    section {
+      margin-bottom: 60px;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      color: white;
+      padding: 60px 40px;
+      border-radius: 16px;
+      margin-bottom: 60px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3em;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+      opacity: 0.95;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      backdrop-filter: blur(10px);
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: var(--color-accent);
+      color: var(--color-primary);
+      padding: 16px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      margin-top: 20px;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+      font-size: 1.05em;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(240, 147, 251, 0.4);
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: 2.2em;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-header h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      border-radius: 2px;
+    }
+
+    .section-header p {
+      color: var(--color-text-light);
+      font-size: 1.1em;
+      margin-top: 20px;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--color-card);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-primary);
+    }
+
+    .card-icon {
+      font-size: 3em;
+      margin-bottom: 15px;
+    }
+
+    .card-title {
+      font-size: 1.4em;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+    }
+
+    .card-meta {
+      font-size: 0.85em;
+      color: var(--color-text-light);
+      margin-bottom: 12px;
+    }
+
+    .card-desc {
+      color: var(--color-text-light);
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      background: var(--color-bg);
+      color: var(--color-primary);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.8em;
+      font-weight: 600;
+    }
+
+    .badge.success { background: rgba(76, 175, 80, 0.1); color: var(--color-success); }
+    .badge.warning { background: rgba(255, 152, 0, 0.1); color: var(--color-warning); }
+
+    .card-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      font-size: 0.9em;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--color-bg);
+      color: var(--color-primary);
+      border: 2px solid var(--color-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    /* ATIVIDADES GRID */
+    .atividades-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .atividade-item {
+      background: var(--color-card);
+      border-radius: 10px;
+      padding: 16px;
+      border-left: 4px solid var(--color-primary);
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+
+    .atividade-item:hover {
+      transform: translateX(8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .atividade-title {
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+      font-size: 1.1em;
+    }
+
+    .atividade-desc {
+      font-size: 0.9em;
+      color: var(--color-text-light);
+      margin-bottom: 12px;
+    }
+
+    .download-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .download-links a {
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.85em;
+      font-weight: 600;
+      transition: all 0.3s;
+      flex: 1;
+      text-align: center;
+    }
+
+    .download-links a.docx {
+      background: #4472c4;
+      color: white;
+    }
+
+    .download-links a.pdf {
+      background: #d32f2f;
+      color: white;
+    }
+
+    .download-links a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* DESTAQUE PROFESSOR */
+    .teacher-highlight {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.05) 100%);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 10px;
+      padding: 24px;
+      margin: 30px 0;
+    }
+
+    .teacher-highlight h3 {
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+
+    .teacher-highlight ul {
+      margin-left: 20px;
+      color: var(--color-text-light);
+    }
+
+    .teacher-highlight li {
+      margin-bottom: 8px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--color-text);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    footer a {
+      color: var(--color-accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2em;
+      }
+
+      .hero p {
+        font-size: 1em;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+
+      .section-header h2 {
+        font-size: 1.8em;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .atividades-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ANIMAÇÕES */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card:nth-child(3) { animation-delay: 0.2s; }
+    .card:nth-child(4) { animation-delay: 0.3s; }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      📚 Ferramentas Educativas
+      <span class="tagline">Seu site de ferramentas e jogos educacionais para o ensino de matemática.</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#jogos">Jogos</a></li>
+        <li><a href="#ferramentas">Ferramentas</a></li>
+        <li><a href="#atividades">Atividades</a></li>
+        <li><a href="#professores">Para Professores</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <h1>🎮 Jogos, Ferramentas e Atividades de Matemática</h1>
+    <p>Transforme o ensino de matemática com recursos digitais interativos, gamificados e alinhados ao currículo escolar.</p>
+    <div class="hero-tags">
+      <span class="tag">🎯 Alinhado ao BNCC</span>
+      <span class="tag">📱 Responsivo</span>
+      <span class="tag">🔓 Gratuito</span>
+      <span class="tag">🛡️ Seguro</span>
+    </div>
+    <button class="cta-button" onclick="document.getElementById('jogos').scrollIntoView();">Começar pelos Jogos</button>
+  </section>
+
+  <!-- JOGOS -->
+  <section id="jogos">
+    <div class="section-header">
+      <h2>🎮 Jogos Educacionais</h2>
+      <p>Desafios interativos para explorar operações, números e estratégias matemáticas de forma divertida</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🎲</div>
+        <div class="card-title">Jogo das Operações</div>
+        <div class="card-meta">Números naturais, inteiros, decimais e fracionários</div>
+        <p class="card-desc">Resolva desafios envolvendo as quatro operações com diferentes conjuntos numéricos, escolhendo as respostas corretas para avançar.</p>
+        <div class="card-tags">
+          <span class="badge success">Operações básicas</span>
+          <span class="badge warning">5º ano+</span>
+        </div>
+        <div class="card-buttons">
+          <a href="jogos/jogo-operacoes.html" class="btn btn-primary">▶ Jogar</a>
+          <a href="#" class="btn btn-secondary">📖 Guia</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🧮</div>
+        <div class="card-title">Jogo de Caça ao Tesouro</div>
+        <div class="card-meta">Localização e movimentação no plano</div>
+        <p class="card-desc">Teste suas habilidades de moviventação, giros e localização no plano</p>
+        <div class="card-tags">
+          <span class="badge success">Giros</span>
+          <span class="badge success">Movimentação</span>
+          <span class="badge success">Localização</span>
+          <span class="badge warning">Todas idades</span>
+        </div>
+        <div class="card-buttons">
+          <a href="jogos/jogo-tesouro.html" class="btn btn-primary">▶ Jogar</a>
+          <a href="#" class="btn btn-secondary">📖 Guia</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FERRAMENTAS -->
+  <section id="ferramentas">
+    <div class="section-header">
+      <h2>🛠️ Ferramentas Interativas</h2>
+      <p>Ambientes de exploração para compreender conceitos matemáticos de forma visual e intuitiva</p>
+    </div>
+
+    <div class="grid">
+
+<div class="card">
+        <div class="card-icon">➕➖</div>
+        <div class="card-title">Adição e Subtração de Inteiros</div>
+        <div class="card-meta">Uso da reta numérica</div>
+        <p class="card-desc">Use a reta numérica de uma maneira visual e interativa para compreender a ideia de adição e subtração entre números inteiros</p>
+        <div class="card-tags">
+          <span class="badge success">Adição</span>
+          <span class="badge success">Subtração</span>
+          <span class="badge success">Inteiros</span>
+          <span class="badge success">Reta numérica</span>
+        </div>
+        <div class="card-buttons">
+          <a href="ferramentas/inteiros.html" class="btn btn-primary">📊 Explorar</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🧩</div>
+        <div class="card-title">Frações e Porcentagens</div>
+        <div class="card-meta">Representação, conversão e cálculos</div>
+        <p class="card-desc">Explore tipos de frações, converta entre representações (decimal, fração, %), calcule frações de quantidades e compare frações visualmente.</p>
+        <div class="card-tags">
+          <span class="badge success">Frações</span>
+          <span class="badge success">Porcentagem</span>
+        </div>
+        <div class="card-buttons">
+          <a href="ferramentas/fracoes-porcentagens.html" class="btn btn-primary">📊 Explorar</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">⚖️</div>
+        <div class="card-title">Balança Interativa</div>
+        <div class="card-meta">Resolução de equações do 1º grau</div>
+        <p class="card-desc">Descubra o valor de X usando uma balança digital interativa. Pratique o pensamento algébrico através de abordagens práticas e visuais.</p>
+        <div class="card-tags">
+          <span class="badge success">Equações</span>
+          <span class="badge success">Álgebra</span>
+        </div>
+        <div class="card-buttons">
+          <a href="ferramentas/balanca.html" class="btn btn-primary">📊 Explorar</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎲</div>
+        <div class="card-title">Planificação de Poliedros</div>
+        <div class="card-meta">Cubos, pirâmides e prismas.</div>
+        <p class="card-desc">Aprenda de maneira visual e interativa sobre planificação de poliedros.</p>
+        <div class="card-tags">
+          <span class="badge success">Cubo</span>
+          <span class="badge success">Pirâmide</span>
+	  <span class="badge success">Prismas</span>
+          <span class="badge success">Planificação</span>
+        </div>
+        <div class="card-buttons">
+          <a href="ferramentas/planificacao.html" class="btn btn-primary">📊 Explorar</a>
+        </div>
+      </div>
+
+<div class="card">
+        <div class="card-icon">📐</div>
+        <div class="card-title">Soma de Ângulos no Triângulo</div>
+        <div class="card-meta">Ângulos Internos e Externos.</div>
+        <p class="card-desc">Propriedades de soma de ângulos internos e externos em um triângulo qualquer de maneira visual e interativa.</p>
+        <div class="card-tags">
+          <span class="badge success">Soma de ângulos internos</span>
+          <span class="badge success">Soma de ângulos externos</span>
+	  <span class="badge success">Triângulos</span>
+         </div>
+        <div class="card-buttons">
+          <a href="ferramentas/Soma.html" class="btn btn-primary">📊 Explorar</a>
+        </div>
+      </div>
+
+       <div class="card">
+        <div class="card-icon">◀|▶</div>
+        <div class="card-title">Reflexão de Figuras</div>
+        <div class="card-meta">Reflexão de figuras em torno de um eixo de simetria.</div>
+        <p class="card-desc">Visualize reflexões de figuras em torno de um eixo de simetria. Crie formas ou use modelos prontos e ajuste o eixo livremente.</p>
+        <div class="card-tags">
+          <span class="badge success">Figuras</span>
+          <span class="badge success">Reflexão</span>
+	  <span class="badge success">Eixo de Simetria</span>
+         </div>
+        <div class="card-buttons">
+          <a href="ferramentas/reflexo.html" class="btn btn-primary">📊 Explorar</a>
+        </div>
+      </div>
+
+<div class="card">
+        <div class="card-icon">🔺</div>
+        <div class="card-title">Existência de Triângulos</div>
+        <div class="card-meta">Teste de existência de triângulos.</div>
+        <p class="card-desc">Insira medidas de segmentos ou explore modelos prontos para verificar, de forma visual e interativa, se é possível formar um triângulo.</p>
+        <div class="card-tags">
+          <span class="badge success">Triângulo</span>
+          <span class="badge success">Teste de Existência</span>
+	  <span class="badge success">Segmentos</span>
+         </div>
+        <div class="card-buttons">
+          <a href="ferramentas/teste-triangulo.html" class="btn btn-primary">📊 Explorar</a>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <div class="card-title">Plotador de Funções</div>
+        <div class="card-meta">Funções do 1º, 2º e 3º grau</div>
+        <p class="card-desc">Visualize funções polinomiais em tempo real. Experimente variar coeficientes e observe como afetam a forma e posição dos gráficos.</p>
+        <div class="card-tags">
+          <span class="badge success">Funções</span>
+          <span class="badge success">Gráficos</span>
+        </div>
+        <div class="card-buttons">
+          <a href="ferramentas/plotador-funcoes.html" class="btn btn-primary">📊 Explorar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATIVIDADES -->
+  <section id="atividades">
+    <div class="section-header">
+      <h2>📄 Atividades por Assunto</h2>
+      <p>Folhas de exercícios prontas para impressão ou uso digital, em Word (editável) e PDF</p>
+    </div>
+
+    <div class="atividades-grid">
+      <div class="atividade-item">
+        <div class="atividade-title">🥧 Frações</div>
+        <div class="atividade-desc">Representação e conceitos iniciais</div>
+        <div class="download-links">
+          <a href="downloads/atividade-fracao.html" class="html">VISUALIZAR</a>
+          <a href="downloads/atividade-fracao.pdf" class="pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="atividade-item">
+        <div class="atividade-title">🔄 Frações Equivalentes</div>
+        <div class="atividade-desc">Equivalência e simplificação</div>
+        <div class="download-links">
+          <a href="downloads/atividade-fracao-2.html" class="html">VISUALIZAR</a>
+          <a href="downloads/atividade-fracao-2.pdf" class="pdf">PDF</a>
+
+        </div>
+      </div>
+
+      <div class="atividade-item">
+        <div class="atividade-title">📊 Frações de um Número</div>
+        <div class="atividade-desc">Cálculo de fração de quantidade</div>
+        <div class="download-links">
+          <a href="downloads/atividade-fracao-1.html" class="html">VISUALIZAR</a>
+          <a href="downloads/atividade-fracao-1.pdf" class="pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="atividade-item">
+        <div class="atividade-title">💯 Porcentagem</div>
+        <div class="atividade-desc">Conceitos e cálculos percentuais</div>
+        <div class="download-links">
+          <a href="downloads/atividade-porcentagem-1.html" class="html">VISUALIZAR</a>
+          <a href="downloads/atividade-porcentagem-1.pdf" class="pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="atividade-item">
+        <div class="atividade-title">📈 Acrescimos e Decrescimos</div>
+        <div class="atividade-desc">Aumentos e diminuições percentuais</div>
+        <div class="download-links">
+          <a href="downloads/atividade-porcentagem-2.html" class="html">VISUALIZAR</a>
+          <a href="downloads/atividade-porcentagem-2.pdf" class="pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="atividade-item">
+        <div class="atividade-title">➕ Operações Números Naturais</div>
+        <div class="atividade-desc">Adição, subtração, multiplicação, divisão</div>
+        <div class="download-links">
+          <a href="downloads/atividade-naturais.html" class="html">VISUALIZAR</a>
+          <a href="downloads/atividade-naturais.pdf" class="pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="atividade-item">
+        <div class="atividade-title">➖ Operações Números Inteiros</div>
+        <div class="atividade-desc">Positivos e negativos</div>
+        <div class="download-links">
+          <a href="downloads/atividade-inteiros.html" class="html">VISUALIZAR</a>
+          <a href="downloads/atividade-inteiros.pdf" class="pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="atividade-item">
+        <div class="atividade-title">🔢 Operações Números Decimais</div>
+        <div class="atividade-desc">Todas as quatro operações</div>
+        <div class="download-links">
+          <a href="downloads/atividade-decimais-1.html" class="html">VISUALIZAR</a>
+          <a href="downloads/atividade-decimais-1.pdf" class="pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="atividade-item">
+        <div class="atividade-title">🥧 Operações Frações</div>
+        <div class="atividade-desc">Soma, subtração, multiplicação, divisão</div>
+        <div class="download-links">
+          <a href="downloads/atividade-decimais-2.html" class="html">VISUALIZAR</a>
+          <a href="downloads/atividade-decimais-2.pdf" class="pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="atividade-item">
+        <div class="atividade-title">⚖️ Equações 1º Grau</div>
+        <div class="atividade-desc">Resolução com balança digital</div>
+        <div class="download-links">
+          <a href="downloads/atividade-1grau.html" class="html">VISUALIZAR</a>
+          <a href="downloads/atividade-1grau.pdf" class="pdf">PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA PROFESSORES -->
+  <section id="professores">
+    <div class="section-header">
+      <h2>👨‍🏫 Para Professores</h2>
+      <p>Dicas e recomendações para integrar essas ferramentas em sua prática pedagógica</p>
+    </div>
+
+    <div class="teacher-highlight">
+      <h3>🎯 Como utilizar os jogos e ferramentas</h3>
+      <ul>
+        <li><strong>Ponto de partida:</strong> Use os jogos como disparadores para discussões matemáticas, não apenas como prática mecânica.</li>
+        <li><strong>Exploração conjunta:</strong> Combine a exploração das ferramentas com resolução de problemas em papel ou em pequenos grupos.</li>
+        <li><strong>Diferenciação:</strong> Ajuste o nível de desafio de acordo com o perfil da turma e das dificuldades dos estudantes.</li>
+        <li><strong>Sequência didática:</strong> Integre os jogos e ferramentas como parte de uma sequência planejada, não como atividades isoladas.</li>
+        <li><strong>Reflexão:</strong> Após usar, promova reflexões: "O que aprendemos?", "Quais foram as dificuldades?", "Como isso se conecta com a Matemática?"</li>
+      </ul>
+    </div>
+
+    <div class="teacher-highlight">
+      <h3>📊 Combinando digital e presencial</h3>
+      <ul>
+        <li>Use as ferramentas para visualizar conceitos abstratos de forma dinâmica e intuitiva.</li>
+        <li>Imprima as atividades para consolidar o aprendizado após exploração digital.</li>
+        <li>Crie sequências: exploração digital → discussão em classe → atividades de consolidação.</li>
+        <li>Monitore o uso para identificar dificuldades e adaptar suas intervenções pedagógicas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="contato">
+    <div class="section-header">
+      <h2>📧 Entre em Contato</h2>
+      <p>Sugestões, dúvidas ou comentários? Adoraríamos ouvir você!</p>
+    </div>
+
+    <div style="background: var(--color-card); padding: 30px; border-radius: 12px; text-align: center; box-shadow: var(--shadow);">
+      <p style="font-size: 1.1em; margin-bottom: 20px;">Envie suas mensagens para:</p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="mailto:edywansk@hotmail.com" style="display: inline-block; background: var(--color-primary); color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 24px rgba(102, 126, 234, 0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+          📧 edywansk@hotmail.com
+        </a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeaC6LeuGgCVXAdPKvWHg9tU1VPYLNZQza1c8qSWecKDm9POg/viewform?usp=header" target="_blank" style="display: inline-block; background: var(--color-secondary); color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 24px rgba(118, 75, 162, 0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+          📝 Feedback
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SOBRE -->
+  <section>
+    <div class="section-header">
+      <h2>ℹ️ Sobre o Projeto</h2>
+    </div>
+
+    <div style="background: var(--color-card); padding: 24px; border-radius: 12px; box-shadow: var(--shadow);">
+      <p style="color: var(--color-text-light); line-height: 1.8; margin-bottom: 16px;">
+        <strong>Ferramentas Educativas</strong> é um projeto de pesquisa em Educação Matemática que integra jogos e ferramentas digitais desenvolvidas em HTML, CSS e JavaScript.
+      </p>
+      <p style="color: var(--color-text-light); line-height: 1.8;">
+        O objetivo é oferecer recursos <strong>acessíveis, gratuitos e seguros</strong> para professores e estudantes, explorando diferentes conteúdos do currículo de Matemática por meio de experiências interativas e gamificadas.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <h3>© 2025 Edivan Sousa Cardoso</h3>
+    <p>Ferramentas Educativas - Matemática Interativa</p>
+    
+    <div class="footer-links">
+      <a href="#inicio">Início</a>
+      <a href="#jogos">Jogos</a>
+      <a href="#ferramentas">Ferramentas</a>
+      <a href="#atividades">Atividades</a>
+      <a href="#contato">Contato</a>
+    </div>
+
+    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 0.9em;">
+      <p>Todos os direitos reservados. Proibida reprodução, distribuição ou cópia sem autorização prévia.</p>
+      <p style="margin-top: 10px;">Ferramenta educacional desenvolvida para fins acadêmicos e pedagógicos.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

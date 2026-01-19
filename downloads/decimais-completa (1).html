@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Exercícios - Operações com Números Decimais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.3;
+            color: #2c3e50;
+            background: white;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 10px;
+            font-size: 13px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #764ba2;
+            padding-bottom: 5px;
+        }
+        
+        h1 {
+            color: #764ba2;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+        
+        .subtitle {
+            color: #667eea;
+            font-size: 11px;
+            margin: 2px 0;
+        }
+        
+        .questao {
+            page-break-inside: avoid;
+            margin-bottom: 12px;
+            border-left: 3px solid #764ba2;
+            padding: 8px;
+            background: #f0f4f8;
+            border-radius: 4px;
+        }
+        
+        .numero-questao {
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 12px;
+            display: inline-block;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid #764ba2;
+            margin-bottom: 4px;
+        }
+        
+        .enunciado {
+            color: #000;
+            font-size: 12px;
+            margin-top: 4px;
+            margin-bottom: 6px;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+        
+        .contexto {
+            background: #e8f0f8;
+            border-left: 3px solid #764ba2;
+            padding: 6px;
+            margin: 6px 0;
+            border-radius: 3px;
+            font-size: 11px;
+            font-style: italic;
+            color: #4a5f8f;
+        }
+        
+        .operacao {
+            background: white;
+            border: 1px solid #bdc3c7;
+            padding: 8px;
+            margin: 6px 0;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        
+        .figura-container {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 8px;
+            margin: 6px 0;
+            border-radius: 4px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80px;
+        }
+        
+        .opcoes {
+            margin-top: 6px;
+            padding: 6px;
+            background: white;
+            border-radius: 4px;
+        }
+        
+        .opcao {
+            margin: 3px 0;
+            padding: 3px 6px;
+            border-left: 2px solid #bdc3c7;
+            background: #f8f9fa;
+            border-radius: 2px;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        
+        .opcao strong {
+            color: #764ba2;
+            margin-right: 4px;
+        }
+        
+        .habilidade {
+            font-size: 10px;
+            color: #2c3e50;
+            margin-top: 4px;
+            padding-top: 4px;
+            border-top: 1px solid #bdc3c7;
+        }
+        
+        .habilidade strong {
+            color: #764ba2;
+        }
+        
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        footer {
+            margin-top: 8px;
+            padding-top: 5px;
+            border-top: 1px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 9px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 5px;
+            }
+            
+            .container {
+                height: auto;
+                max-width: 100%;
+                padding: 5px;
+            }
+            
+            .questao {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Operações com Números Decimais</h1>
+            <p class="subtitle">Contextos do Dia a Dia | 4º-5º ano | 20 Questões</p>
+        </header>
+
+        <!-- QUESTÃO 1 -->
+        <div class="questao">
+            <div class="numero-questao">Q1</div>
+            <div class="contexto">🛒 Maria foi à padaria e comprou um pão por R$ 2,50 e um bolo por R$ 5,75.</div>
+            <div class="enunciado">Quanto Maria gastou no total?</div>
+            <div class="operacao">2,50 + 5,75 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> R$ 7,25</div>
+                <div class="opcao"><strong>b)</strong> R$ 8,00</div>
+                <div class="opcao"><strong>c)</strong> R$ 8,25</div>
+                <div class="opcao"><strong>d)</strong> R$ 9,00</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Adição com números decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 2 -->
+        <div class="questao">
+            <div class="numero-questao">Q2</div>
+            <div class="contexto">📏 João mediu a altura de uma árvore: 8,50 metros. Sua casa tem altura de 6,25 metros.</div>
+            <div class="enunciado">Qual é a diferença entre as alturas?</div>
+            <div class="operacao">8,50 - 6,25 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 2,00 metros</div>
+                <div class="opcao"><strong>b)</strong> 2,25 metros</div>
+                <div class="opcao"><strong>c)</strong> 2,50 metros</div>
+                <div class="opcao"><strong>d)</strong> 3,00 metros</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Subtração com números decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 3 -->
+        <div class="questao">
+            <div class="numero-questao">Q3</div>
+            <div class="contexto">🍎 Ana comprou 4 maçãs em uma loja. Cada maçã custou R$ 1,75.</div>
+            <div class="enunciado">Quanto Ana pagou pelas 4 maçãs?</div>
+            <div class="figura-container">
+                <svg width="120" height="80" viewBox="0 0 120 80">
+                    <!-- Maçãs -->
+                    <circle cx="20" cy="40" r="12" fill="#e74c3c"/>
+                    <rect x="18" y="28" width="4" height="8" fill="#8B4513"/>
+                    <path d="M 25 30 Q 30 28 32 32" stroke="#27ae60" stroke-width="2" fill="none"/>
+                    
+                    <circle cx="50" cy="40" r="12" fill="#e74c3c"/>
+                    <rect x="48" y="28" width="4" height="8" fill="#8B4513"/>
+                    <path d="M 55 30 Q 60 28 62 32" stroke="#27ae60" stroke-width="2" fill="none"/>
+                    
+                    <circle cx="80" cy="40" r="12" fill="#e74c3c"/>
+                    <rect x="78" y="28" width="4" height="8" fill="#8B4513"/>
+                    <path d="M 85 30 Q 90 28 92 32" stroke="#27ae60" stroke-width="2" fill="none"/>
+                    
+                    <circle cx="110" cy="40" r="12" fill="#e74c3c"/>
+                    <rect x="108" y="28" width="4" height="8" fill="#8B4513"/>
+                    <path d="M 115 30 Q 120 28 122 32" stroke="#27ae60" stroke-width="2" fill="none"/>
+                    
+                    <!-- Valor -->
+                    <text x="60" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#764ba2">R$ 1,75 cada</text>
+                </svg>
+            </div>
+            <div class="operacao">1,75 × 4 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> R$ 5,75</div>
+                <div class="opcao"><strong>b)</strong> R$ 6,00</div>
+                <div class="opcao"><strong>c)</strong> R$ 6,50</div>
+                <div class="opcao"><strong>d)</strong> R$ 7,00</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Multiplicação com números decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 4 -->
+        <div class="questao">
+            <div class="numero-questao">Q4</div>
+            <div class="contexto">⚖️ Uma loja recebeu 3 caixas de chocolate. Cada caixa pesa 2,5 kg.</div>
+            <div class="enunciado">Qual o peso total das 3 caixas?</div>
+            <div class="operacao">2,5 × 3 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 5,0 kg</div>
+                <div class="opcao"><strong>b)</strong> 6,5 kg</div>
+                <div class="opcao"><strong>c)</strong> 7,0 kg</div>
+                <div class="opcao"><strong>d)</strong> 7,5 kg</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Multiplicação com números decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 5 -->
+        <div class="questao">
+            <div class="numero-questao">Q5</div>
+            <div class="contexto">📚 Três amigos juntaram dinheiro. Pedro deu R$ 12,50, Ana deu R$ 15,25 e João deu R$ 18,75.</div>
+            <div class="enunciado">Quanto dinheiro eles juntaram?</div>
+            <div class="operacao">12,50 + 15,25 + 18,75 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> R$ 44,50</div>
+                <div class="opcao"><strong>b)</strong> R$ 45,00</div>
+                <div class="opcao"><strong>c)</strong> R$ 46,00</div>
+                <div class="opcao"><strong>d)</strong> R$ 46,50</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Adição com múltiplos números decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 6 -->
+        <div class="questao">
+            <div class="numero-questao">Q6</div>
+            <div class="contexto">🏪 Rafael comprou uma camiseta por R$ 45,90 e uma calça por R$ 87,50.</div>
+            <div class="enunciado">Se Rafael pagou com R$ 150,00, quanto ele recebeu de troco?</div>
+            <div class="operacao">150,00 - (45,90 + 87,50) = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> R$ 15,60</div>
+                <div class="opcao"><strong>b)</strong> R$ 16,00</div>
+                <div class="opcao"><strong>c)</strong> R$ 16,60</div>
+                <div class="opcao"><strong>d)</strong> R$ 17,00</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Operações combinadas com decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 7 -->
+        <div class="questao">
+            <div class="numero-questao">Q7</div>
+            <div class="contexto">🥤 Uma garota encheu 5 copos com suco. Cada copo contém 0,25 litros.</div>
+            <div class="enunciado">Quantos litros de suco ela usou no total?</div>
+            <div class="figura-container">
+                <svg width="140" height="80" viewBox="0 0 140 80">
+                    <!-- 5 Copos -->
+                    <g>
+                        <rect x="8" y="30" width="16" height="25" rx="2" fill="none" stroke="#3498db" stroke-width="2"/>
+                        <path d="M 8 30 Q 10 20 16 20 Q 22 20 24 30" fill="none" stroke="#3498db" stroke-width="2"/>
+                        <polygon points="10,40 14,50 18,40" fill="#e74c3c" opacity="0.5"/>
+                    </g>
+                    
+                    <g>
+                        <rect x="32" y="30" width="16" height="25" rx="2" fill="none" stroke="#3498db" stroke-width="2"/>
+                        <path d="M 32 30 Q 34 20 40 20 Q 46 20 48 30" fill="none" stroke="#3498db" stroke-width="2"/>
+                        <polygon points="34,40 38,50 42,40" fill="#e74c3c" opacity="0.5"/>
+                    </g>
+                    
+                    <g>
+                        <rect x="56" y="30" width="16" height="25" rx="2" fill="none" stroke="#3498db" stroke-width="2"/>
+                        <path d="M 56 30 Q 58 20 64 20 Q 70 20 72 30" fill="none" stroke="#3498db" stroke-width="2"/>
+                        <polygon points="58,40 62,50 66,40" fill="#e74c3c" opacity="0.5"/>
+                    </g>
+                    
+                    <g>
+                        <rect x="80" y="30" width="16" height="25" rx="2" fill="none" stroke="#3498db" stroke-width="2"/>
+                        <path d="M 80 30 Q 82 20 88 20 Q 94 20 96 30" fill="none" stroke="#3498db" stroke-width="2"/>
+                        <polygon points="82,40 86,50 90,40" fill="#e74c3c" opacity="0.5"/>
+                    </g>
+                    
+                    <g>
+                        <rect x="104" y="30" width="16" height="25" rx="2" fill="none" stroke="#3498db" stroke-width="2"/>
+                        <path d="M 104 30 Q 106 20 112 20 Q 118 20 120 30" fill="none" stroke="#3498db" stroke-width="2"/>
+                        <polygon points="106,40 110,50 114,40" fill="#e74c3c" opacity="0.5"/>
+                    </g>
+                    
+                    <!-- Texto -->
+                    <text x="70" y="72" text-anchor="middle" font-size="10" font-weight="bold" fill="#764ba2">0,25L cada</text>
+                </svg>
+            </div>
+            <div class="operacao">0,25 × 5 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 1,00 litro</div>
+                <div class="opcao"><strong>b)</strong> 1,25 litros</div>
+                <div class="opcao"><strong>c)</strong> 1,50 litros</div>
+                <div class="opcao"><strong>d)</strong> 2,00 litros</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Multiplicação com decimais (frações de unidade).</div>
+        </div>
+
+        <!-- QUESTÃO 8 -->
+        <div class="questao">
+            <div class="numero-questao">Q8</div>
+            <div class="contexto">📊 Uma fábrica produzia 12,5 metros de tecido por dia. Em 4 dias, quantos metros foram produzidos?</div>
+            <div class="enunciado">Qual foi a produção total em 4 dias?</div>
+            <div class="operacao">12,5 × 4 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 40,0 metros</div>
+                <div class="opcao"><strong>b)</strong> 45,0 metros</div>
+                <div class="opcao"><strong>c)</strong> 48,0 metros</div>
+                <div class="opcao"><strong>d)</strong> 50,0 metros</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Multiplicação com números decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 9 -->
+        <div class="questao">
+            <div class="numero-questao">Q9</div>
+            <div class="contexto">🚗 Um carro consumiu 8,5 litros de gasolina em uma viagem. No retorno, consumiu 7,25 litros.</div>
+            <div class="enunciado">Qual foi o consumo total de gasolina?</div>
+            <div class="operacao">8,5 + 7,25 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 14,75 litros</div>
+                <div class="opcao"><strong>b)</strong> 15,00 litros</div>
+                <div class="opcao"><strong>c)</strong> 15,50 litros</div>
+                <div class="opcao"><strong>d)</strong> 15,75 litros</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Adição com números decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 10 -->
+        <div class="questao">
+            <div class="numero-questao">Q10</div>
+            <div class="contexto">🎁 Uma loja oferecia desconto de R$ 12,75 em produtos. Se o produto custava R$ 89,50, qual o novo preço?</div>
+            <div class="enunciado">Qual é o preço final do produto?</div>
+            <div class="operacao">89,50 - 12,75 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> R$ 75,00</div>
+                <div class="opcao"><strong>b)</strong> R$ 76,00</div>
+                <div class="opcao"><strong>c)</strong> R$ 76,75</div>
+                <div class="opcao"><strong>d)</strong> R$ 77,00</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Subtração com números decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 11 -->
+        <div class="questao">
+            <div class="numero-questao">Q11</div>
+            <div class="contexto">🍕 Uma pizzaria vende pizzas pequenas por R$ 18,50 cada. Um grupo comprou 6 pizzas.</div>
+            <div class="enunciado">Quanto o grupo gastou com as pizzas?</div>
+            <div class="figura-container">
+                <svg width="140" height="90" viewBox="0 0 140 90">
+                    <!-- 6 Pizzas em 2 linhas -->
+                    <g>
+                        <!-- Pizza 1 -->
+                        <circle cx="25" cy="25" r="15" fill="#f39c12"/>
+                        <line x1="25" y1="10" x2="25" y2="40" stroke="#e67e22" stroke-width="1"/>
+                        <line x1="10" y1="25" x2="40" y2="25" stroke="#e67e22" stroke-width="1"/>
+                        <line x1="15" y1="15" x2="35" y2="35" stroke="#e67e22" stroke-width="1"/>
+                        <circle cx="20" cy="20" r="2" fill="#c0392b"/>
+                        <circle cx="30" cy="30" r="2" fill="#c0392b"/>
+                        
+                        <!-- Pizza 2 -->
+                        <circle cx="70" cy="25" r="15" fill="#f39c12"/>
+                        <line x1="70" y1="10" x2="70" y2="40" stroke="#e67e22" stroke-width="1"/>
+                        <line x1="55" y1="25" x2="85" y2="25" stroke="#e67e22" stroke-width="1"/>
+                        <line x1="60" y1="15" x2="80" y2="35" stroke="#e67e22" stroke-width="1"/>
+                        <circle cx="65" cy="20" r="2" fill="#c0392b"/>
+                        <circle cx="75" cy="30" r="2" fill="#c0392b"/>
+                        
+                        <!-- Pizza 3 -->
+                        <circle cx="115" cy="25" r="15" fill="#f39c12"/>
+                        <line x1="115" y1="10" x2="115" y2="40" stroke="#e67e22" stroke-width="1"/>
+                        <line x1="100" y1="25" x2="130" y2="25" stroke="#e67e22" stroke-width="1"/>
+                        <line x1="105" y1="15" x2="125" y2="35" stroke="#e67e22" stroke-width="1"/>
+                        <circle cx="110" cy="20" r="2" fill="#c0392b"/>
+                        <circle cx="120" cy="30" r="2" fill="#c0392b"/>
+                    </g>
+                    
+                    <g>
+                        <!-- Pizza 4 -->
+                        <circle cx="25" cy="65" r="15" fill="#f39c12"/>
+                        <line x1="25" y1="50" x2="25" y2="80" stroke="#e67e22" stroke-width="1"/>
+                        <line x1="10" y1="65" x2="40" y2="65" stroke="#e67e22" stroke-width="1"/>
+                        
+                        <!-- Pizza 5 -->
+                        <circle cx="70" cy="65" r="15" fill="#f39c12"/>
+                        <line x1="70" y1="50" x2="70" y2="80" stroke="#e67e22" stroke-width="1"/>
+                        <line x1="55" y1="65" x2="85" y2="65" stroke="#e67e22" stroke-width="1"/>
+                        
+                        <!-- Pizza 6 -->
+                        <circle cx="115" cy="65" r="15" fill="#f39c12"/>
+                        <line x1="115" y1="50" x2="115" y2="80" stroke="#e67e22" stroke-width="1"/>
+                        <line x1="100" y1="65" x2="130" y2="65" stroke="#e67e22" stroke-width="1"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="operacao">18,50 × 6 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> R$ 100,00</div>
+                <div class="opcao"><strong>b)</strong> R$ 105,00</div>
+                <div class="opcao"><strong>c)</strong> R$ 110,00</div>
+                <div class="opcao"><strong>d)</strong> R$ 111,00</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Multiplicação com números decimais em contexto.</div>
+        </div>
+
+        <!-- QUESTÃO 12 -->
+        <div class="questao">
+            <div class="numero-questao">Q12</div>
+            <div class="contexto">📦 Um vendedor tinha 50 kg de arroz. Vendeu 12,75 kg no primeiro dia e 18,50 kg no segundo dia.</div>
+            <div class="enunciado">Quanto de arroz sobrará?</div>
+            <div class="operacao">50 - 12,75 - 18,50 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 17,75 kg</div>
+                <div class="opcao"><strong>b)</strong> 18,00 kg</div>
+                <div class="opcao"><strong>c)</strong> 18,75 kg</div>
+                <div class="opcao"><strong>d)</strong> 19,00 kg</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Subtração sucessiva com decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 13 -->
+        <div class="questao">
+            <div class="numero-questao">Q13</div>
+            <div class="contexto">🌾 Uma fazenda colhe 9,75 toneladas de milho por semana. Em 8 semanas, qual será a colheita?</div>
+            <div class="enunciado">Qual a quantidade de milho colhida em 8 semanas?</div>
+            <div class="operacao">9,75 × 8 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 75,00 toneladas</div>
+                <div class="opcao"><strong>b)</strong> 77,00 toneladas</div>
+                <div class="opcao"><strong>c)</strong> 78,00 toneladas</div>
+                <div class="opcao"><strong>d)</strong> 80,00 toneladas</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Multiplicação com números decimais em contexto agrícola.</div>
+        </div>
+
+        <!-- QUESTÃO 14 -->
+        <div class="questao">
+            <div class="numero-questao">Q14</div>
+            <div class="contexto">🏃 Lucas correu 5,5 km na segunda-feira, 6,25 km na quarta-feira e 4,75 km na sexta-feira.</div>
+            <div class="enunciado">Quantos quilômetros Lucas correu no total?</div>
+            <div class="operacao">5,5 + 6,25 + 4,75 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 16,00 km</div>
+                <div class="opcao"><strong>b)</strong> 16,25 km</div>
+                <div class="opcao"><strong>c)</strong> 16,50 km</div>
+                <div class="opcao"><strong>d)</strong> 17,00 km</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Adição de múltiplos decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 15 -->
+        <div class="questao">
+            <div class="numero-questao">Q15</div>
+            <div class="contexto">💳 Uma família gastou R$ 234,50 em supermercado, R$ 156,75 em farmácia e R$ 89,25 em padaria.</div>
+            <div class="enunciado">Qual foi o gasto total da família?</div>
+            <div class="operacao">234,50 + 156,75 + 89,25 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> R$ 470,00</div>
+                <div class="opcao"><strong>b)</strong> R$ 475,00</div>
+                <div class="opcao"><strong>c)</strong> R$ 480,00</div>
+                <div class="opcao"><strong>d)</strong> R$ 480,50</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Adição de múltiplos números decimais em contexto de consumo.</div>
+        </div>
+
+        <!-- QUESTÃO 16 - DIVISÃO -->
+        <div class="questao">
+            <div class="numero-questao">Q16</div>
+            <div class="contexto">🍎 Uma loja recebeu 18,5 kg de maçãs e quer dividir em 5 caixas iguais.</div>
+            <div class="enunciado">Quanto de maçã cada caixa terá?</div>
+            <div class="figura-container">
+                <svg width="140" height="80" viewBox="0 0 140 80">
+                    <!-- 5 Caixas -->
+                    <g>
+                        <rect x="8" y="20" width="20" height="20" fill="none" stroke="#8B4513" stroke-width="2"/>
+                        <text x="18" y="32" text-anchor="middle" font-size="9" fill="#333">?</text>
+                        <text x="18" y="50" text-anchor="middle" font-size="9" fill="#764ba2" font-weight="bold">kg</text>
+                    </g>
+                    <g>
+                        <rect x="34" y="20" width="20" height="20" fill="none" stroke="#8B4513" stroke-width="2"/>
+                        <text x="44" y="32" text-anchor="middle" font-size="9" fill="#333">?</text>
+                        <text x="44" y="50" text-anchor="middle" font-size="9" fill="#764ba2" font-weight="bold">kg</text>
+                    </g>
+                    <g>
+                        <rect x="60" y="20" width="20" height="20" fill="none" stroke="#8B4513" stroke-width="2"/>
+                        <text x="70" y="32" text-anchor="middle" font-size="9" fill="#333">?</text>
+                        <text x="70" y="50" text-anchor="middle" font-size="9" fill="#764ba2" font-weight="bold">kg</text>
+                    </g>
+                    <g>
+                        <rect x="86" y="20" width="20" height="20" fill="none" stroke="#8B4513" stroke-width="2"/>
+                        <text x="96" y="32" text-anchor="middle" font-size="9" fill="#333">?</text>
+                        <text x="96" y="50" text-anchor="middle" font-size="9" fill="#764ba2" font-weight="bold">kg</text>
+                    </g>
+                    <g>
+                        <rect x="112" y="20" width="20" height="20" fill="none" stroke="#8B4513" stroke-width="2"/>
+                        <text x="122" y="32" text-anchor="middle" font-size="9" fill="#333">?</text>
+                        <text x="122" y="50" text-anchor="middle" font-size="9" fill="#764ba2" font-weight="bold">kg</text>
+                    </g>
+                    
+                    <!-- Total -->
+                    <text x="70" y="70" text-anchor="middle" font-size="10" fill="#c0392b" font-weight="bold">Total: 18,5 kg</text>
+                </svg>
+            </div>
+            <div class="operacao">18,5 ÷ 5 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 3,0 kg</div>
+                <div class="opcao"><strong>b)</strong> 3,5 kg</div>
+                <div class="opcao"><strong>c)</strong> 3,7 kg</div>
+                <div class="opcao"><strong>d)</strong> 4,0 kg</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Divisão com números decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 17 - DIVISÃO -->
+        <div class="questao">
+            <div class="numero-questao">Q17</div>
+            <div class="contexto">🎁 Uma fita com 12,8 metros será cortada em 4 pedaços iguais para embrulhar presentes.</div>
+            <div class="enunciado">Quanto cada pedaço de fita terá?</div>
+            <div class="operacao">12,8 ÷ 4 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 3,0 metros</div>
+                <div class="opcao"><strong>b)</strong> 3,1 metros</div>
+                <div class="opcao"><strong>c)</strong> 3,2 metros</div>
+                <div class="opcao"><strong>d)</strong> 3,5 metros</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Divisão com números decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 18 - DIVISÃO -->
+        <div class="questao">
+            <div class="numero-questao">Q18</div>
+            <div class="contexto">💰 Lucas tem R$ 45,75 e quer dividir igualmente entre seus 3 filhos.</div>
+            <div class="enunciado">Quanto cada filho receberá?</div>
+            <div class="figura-container">
+                <svg width="140" height="80" viewBox="0 0 140 80">
+                    <!-- Moedas/Dinheiro -->
+                    <text x="70" y="25" text-anchor="middle" font-size="20" fill="#f39c12">💰</text>
+                    <text x="70" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#764ba2">R$ 45,75</text>
+                    
+                    <!-- Divisão -->
+                    <text x="35" y="65" text-anchor="middle" font-size="10" fill="#333">÷ 3 =</text>
+                    <text x="100" y="65" text-anchor="middle" font-size="10" fill="#c0392b" font-weight="bold">?</text>
+                </svg>
+            </div>
+            <div class="operacao">45,75 ÷ 3 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> R$ 15,00</div>
+                <div class="opcao"><strong>b)</strong> R$ 15,15</div>
+                <div class="opcao"><strong>c)</strong> R$ 15,25</div>
+                <div class="opcao"><strong>d)</strong> R$ 15,50</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Divisão com números decimais em contexto monetário.</div>
+        </div>
+
+        <!-- QUESTÃO 19 - DIVISÃO -->
+        <div class="questao">
+            <div class="numero-questao">Q19</div>
+            <div class="contexto">📏 Um barbante com 28,4 metros será dividido em 8 partes iguais.</div>
+            <div class="enunciado">Qual será o tamanho de cada parte?</div>
+            <div class="operacao">28,4 ÷ 8 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 3,5 metros</div>
+                <div class="opcao"><strong>b)</strong> 3,55 metros</div>
+                <div class="opcao"><strong>c)</strong> 3,6 metros</div>
+                <div class="opcao"><strong>d)</strong> 3,75 metros</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Divisão com números decimais.</div>
+        </div>
+
+        <!-- QUESTÃO 20 - DIVISÃO -->
+        <div class="questao">
+            <div class="numero-questao">Q20</div>
+            <div class="contexto">⚖️ Um vendedor tem 36,5 kg de café para distribuir em 5 latas iguais.</div>
+            <div class="enunciado">Quanto de café cada lata conterá?</div>
+            <div class="figura-container">
+                <svg width="140" height="85" viewBox="0 0 140 85">
+                    <!-- 5 Latas -->
+                    <g>
+                        <rect x="8" y="25" width="18" height="30" rx="2" fill="none" stroke="#95a5a6" stroke-width="2"/>
+                        <ellipse cx="17" cy="25" rx="9" ry="4" fill="none" stroke="#95a5a6" stroke-width="2"/>
+                        <text x="17" y="47" text-anchor="middle" font-size="8" fill="#333">?</text>
+                    </g>
+                    <g>
+                        <rect x="32" y="25" width="18" height="30" rx="2" fill="none" stroke="#95a5a6" stroke-width="2"/>
+                        <ellipse cx="41" cy="25" rx="9" ry="4" fill="none" stroke="#95a5a6" stroke-width="2"/>
+                        <text x="41" y="47" text-anchor="middle" font-size="8" fill="#333">?</text>
+                    </g>
+                    <g>
+                        <rect x="56" y="25" width="18" height="30" rx="2" fill="none" stroke="#95a5a6" stroke-width="2"/>
+                        <ellipse cx="65" cy="25" rx="9" ry="4" fill="none" stroke="#95a5a6" stroke-width="2"/>
+                        <text x="65" y="47" text-anchor="middle" font-size="8" fill="#333">?</text>
+                    </g>
+                    <g>
+                        <rect x="80" y="25" width="18" height="30" rx="2" fill="none" stroke="#95a5a6" stroke-width="2"/>
+                        <ellipse cx="89" cy="25" rx="9" ry="4" fill="none" stroke="#95a5a6" stroke-width="2"/>
+                        <text x="89" y="47" text-anchor="middle" font-size="8" fill="#333">?</text>
+                    </g>
+                    <g>
+                        <rect x="104" y="25" width="18" height="30" rx="2" fill="none" stroke="#95a5a6" stroke-width="2"/>
+                        <ellipse cx="113" cy="25" rx="9" ry="4" fill="none" stroke="#95a5a6" stroke-width="2"/>
+                        <text x="113" y="47" text-anchor="middle" font-size="8" fill="#333">?</text>
+                    </g>
+                    
+                    <!-- Total -->
+                    <text x="70" y="72" text-anchor="middle" font-size="10" fill="#c0392b" font-weight="bold">Total: 36,5 kg</text>
+                </svg>
+            </div>
+            <div class="operacao">36,5 ÷ 5 = ?</div>
+            <div class="opcoes">
+                <div class="opcao"><strong>a)</strong> 7,0 kg</div>
+                <div class="opcao"><strong>b)</strong> 7,2 kg</div>
+                <div class="opcao"><strong>c)</strong> 7,3 kg</div>
+                <div class="opcao"><strong>d)</strong> 7,5 kg</div>
+            </div>
+            <div class="habilidade"><strong>EF05MA07:</strong> Divisão com números decimais em contexto.</div>
+        </div>
+
+        <footer>
+            <p>Lista de Exercícios - Operações com Números Decimais | Padrão BNCC (EF05MA07) | 20 Questões Contextualizadas (Adição, Subtração, Multiplicação e Divisão)</p>
+        </footer>
+    </div>
+</body>
+</html>

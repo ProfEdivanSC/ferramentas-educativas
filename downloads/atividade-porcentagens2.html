@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>📊 Lista de Exercícios - Porcentagens 1</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    @media print {
+      body { margin: 0.5cm; }
+      .questao { page-break-inside: avoid; }
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 1cm;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      color: white;
+      border-radius: 8px;
+      border-left: 5px solid #0047a3;
+      border-right: 5px solid #0047a3;
+      box-shadow: 0 4px 6px rgba(0, 64, 128, 0.2);
+    }
+
+    .header h1 {
+      color: white;
+      font-size: 20px;
+      margin: 0;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header p {
+      color: #e0f0ff;
+      font-size: 12px;
+      margin: 3px 0 0 0;
+      font-style: italic;
+    }
+
+    .cabecalho {
+      background: white;
+      border-left: 4px solid #0066cc;
+      border-bottom: 2px solid #0066cc;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0, 102, 204, 0.1);
+    }
+
+    .cabecalho p {
+      margin: 3px 0;
+      color: #333;
+    }
+
+    h2 {
+      color: #004080;
+      font-size: 13px;
+      margin: 5px 0 3px 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: linear-gradient(180deg, #004080, #0066cc);
+      border-radius: 2px;
+    }
+
+    .questao {
+      margin-bottom: 10px;
+      padding: 8px;
+      border: 1px solid #dde8f5;
+      border-left: 4px solid #0066cc;
+      border-radius: 5px;
+      background: white;
+      font-size: 13px;
+      box-shadow: 0 2px 4px rgba(0, 102, 204, 0.08);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .questao:hover {
+      box-shadow: 0 4px 8px rgba(0, 102, 204, 0.15);
+    }
+
+    .enunciado {
+      margin-bottom: 4px;
+      line-height: 1.3;
+      color: #222;
+    }
+
+    .figura {
+      margin: 6px 0;
+      text-align: center;
+      padding: 6px;
+      background: linear-gradient(135deg, #f0f6ff 0%, #e6f0ff 100%);
+      border-radius: 4px;
+      border: 1px solid #d0e0f5;
+    }
+
+    .figura img {
+      max-width: 100%;
+      height: auto;
+      max-height: 100px;
+      margin: 4px 0;
+      border-radius: 3px;
+    }
+
+    .icon-money {
+      display: inline-block;
+      padding: 4px 8px;
+      background: #e6ffe6;
+      border: 1px solid #66bb66;
+      border-radius: 4px;
+      color: #2e7d32;
+      font-size: 11px;
+      margin: 2px;
+      font-weight: 600;
+    }
+
+    .icon-tag {
+      display: inline-block;
+      padding: 4px 8px;
+      background: #fff3e0;
+      border: 1px solid #ffb74d;
+      border-radius: 4px;
+      color: #ef6c00;
+      font-size: 11px;
+      margin: 2px;
+      font-weight: 600;
+    }
+
+    .icon-chart {
+      display: inline-block;
+      padding: 4px 8px;
+      background: #e3f2fd;
+      border: 1px solid #64b5f6;
+      border-radius: 4px;
+      color: #1565c0;
+      font-size: 11px;
+      margin: 2px;
+      font-weight: 600;
+    }
+
+    .input-resposta {
+      width: 60px;
+      padding: 3px 5px;
+      font-size: 12px;
+      border: 1.5px solid #0066cc;
+      border-radius: 3px;
+      background-color: #f0f6ff;
+    }
+
+    .input-resposta:focus {
+      outline: none;
+      background-color: white;
+      box-shadow: 0 0 4px #0066cc;
+    }
+
+    ol, ul {
+      margin: 3px 0 3px 20px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 2px 0;
+      line-height: 1.3;
+    }
+
+    .habilidade {
+      margin-top: 4px;
+      padding: 4px 5px;
+      border-top: 2px solid #0066cc;
+      font-size: 10.5px;
+      background: linear-gradient(135deg, #f0f6ff 0%, #e6f0ff 100%);
+      border-radius: 3px;
+      border-left: 3px solid #004080;
+    }
+
+    .codigo-habilidade {
+      font-weight: 700;
+      color: #0047a3;
+      font-size: 11px;
+    }
+
+    .desc-habilidade {
+      margin-top: 2px;
+      color: #333;
+      line-height: 1.2;
+      font-size: 10px;
+    }
+
+    .dica-box {
+      background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+      border-left: 3px solid #ffc107;
+      padding: 4px 6px;
+      margin: 3px 0;
+      border-radius: 3px;
+      font-size: 11px;
+      color: #856404;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 Lista de Exercícios - Porcentagens 1</h1>
+  <p>Acréscimos, descontos e variações percentuais | 6º-7º ano</p>
+</div>
+
+<div class="cabecalho">
+  <p style="color: #0066cc; font-weight: 600;">⭐ Resolva problemas envolvendo aumentos e descontos percentuais em situações do cotidiano.</p>
+</div>
+
+<div class="questao">
+  <h2>Questão 1</h2>
+  <p class="enunciado">
+    Em uma liquidação, uma loja anuncia <strong>30% de desconto</strong> em todos os calçados. Um tênis que antes custava R$ 200,00 está nessa promoção.
+  </p>
+  <div class="figura">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/6e875751-9485-4c0e-8e26-7a62b808b9b0.png" alt="Tênis moderno descolado">
+    <div style="margin-top: 4px;">
+      <span class="icon-tag">Promoção -30%</span>
+      <span class="icon-money">R$ 200,00</span>
+    </div>
+  </div>
+  <ol type="a">
+    <li>Qual é o valor do desconto em reais?</li>
+    <li>Qual será o novo preço do tênis?</li>
+  </ol>
+  <p>a) R$ <input type="text" class="input-resposta"></p>
+  <p>b) R$ <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA12 | EF07MA02</div>
+    <div class="desc-habilidade">Resolver problemas que envolvam porcentagens em contextos de descontos e acréscimos simples, utilizando estratégias pessoais e cálculo escrito ou mental.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 2</h2>
+  <p class="enunciado">
+    Um celular custa R$ 1.500,00 à vista. Na compra parcelada, o valor sofre um <strong>acréscimo de 10%</strong>.
+  </p>
+  <div class="figura">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/9cde1625-a071-47de-bb4f-63c00e5883f7.png" alt="Celular moderno">
+    <div style="margin-top: 4px;">
+      <span class="icon-money">Preço à vista: R$ 1.500,00</span>
+      <span class="icon-tag">+10% no parcelado</span>
+    </div>
+  </div>
+  <ol type="a">
+    <li>Qual será o valor do acréscimo em reais?</li>
+    <li>Qual será o preço final do celular na compra parcelada?</li>
+  </ol>
+  <p>a) R$ <input type="text" class="input-resposta"></p>
+  <p>b) R$ <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA02</div>
+    <div class="desc-habilidade">Resolver e elaborar problemas com porcentagens que envolvam acréscimos e decréscimos simples, em situações do cotidiano e de educação financeira.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 3</h2>
+  <p class="enunciado">
+    Um casaco custava R$ 240,00 e recebeu um aumento de <strong>15%</strong> no inverno. Depois da temporada, a loja deu um desconto de <strong>20%</strong> sobre o novo preço.
+  </p>
+  <div class="figura">
+    <span class="icon-tag">+15% (inverno)</span>
+    <span class="icon-tag">-20% (liquidação)</span>
+  </div>
+  <ol type="a">
+    <li>Qual foi o preço do casaco após o aumento de 15%?</li>
+    <li>Qual foi o preço final do casaco após o desconto de 20%?</li>
+  </ol>
+  <p>a) R$ <input type="text" class="input-resposta"></p>
+  <p>b) R$ <input type="text" class="input-resposta"></p>
+  <div class="dica-box">💡 Dica: Apresente o cálculo em duas etapas: primeiro o aumento, depois o desconto sobre o novo valor.</div>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA02</div>
+    <div class="desc-habilidade">Resolver problemas que envolvam variações percentuais sucessivas, interpretando o efeito de aumentos e descontos em sequência.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 4</h2>
+  <p class="enunciado">
+    Em uma escola, o número de alunos de um clube de ciências passou de 40 para 50 estudantes em um ano.
+  </p>
+  <div class="figura">
+    <span class="icon-chart">Alunos: 40 → 50</span>
+  </div>
+  <ol type="a">
+    <li>De quantos alunos foi o aumento?</li>
+    <li>Qual foi a porcentagem de aumento em relação ao número inicial de alunos?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> alunos</p>
+  <p>b) <input type="text" class="input-resposta"> %</p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA02</div>
+    <div class="desc-habilidade">Calcular e interpretar aumentos percentuais simples em situações de contagem e variação de quantidades.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 5</h2>
+  <p class="enunciado">
+    Um supermercado oferece <strong>desconto de 25%</strong> em um pacote de arroz de 5 kg, que custa R$ 40,00.
+  </p>
+  <div class="figura">
+    <span class="icon-money">Arroz 5 kg</span>
+    <span class="icon-money">Preço: R$ 40,00</span>
+    <span class="icon-tag">Desconto: 25%</span>
+  </div>
+  <ol type="a">
+    <li>Qual é o valor do desconto?</li>
+    <li>Qual será o preço do pacote de arroz com o desconto aplicado?</li>
+  </ol>
+  <p>a) R$ <input type="text" class="input-resposta"></p>
+  <p>b) R$ <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA12 | EF07MA02</div>
+    <div class="desc-habilidade">Resolver problemas que envolvam porcentagens em contextos de compras, descontos e comparações de preços.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 6</h2>
+  <p class="enunciado">
+    O salário de um funcionário era de R$ 2.000,00 e passou a ser de R$ 2.400,00 após um aumento.
+  </p>
+  <div class="figura">
+    <span class="icon-money">Salário: R$ 2.000,00 → R$ 2.400,00</span>
+  </div>
+  <ol type="a">
+    <li>De quanto foi o aumento em reais?</li>
+    <li>Qual foi a porcentagem de aumento em relação ao salário inicial?</li>
+  </ol>
+  <p>a) R$ <input type="text" class="input-resposta"></p>
+  <p>b) <input type="text" class="input-resposta"> %</p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA02</div>
+    <div class="desc-habilidade">Determinar a taxa percentual de aumento ou desconto em situações envolvendo valores monetários.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 7</h2>
+  <p class="enunciado">
+    Em uma loja de brinquedos, um jogo de tabuleiro estava com <strong>20% de desconto</strong> e passou a custar R$ 96,00.
+  </p>
+  <div class="figura">
+    <span class="icon-tag">-20% Jogo</span>
+    <span class="icon-money">Preço com desconto: R$ 96,00</span>
+  </div>
+  <ol type="a">
+    <li>Qual era o preço do jogo antes do desconto?</li>
+  </ol>
+  <p>a) R$ <input type="text" class="input-resposta"></p>
+  <div class="dica-box">💡 Dica: Se o preço com desconto corresponde a 80% do preço original, pense em quanto vale 1% para encontrar 100%.</div>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA02</div>
+    <div class="desc-habilidade">Resolver problemas de porcentagem envolvendo a determinação do valor inicial a partir de um valor com desconto.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 8</h2>
+  <p class="enunciado">
+    Uma mochila custa R$ 180,00 à vista. Em uma promoção, a loja oferece a opção de pagar em 2 parcelas de R$ 99,00 cada.
+  </p>
+  <div class="figura">
+    <span class="icon-money">À vista: R$ 180,00</span>
+    <span class="icon-money">Parcelado: 2 × R$ 99,00</span>
+  </div>
+  <ol type="a">
+    <li>Qual é o valor total pago na opção parcelada?</li>
+    <li>Qual é o acréscimo, em reais, em relação ao preço à vista?</li>
+    <li>Qual é a porcentagem de acréscimo em relação ao preço à vista?</li>
+  </ol>
+  <p>a) R$ <input type="text" class="input-resposta"></p>
+  <p>b) R$ <input type="text" class="input-resposta"></p>
+  <p>c) <input type="text" class="input-resposta"> %</p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA02</div>
+    <div class="desc-habilidade">Analisar propostas de pagamento, identificando acréscimos percentuais em situações de educação financeira.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 9</h2>
+  <p class="enunciado">
+    Em um campeonato de xadrez, um clube tinha 80 participantes inscritos. No ano seguinte, o número de inscritos caiu para 68.
+  </p>
+  <div class="figura">
+    <span class="icon-chart">Participantes: 80 → 68</span>
+  </div>
+  <ol type="a">
+    <li>De quantos participantes foi a diminuição?</li>
+    <li>Qual foi a porcentagem de decréscimo em relação ao número inicial de inscritos?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> participantes</p>
+  <p>b) <input type="text" class="input-resposta"> %</p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA02</div>
+    <div class="desc-habilidade">Calcular e interpretar decréscimos percentuais em contextos de variação de quantidades.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 10</h2>
+  <p class="enunciado">
+    Um ingresso de cinema custava R$ 25,00. Em uma promoção, o preço foi reduzido para R$ 18,75.
+  </p>
+  <div class="figura">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/8166ec9b-8e71-4321-8568-0eda77378487.png" alt="Ingresso de cinema sem preço">
+    <div style="margin-top: 4px;">
+      <span class="icon-tag">Ingresso Promocional</span>
+    </div>
+  </div>
+  <ol type="a">
+    <li>Qual foi o valor do desconto em reais?</li>
+    <li>Qual foi a porcentagem de desconto em relação ao preço inicial?</li>
+  </ol>
+  <p>a) R$ <input type="text" class="input-resposta"></p>
+  <p>b) <input type="text" class="input-resposta"> %</p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF06MA12 | EF07MA02</div>
+    <div class="desc-habilidade">Resolver problemas de desconto percentual, interpretando a relação entre valor inicial, desconto e valor final.</div>
+  </div>
+</div>
+
+</body>
+</html>

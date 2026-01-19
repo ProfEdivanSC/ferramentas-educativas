@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>📊 Lista de Exercícios - Operações com Números Inteiros</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    @media print {
+      body { margin: 0.5cm; }
+      .questao { page-break-inside: avoid; }
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 1cm;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+      color: white;
+      border-radius: 8px;
+      border-left: 5px solid #0047a3;
+      border-right: 5px solid #0047a3;
+      box-shadow: 0 4px 6px rgba(0, 64, 128, 0.2);
+    }
+
+    .header h1 {
+      color: white;
+      font-size: 20px;
+      margin: 0;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header p {
+      color: #e0f0ff;
+      font-size: 12px;
+      margin: 3px 0 0 0;
+      font-style: italic;
+    }
+
+    .cabecalho {
+      background: white;
+      border-left: 4px solid #0066cc;
+      border-bottom: 2px solid #0066cc;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0, 102, 204, 0.1);
+    }
+
+    .cabecalho p {
+      margin: 3px 0;
+      color: #333;
+    }
+
+    h2 {
+      color: #004080;
+      font-size: 13px;
+      margin: 5px 0 3px 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: linear-gradient(180deg, #004080, #0066cc);
+      border-radius: 2px;
+    }
+
+    .questao {
+      margin-bottom: 10px;
+      padding: 8px;
+      border: 1px solid #dde8f5;
+      border-left: 4px solid #0066cc;
+      border-radius: 5px;
+      background: white;
+      font-size: 13px;
+      box-shadow: 0 2px 4px rgba(0, 102, 204, 0.08);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .questao:hover {
+      box-shadow: 0 4px 8px rgba(0, 102, 204, 0.15);
+    }
+
+    .enunciado {
+      margin-bottom: 4px;
+      line-height: 1.3;
+      color: #222;
+    }
+
+    .figura {
+      margin: 1px 0;
+      text-align: center;
+      padding: 1px;
+      background: linear-gradient(135deg, #f0f6ff 0%, #e6f0ff 100%);
+      border-radius: 4px;
+      border: 1px solid #d0e0f5;
+    }
+
+    .figura img {
+      max-width: 100%;
+      height: auto;
+      max-height: 70px;
+      margin: 4px 0;
+      border-radius: 3px;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      margin: 0;
+      display: block;
+      transform: scale(0.7);
+      transform-origin: top center;
+    }
+
+    .input-resposta {
+      width: 70px;
+      padding: 3px 5px;
+      font-size: 12px;
+      border: 1.5px solid #0066cc;
+      border-radius: 3px;
+      background-color: #f0f6ff;
+    }
+
+    .input-resposta:focus {
+      outline: none;
+      background-color: white;
+      box-shadow: 0 0 4px #0066cc;
+    }
+
+    ol, ul {
+      margin: 3px 0 3px 20px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 2px 0;
+      line-height: 1.3;
+    }
+
+    .habilidade {
+      margin-top: 4px;
+      padding: 4px 5px;
+      border-top: 2px solid #0066cc;
+      font-size: 10.5px;
+      background: linear-gradient(135deg, #f0f6ff 0%, #e6f0ff 100%);
+      border-radius: 3px;
+      border-left: 3px solid #004080;
+    }
+
+    .codigo-habilidade {
+      font-weight: 700;
+      color: #0047a3;
+      font-size: 11px;
+    }
+
+    .desc-habilidade {
+      margin-top: 2px;
+      color: #333;
+      line-height: 1.2;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 Lista de Exercícios - Operações com Números Inteiros</h1>
+  <p>Adição, subtração, multiplicação e divisão com positivos e negativos | 7º ano</p>
+</div>
+
+<div class="cabecalho">
+  <p style="color: #0066cc; font-weight: 600;">⭐ Resolva operações com números inteiros (positivos e negativos). Comece simples e evolua para situações mais complexas!</p>
+</div>
+
+<div class="questao">
+  <h2>Questão 1 - Adição na Reta Numérica</h2>
+  <p class="enunciado">
+    Observe a reta numérica e resolva: Começamos em -4 e adicionamos +7. Onde chegamos?
+  </p>
+  <div class="figura">
+    <svg width="100%" height="18" viewBox="0 0 360 18" xmlns="http://www.w3.org/2000/svg">
+      <!-- Reta horizontal -->
+      <line x1="10" y1="9" x2="355" y2="9" stroke="#004080" stroke-width="1"/>
+      <!-- Setas -->
+      <polygon points="355,9 351,7 353,9 351,11" fill="#004080"/>
+      <polygon points="10,9 14,7 12,9 14,11" fill="#004080"/>
+      <!-- Marcas e números de -8 a 8 -->
+      <line x1="10" y1="7" x2="10" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="6" y="16" font-size="7" fill="#004080" font-weight="bold">-8</text>
+      
+      <line x1="32" y1="7" x2="32" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="28" y="16" font-size="7" fill="#004080" font-weight="bold">-7</text>
+      
+      <line x1="54" y1="7" x2="54" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="50" y="16" font-size="7" fill="#004080" font-weight="bold">-6</text>
+      
+      <line x1="76" y1="7" x2="76" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="72" y="16" font-size="7" fill="#004080" font-weight="bold">-5</text>
+      
+      <line x1="98" y1="7" x2="98" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="94" y="16" font-size="7" fill="#004080" font-weight="bold">-4</text>
+      
+      <line x1="120" y1="7" x2="120" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="116" y="16" font-size="7" fill="#004080" font-weight="bold">-3</text>
+      
+      <line x1="142" y1="7" x2="142" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="138" y="16" font-size="7" fill="#004080" font-weight="bold">-2</text>
+      
+      <line x1="164" y1="7" x2="164" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="160" y="16" font-size="7" fill="#004080" font-weight="bold">-1</text>
+      
+      <line x1="186" y1="7" x2="186" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="182" y="16" font-size="7" fill="#004080" font-weight="bold">0</text>
+      
+      <line x1="208" y1="7" x2="208" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="204" y="16" font-size="7" fill="#004080" font-weight="bold">1</text>
+      
+      <line x1="230" y1="7" x2="230" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="226" y="16" font-size="7" fill="#004080" font-weight="bold">2</text>
+      
+      <line x1="252" y1="7" x2="252" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="248" y="16" font-size="7" fill="#004080" font-weight="bold">3</text>
+      
+      <line x1="274" y1="7" x2="274" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="270" y="16" font-size="7" fill="#004080" font-weight="bold">4</text>
+      
+      <line x1="296" y1="7" x2="296" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="292" y="16" font-size="7" fill="#004080" font-weight="bold">5</text>
+      
+      <line x1="318" y1="7" x2="318" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="314" y="16" font-size="7" fill="#004080" font-weight="bold">6</text>
+      
+      <line x1="340" y1="7" x2="340" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="336" y="16" font-size="7" fill="#004080" font-weight="bold">7</text>
+      
+      <line x1="355" y1="7" x2="355" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="351" y="16" font-size="7" fill="#004080" font-weight="bold">8</text>
+      
+      <!-- Ponto de partida em -4 -->
+      <circle cx="98" cy="9" r="1.5" fill="#e74c3c"/>
+    </svg>
+  </div>
+  <ol type="a">
+    <li>Qual é o resultado de -4 + 7?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA03</div>
+    <div class="desc-habilidade">Resolver adições com números inteiros usando a reta numérica como apoio visual.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 2 - Subtração na Reta Numérica</h2>
+  <p class="enunciado">
+    Observe a reta numérica e resolva: Começamos em 5 e subtraímos 9. Onde chegamos?
+  </p>
+  <div class="figura">
+    <svg width="100%" height="18" viewBox="0 0 360 18" xmlns="http://www.w3.org/2000/svg">
+      <!-- Reta horizontal -->
+      <line x1="10" y1="9" x2="355" y2="9" stroke="#004080" stroke-width="1"/>
+      <!-- Setas -->
+      <polygon points="355,9 351,7 353,9 351,11" fill="#004080"/>
+      <polygon points="10,9 14,7 12,9 14,11" fill="#004080"/>
+      <!-- Marcas e números de -8 a 8 -->
+      <line x1="10" y1="7" x2="10" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="6" y="16" font-size="7" fill="#004080" font-weight="bold">-8</text>
+      
+      <line x1="32" y1="7" x2="32" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="28" y="16" font-size="7" fill="#004080" font-weight="bold">-7</text>
+      
+      <line x1="54" y1="7" x2="54" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="50" y="16" font-size="7" fill="#004080" font-weight="bold">-6</text>
+      
+      <line x1="76" y1="7" x2="76" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="72" y="16" font-size="7" fill="#004080" font-weight="bold">-5</text>
+      
+      <line x1="98" y1="7" x2="98" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="94" y="16" font-size="7" fill="#004080" font-weight="bold">-4</text>
+      
+      <line x1="120" y1="7" x2="120" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="116" y="16" font-size="7" fill="#004080" font-weight="bold">-3</text>
+      
+      <line x1="142" y1="7" x2="142" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="138" y="16" font-size="7" fill="#004080" font-weight="bold">-2</text>
+      
+      <line x1="164" y1="7" x2="164" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="160" y="16" font-size="7" fill="#004080" font-weight="bold">-1</text>
+      
+      <line x1="186" y1="7" x2="186" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="182" y="16" font-size="7" fill="#004080" font-weight="bold">0</text>
+      
+      <line x1="208" y1="7" x2="208" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="204" y="16" font-size="7" fill="#004080" font-weight="bold">1</text>
+      
+      <line x1="230" y1="7" x2="230" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="226" y="16" font-size="7" fill="#004080" font-weight="bold">2</text>
+      
+      <line x1="252" y1="7" x2="252" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="248" y="16" font-size="7" fill="#004080" font-weight="bold">3</text>
+      
+      <line x1="274" y1="7" x2="274" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="270" y="16" font-size="7" fill="#004080" font-weight="bold">4</text>
+      
+      <line x1="296" y1="7" x2="296" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="292" y="16" font-size="7" fill="#004080" font-weight="bold">5</text>
+      
+      <line x1="318" y1="7" x2="318" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="314" y="16" font-size="7" fill="#004080" font-weight="bold">6</text>
+      
+      <line x1="340" y1="7" x2="340" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="336" y="16" font-size="7" fill="#004080" font-weight="bold">7</text>
+      
+      <line x1="355" y1="7" x2="355" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="351" y="16" font-size="7" fill="#004080" font-weight="bold">8</text>
+      
+      <!-- Ponto de partida em 5 -->
+      <circle cx="296" cy="9" r="1.5" fill="#e74c3c"/>
+    </svg>
+  </div>
+  <ol type="a">
+    <li>Qual é o resultado de 5 - 9?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA03</div>
+    <div class="desc-habilidade">Resolver subtrações com números inteiros usando a reta numérica como apoio visual.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 3 - Operação Inversa na Reta Numérica</h2>
+  <p class="enunciado">
+    Começamos em 3 e chegamos em -2. Que operação foi realizada?
+  </p>
+  <div class="figura">
+    <svg width="100%" height="18" viewBox="0 0 360 18" xmlns="http://www.w3.org/2000/svg">
+      <!-- Reta horizontal -->
+      <line x1="10" y1="9" x2="355" y2="9" stroke="#004080" stroke-width="1"/>
+      <!-- Setas -->
+      <polygon points="355,9 351,7 353,9 351,11" fill="#004080"/>
+      <polygon points="10,9 14,7 12,9 14,11" fill="#004080"/>
+      <!-- Marcas e números de -8 a 8 -->
+      <line x1="10" y1="7" x2="10" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="6" y="16" font-size="7" fill="#004080" font-weight="bold">-8</text>
+      
+      <line x1="32" y1="7" x2="32" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="28" y="16" font-size="7" fill="#004080" font-weight="bold">-7</text>
+      
+      <line x1="54" y1="7" x2="54" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="50" y="16" font-size="7" fill="#004080" font-weight="bold">-6</text>
+      
+      <line x1="76" y1="7" x2="76" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="72" y="16" font-size="7" fill="#004080" font-weight="bold">-5</text>
+      
+      <line x1="98" y1="7" x2="98" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="94" y="16" font-size="7" fill="#004080" font-weight="bold">-4</text>
+      
+      <line x1="120" y1="7" x2="120" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="116" y="16" font-size="7" fill="#004080" font-weight="bold">-3</text>
+      
+      <line x1="142" y1="7" x2="142" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="138" y="16" font-size="7" fill="#004080" font-weight="bold">-2</text>
+      
+      <line x1="164" y1="7" x2="164" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="160" y="16" font-size="7" fill="#004080" font-weight="bold">-1</text>
+      
+      <line x1="186" y1="7" x2="186" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="182" y="16" font-size="7" fill="#004080" font-weight="bold">0</text>
+      
+      <line x1="208" y1="7" x2="208" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="204" y="16" font-size="7" fill="#004080" font-weight="bold">1</text>
+      
+      <line x1="230" y1="7" x2="230" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="226" y="16" font-size="7" fill="#004080" font-weight="bold">2</text>
+      
+      <line x1="252" y1="7" x2="252" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="248" y="16" font-size="7" fill="#004080" font-weight="bold">3</text>
+      
+      <line x1="274" y1="7" x2="274" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="270" y="16" font-size="7" fill="#004080" font-weight="bold">4</text>
+      
+      <line x1="296" y1="7" x2="296" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="292" y="16" font-size="7" fill="#004080" font-weight="bold">5</text>
+      
+      <line x1="318" y1="7" x2="318" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="314" y="16" font-size="7" fill="#004080" font-weight="bold">6</text>
+      
+      <line x1="340" y1="7" x2="340" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="336" y="16" font-size="7" fill="#004080" font-weight="bold">7</text>
+      
+      <line x1="355" y1="7" x2="355" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="351" y="16" font-size="7" fill="#004080" font-weight="bold">8</text>
+      
+      <!-- Ponto de partida em 3 -->
+      <circle cx="252" cy="9" r="1.5" fill="#e74c3c"/>
+      <!-- Ponto de chegada em -2 -->
+      <circle cx="142" cy="9" r="1.5" fill="#3498db"/>
+    </svg>
+  </div>
+  <ol type="a">
+    <li>Qual operação foi realizada: 3 + ? ou 3 - ??</li>
+    <li>Qual é o resultado?</li>
+  </ol>
+  <p>a) Operação: <input type="text" class="input-resposta"> &nbsp;&nbsp; b) Resultado: <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA03</div>
+    <div class="desc-habilidade">Identificar operações com números inteiros a partir da reta numérica.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 4 - Deslocamentos Múltiplos na Reta Numérica</h2>
+  <p class="enunciado">
+    Começamos em -3. Primeiro adicionamos 4, depois adicionamos 2. Onde chegamos?
+  </p>
+  <div class="figura">
+    <svg width="100%" height="18" viewBox="0 0 360 18" xmlns="http://www.w3.org/2000/svg">
+      <!-- Reta horizontal -->
+      <line x1="10" y1="9" x2="355" y2="9" stroke="#004080" stroke-width="1"/>
+      <!-- Setas -->
+      <polygon points="355,9 351,7 353,9 351,11" fill="#004080"/>
+      <polygon points="10,9 14,7 12,9 14,11" fill="#004080"/>
+      <!-- Marcas e números de -8 a 8 -->
+      <line x1="10" y1="7" x2="10" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="6" y="16" font-size="7" fill="#004080" font-weight="bold">-8</text>
+      
+      <line x1="32" y1="7" x2="32" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="28" y="16" font-size="7" fill="#004080" font-weight="bold">-7</text>
+      
+      <line x1="54" y1="7" x2="54" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="50" y="16" font-size="7" fill="#004080" font-weight="bold">-6</text>
+      
+      <line x1="76" y1="7" x2="76" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="72" y="16" font-size="7" fill="#004080" font-weight="bold">-5</text>
+      
+      <line x1="98" y1="7" x2="98" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="94" y="16" font-size="7" fill="#004080" font-weight="bold">-4</text>
+      
+      <line x1="120" y1="7" x2="120" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="116" y="16" font-size="7" fill="#004080" font-weight="bold">-3</text>
+      
+      <line x1="142" y1="7" x2="142" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="138" y="16" font-size="7" fill="#004080" font-weight="bold">-2</text>
+      
+      <line x1="164" y1="7" x2="164" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="160" y="16" font-size="7" fill="#004080" font-weight="bold">-1</text>
+      
+      <line x1="186" y1="7" x2="186" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="182" y="16" font-size="7" fill="#004080" font-weight="bold">0</text>
+      
+      <line x1="208" y1="7" x2="208" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="204" y="16" font-size="7" fill="#004080" font-weight="bold">1</text>
+      
+      <line x1="230" y1="7" x2="230" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="226" y="16" font-size="7" fill="#004080" font-weight="bold">2</text>
+      
+      <line x1="252" y1="7" x2="252" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="248" y="16" font-size="7" fill="#004080" font-weight="bold">3</text>
+      
+      <line x1="274" y1="7" x2="274" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="270" y="16" font-size="7" fill="#004080" font-weight="bold">4</text>
+      
+      <line x1="296" y1="7" x2="296" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="292" y="16" font-size="7" fill="#004080" font-weight="bold">5</text>
+      
+      <line x1="318" y1="7" x2="318" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="314" y="16" font-size="7" fill="#004080" font-weight="bold">6</text>
+      
+      <line x1="340" y1="7" x2="340" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="336" y="16" font-size="7" fill="#004080" font-weight="bold">7</text>
+      
+      <line x1="355" y1="7" x2="355" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="351" y="16" font-size="7" fill="#004080" font-weight="bold">8</text>
+      
+      <!-- Ponto de partida em -3 -->
+      <circle cx="120" cy="9" r="1.5" fill="#e74c3c"/>
+    </svg>
+  </div>
+  <ol type="a">
+    <li>Qual é o resultado de -3 + 4 + 2?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA03</div>
+    <div class="desc-habilidade">Resolver múltiplas operações com números inteiros usando a reta numérica.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 5 - Simetria na Reta Numérica</h2>
+  <p class="enunciado">
+    Observa a reta numérica. Qual é o resultado de (-4) + (-3)?
+  </p>
+  <div class="figura">
+    <svg width="100%" height="18" viewBox="0 0 360 18" xmlns="http://www.w3.org/2000/svg">
+      <!-- Reta horizontal -->
+      <line x1="10" y1="9" x2="355" y2="9" stroke="#004080" stroke-width="1"/>
+      <!-- Setas -->
+      <polygon points="355,9 351,7 353,9 351,11" fill="#004080"/>
+      <polygon points="10,9 14,7 12,9 14,11" fill="#004080"/>
+      <!-- Marcas e números de -8 a 8 -->
+      <line x1="10" y1="7" x2="10" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="6" y="16" font-size="7" fill="#004080" font-weight="bold">-8</text>
+      
+      <line x1="32" y1="7" x2="32" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="28" y="16" font-size="7" fill="#004080" font-weight="bold">-7</text>
+      
+      <line x1="54" y1="7" x2="54" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="50" y="16" font-size="7" fill="#004080" font-weight="bold">-6</text>
+      
+      <line x1="76" y1="7" x2="76" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="72" y="16" font-size="7" fill="#004080" font-weight="bold">-5</text>
+      
+      <line x1="98" y1="7" x2="98" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="94" y="16" font-size="7" fill="#004080" font-weight="bold">-4</text>
+      
+      <line x1="120" y1="7" x2="120" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="116" y="16" font-size="7" fill="#004080" font-weight="bold">-3</text>
+      
+      <line x1="142" y1="7" x2="142" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="138" y="16" font-size="7" fill="#004080" font-weight="bold">-2</text>
+      
+      <line x1="164" y1="7" x2="164" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="160" y="16" font-size="7" fill="#004080" font-weight="bold">-1</text>
+      
+      <line x1="186" y1="7" x2="186" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="182" y="16" font-size="7" fill="#004080" font-weight="bold">0</text>
+      
+      <line x1="208" y1="7" x2="208" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="204" y="16" font-size="7" fill="#004080" font-weight="bold">1</text>
+      
+      <line x1="230" y1="7" x2="230" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="226" y="16" font-size="7" fill="#004080" font-weight="bold">2</text>
+      
+      <line x1="252" y1="7" x2="252" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="248" y="16" font-size="7" fill="#004080" font-weight="bold">3</text>
+      
+      <line x1="274" y1="7" x2="274" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="270" y="16" font-size="7" fill="#004080" font-weight="bold">4</text>
+      
+      <line x1="296" y1="7" x2="296" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="292" y="16" font-size="7" fill="#004080" font-weight="bold">5</text>
+      
+      <line x1="318" y1="7" x2="318" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="314" y="16" font-size="7" fill="#004080" font-weight="bold">6</text>
+      
+      <line x1="340" y1="7" x2="340" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="336" y="16" font-size="7" fill="#004080" font-weight="bold">7</text>
+      
+      <line x1="355" y1="7" x2="355" y2="11" stroke="#004080" stroke-width="0.8"/>
+      <text x="351" y="16" font-size="7" fill="#004080" font-weight="bold">8</text>
+      
+      <!-- Ponto de partida em -4 -->
+      <circle cx="98" cy="9" r="1.5" fill="#e74c3c"/>
+    </svg>
+  </div>
+  <ol type="a">
+    <li>Qual é o resultado de (-4) + (-3)?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA03</div>
+    <div class="desc-habilidade">Resolver adições de números negativos usando a reta numérica como apoio visual.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 6 - Adição com Inteiros</h2>
+  <p class="enunciado">
+    Resolva as adições com números inteiros:
+  </p>
+  <ol type="a">
+    <li>(+5) + (+3) = _____</li>
+    <li>(-5) + (-3) = _____</li>
+    <li>(+5) + (-3) = _____</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> &nbsp;&nbsp; b) <input type="text" class="input-resposta"> &nbsp;&nbsp; c) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA03</div>
+    <div class="desc-habilidade">Resolver e elaborar problemas com números inteiros envolvendo adição, utilizando a reta numérica e outras estratégias.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 7 - Subtração com Inteiros</h2>
+  <p class="enunciado">
+    Resolva as subtrações com números inteiros:
+  </p>
+  <ol type="a">
+    <li>(+7) - (+4) = _____</li>
+    <li>(-7) - (-4) = _____</li>
+    <li>(+2) - (-5) = _____</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> &nbsp;&nbsp; b) <input type="text" class="input-resposta"> &nbsp;&nbsp; c) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA03</div>
+    <div class="desc-habilidade">Resolver e elaborar problemas com números inteiros envolvendo subtração.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 8 - Multiplicação com Inteiros</h2>
+  <p class="enunciado">
+    Resolva as multiplicações com números inteiros:
+  </p>
+  <ol type="a">
+    <li>(+4) × (+3) = _____</li>
+    <li>(-4) × (-3) = _____</li>
+    <li>(+4) × (-3) = _____</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> &nbsp;&nbsp; b) <input type="text" class="input-resposta"> &nbsp;&nbsp; c) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA04</div>
+    <div class="desc-habilidade">Resolver e elaborar problemas com números inteiros envolvendo multiplicação.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 9 - Divisão com Inteiros</h2>
+  <p class="enunciado">
+    Resolva as divisões com números inteiros:
+  </p>
+  <ol type="a">
+    <li>(+12) ÷ (+3) = _____</li>
+    <li>(-12) ÷ (-3) = _____</li>
+    <li>(+12) ÷ (-3) = _____</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"> &nbsp;&nbsp; b) <input type="text" class="input-resposta"> &nbsp;&nbsp; c) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA04</div>
+    <div class="desc-habilidade">Resolver e elaborar problemas com números inteiros envolvendo divisão.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 10 - Problema de Temperatura</h2>
+  <p class="enunciado">
+    A temperatura em uma cidade era -8°C no início da noite. Ao longo da noite, a temperatura caiu mais 6°C.
+  </p>
+  <div class="figura">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/cc7788e5-c9a5-41cd-b8a5-ad3a93dbb138.png" alt="Termômetro">
+  </div>
+  <ol type="a">
+    <li>Qual foi a temperatura final?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta">°C</p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA03</div>
+    <div class="desc-habilidade">Resolver problemas contextualizados envolvendo adição e subtração de números inteiros.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 11 - Problema de Ganhos e Perdas</h2>
+  <p class="enunciado">
+    Pedro tinha R$ 250,00 em sua conta bancária. Ele recebeu R$ 180,00, depois gastou R$ 320,00 e ainda teve que pagar uma multa de R$ 50,00.
+  </p>
+  <div class="figura">
+    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/a755ff3e-d243-430e-a60f-c8feeebd976d.png" alt="Banco e ganhos/perdas">
+  </div>
+  <ol type="a">
+    <li>Qual foi o saldo final de Pedro? R$ _____</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA03</div>
+    <div class="desc-habilidade">Resolver problemas contextualizados envolvendo operações com números inteiros em situações financeiras.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 12 - Expressão Numérica</h2>
+  <p class="enunciado">
+    Resolva a expressão numérica:
+    <br>(-3) + (+5) - (-2) × (+4)
+  </p>
+  <ol type="a">
+    <li>Qual é o resultado?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA04</div>
+    <div class="desc-habilidade">Resolver expressões numéricas com números inteiros, respeitando a ordem das operações.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 13 - Movimentos em uma Reta Numérica</h2>
+  <p class="enunciado">
+    Uma partícula está na posição -5 em uma reta numérica. Ela se move +8 unidades para a direita. Qual será sua nova posição?
+  </p>
+  <ol type="a">
+    <li>Qual é a nova posição?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA03</div>
+    <div class="desc-habilidade">Resolver problemas com números inteiros utilizando a reta numérica como ferramenta.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 14 - Operações Sucessivas</h2>
+  <p class="enunciado">
+    Resolva passo a passo:
+    <br>Comece com -10. Some 15. Depois subtraia 8.
+  </p>
+  <ol type="a">
+    <li>Qual é o resultado final?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta"></p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA03</div>
+    <div class="desc-habilidade">Resolver problemas que envolvem múltiplas operações com números inteiros em sequência.</div>
+  </div>
+</div>
+
+<div class="questao">
+  <h2>Questão 15 - Problema Complexo</h2>
+  <p class="enunciado">
+    Um elevador estava no 3º andar. Desceu 5 andares, depois subiu 7 andares e desceu novamente 2 andares. Em qual andar o elevador parou?
+  </p>
+  <ol type="a">
+    <li>Em qual andar ele está?</li>
+  </ol>
+  <p>a) <input type="text" class="input-resposta">º andar</p>
+  <div class="habilidade">
+    <div class="codigo-habilidade">EF07MA03</div>
+    <div class="desc-habilidade">Resolver problemas contextualizados envolvendo múltiplas operações com números inteiros.</div>
+  </div>
+</div>
+
+</body>
+</html>

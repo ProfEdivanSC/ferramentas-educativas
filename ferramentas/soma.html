@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark-mode">
+<head>
+<meta charset="UTF-8" />
+<title>Soma dos Ângulos de um Triângulo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+:root {
+    color-scheme: light dark;
+    --shell-max-width: 1280px;
+
+    --accent: #facc15;
+    --accent-soft: #fbbf24;
+
+    --text-main: #0f172a;
+    --text-muted: #6b7280;
+
+    --stroke-main: #1e40af;
+
+    --cor-a: #fb923c;
+    --cor-b: #22c55e;
+    --cor-c: #06b6d4;
+
+    --card-bg: #ffffff;
+    --card-border: #e5e7eb;
+    --card-shadow: 0 16px 32px rgba(15,23,42,0.12);
+}
+
+html.dark-mode {
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --stroke-main: #2563eb;
+    --card-bg: #020617;
+    --card-border: #111827;
+    --card-shadow: 0 26px 65px rgba(0,0,0,0.7);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html, body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-main);
+}
+
+/* CONTAINER */
+
+.app-shell {
+    width: 100%;
+    max-width: var(--shell-max-width);
+    padding: 24px 16px 10px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex: 1;
+}
+
+/* HEADER */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: radial-gradient(circle at 30% 20%, #facc15, #f97316);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 20px;
+    box-shadow: 0 14px 28px rgba(15,23,42,0.45);
+}
+
+.brand-title h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+    color: var(--text-main);
+}
+
+.brand-title p {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.theme-btn {
+    width: 50px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(148,163,184,0.6);
+    background: radial-gradient(circle at top, rgba(250,204,21,0.18), rgba(15,23,42,1));
+    position: relative;
+    padding: 0;
+    box-shadow: 0 8px 18px rgba(15,23,42,0.8);
+    cursor: pointer;
+}
+
+.theme-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: #f9fafb;
+    box-shadow: 0 4px 10px rgba(15,23,42,0.7);
+    transition: transform 0.22s ease;
+}
+
+html.dark-mode .theme-knob {
+    transform: translateX(22px);
+}
+
+/* BOTÃO QUIZ */
+
+.quiz-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(56,189,248,0.8);
+    background: linear-gradient(135deg, #22c55e, #06b6d4);
+    color: #f9fafb;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(15,23,42,0.35);
+    font-size: 0.85rem;
+}
+
+.quiz-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px rgba(15,23,42,0.45);
+}
+
+/* MODAL QUIZ */
+
+.quiz-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.quiz-modal {
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: 18px;
+    padding: 18px 20px 16px;
+    max-width: 720px;
+    width: 96%;
+    box-shadow: 0 26px 70px rgba(15,23,42,0.75);
+    border: 1px solid var(--card-border);
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.quiz-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.quiz-modal-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.quiz-close {
+    border: none;
+    background: transparent;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.quiz-modal-body {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* QUIZ UI */
+
+.quiz-question {
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+.quiz-question-text {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.quiz-image {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    display: block;
+    margin: 6px auto 8px;
+    object-fit: contain;
+    background: #f9fafb;
+}
+
+html.dark-mode .quiz-image {
+    border-color: #374151;
+    background: #020617;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.quiz-option-btn {
+    border-radius: 999px;
+    border: 1px solid #cbd5f5;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    background: #eff6ff;
+    color: #1f2937;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.quiz-option-btn span.option-letter {
+    font-weight: 700;
+    color: #1d4ed8;
+}
+
+.quiz-option-btn:hover {
+    background: #dbeafe;
+}
+
+html.dark-mode .quiz-option-btn {
+    border-color: #1d4ed8;
+    background: #020617;
+    color: #e5e7eb;
+}
+
+.quiz-option-btn.correct {
+    background: #22c55e;
+    color: #052e16;
+    border-color: #16a34a;
+}
+
+.quiz-option-btn.wrong {
+    background: #ef4444;
+    color: #7f1d1d;
+    border-color: #b91c1c;
+}
+
+/* Mensagem de feedback do quiz */
+.quiz-feedback {
+    margin-top: 6px;
+    font-size: 0.8rem;
+}
+.quiz-feedback.ok {
+    color: #16a34a;
+}
+.quiz-feedback.err {
+    color: #b91c1c;
+}
+
+/* Rodapé do quiz */
+
+.quiz-footer {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.quiz-nav-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.quiz-nav-btn {
+    border-radius: 999px;
+    padding: 5px 10px;
+    border: 1px solid #cbd5f5;
+    background: #eff6ff;
+    color: #1f2937;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.quiz-nav-btn:hover {
+    background: #dbeafe;
+}
+
+html.dark-mode .quiz-nav-btn {
+    border-color: #1d4ed8;
+    background: #020617;
+    color: #e5e7eb;
+}
+
+/* Botão respostas finais */
+#quizAnswersBtn {
+    display: none;
+}
+
+/* Painel de respostas */
+.quiz-answers-panel {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 0.8rem;
+    color: var(--text-main);
+}
+html.dark-mode .quiz-answers-panel {
+    border-color: #4b5563;
+    background: #020617;
+}
+
+/* SUPERFÍCIE PRINCIPAL */
+
+.app-surface {
+    border-radius: 22px;
+    padding: 18px 18px 20px;
+    box-shadow:
+        0 24px 60px rgba(15,23,42,0.25),
+        inset 0 0 0 1px rgba(148,163,184,0.18);
+    background: var(--card-bg);
+}
+
+/* TABS MODO INTERNO/EXTERNO */
+
+.mode-tabs {
+    display: inline-flex;
+    border-radius: 999px;
+    padding: 3px;
+    background: rgba(148,163,184,0.25);
+    gap: 2px;
+}
+
+.mode-tab-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    background: transparent;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.mode-tab-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.25);
+}
+
+html.dark-mode .mode-tab-btn.active {
+    background: #020617;
+    color: #e5e7eb;
+}
+
+/* TÍTULO / DESCRIÇÃO */
+
+.surface-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.surface-title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.surface-title h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text-main);
+}
+
+.surface-title span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.surface-badge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(148,163,184,0.7);
+    color: #111827;
+    background: linear-gradient(135deg, #e0f2fe, #bfdbfe);
+}
+
+/* GRIDS */
+
+.app-grid-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.app-grid-secondary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 12px;
+}
+
+/* CARDS */
+
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+}
+
+.card.sim-card {
+    padding-bottom: 20px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.card-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 0.98rem;
+    color: var(--text-main);
+}
+
+.card-subtitle {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.card-tag {
+    font-size: 0.73rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+html.dark-mode .card-tag {
+    border-color: #4b5563;
+    background: #020617;
+    color: #e5e7eb;
+}
+
+/* ENTRADA */
+
+.inputs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+    margin-bottom: 4px;
+}
+
+.inputs-row .input-group {
+    min-width: 90px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.8rem;
+}
+
+.input-group label {
+    color: var(--text-muted);
+}
+
+.input-inline {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.input-inline span {
+    font-size: 0.8rem;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.input-group input {
+    padding: 4px 6px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    color: #111827;
+    min-width: 70px;
+    font-size: 0.85rem;
+}
+
+html.dark-mode .input-group input {
+    background: #020617;
+    color: #f9fafb;
+    border-color: #4b5563;
+}
+
+/* STATUS */
+
+.status {
+    min-height: 20px;
+    font-size: 0.78rem;
+    margin-bottom: 2px;
+    color: var(--text-muted);
+}
+
+.status.error { color: #b91c1c; }
+.status.ok    { color: #15803d; }
+
+/* CANVAS */
+
+canvas {
+    background: transparent;
+    border-radius: 14px;
+    box-shadow: none;
+    border: 2px solid #3b82f6;
+    display: block;
+    margin: 0 auto;
+}
+
+/* INFO ÂNGULOS */
+
+.angles-info {
+    font-size: 0.84rem;
+    margin-top: 4px;
+    color: var(--text-muted);
+}
+
+.sum-highlight {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.button-row-right {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+/* RODAPÉ INTERNO */
+
+.app-footer {
+    margin-top: 10px;
+    font-size: 0.74rem;
+    color: #6b7280;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 960px) {
+    .app-shell {
+        padding: 16px 10px 10px;
+    }
+    .app-grid-main,
+    .app-grid-secondary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .surface-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-icon">Δ</div>
+            <div class="brand-title">
+                <h1>Soma dos Ângulos de um Triângulo</h1>
+                <p>Ângulos internos, externos e quiz interativo</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="quizBtn" class="quiz-btn" type="button">
+                Quiz: ângulos internos e externos
+            </button>
+            <div class="theme-toggle">
+                <span class="theme-label">Tema claro / escuro</span>
+                <button id="themeToggle" class="theme-btn" type="button">
+                    <span class="theme-knob"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-surface">
+        <div class="surface-header">
+            <div class="surface-title">
+                <h2 id="modeTitle">Soma dos ângulos internos</h2>
+                <span id="modeDesc">
+                    Construa o triângulo pelos lados e observe a soma dos ângulos internos.
+                </span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+                <div class="surface-badge">Atividade visual para sala de aula</div>
+                <div class="mode-tabs">
+                    <button id="tabInterno" class="mode-tab-btn active" type="button">
+                        Ângulos internos
+                    </button>
+                    <button id="tabExterno" class="mode-tab-btn" type="button">
+                        Ângulos externos
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRIMEIRA LINHA: figura principal + simulação lado a lado -->
+        <section class="app-grid-main">
+            <!-- CARD ESQUERDO: triângulo 2D -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <h3 class="card-title">Triângulo construído pelos lados (2D)</h3>
+                        <p class="card-subtitle">
+                            Digite as medidas dos lados a, b, c (em unidades de comprimento).
+                        </p>
+                    </div>
+                    <span class="card-tag">Entrada de dados</span>
+                </div>
+
+                <div class="inputs-row">
+                    <div class="input-group">
+                        <label for="ladoA">Lado a</label>
+                        <div class="input-inline">
+                            <span>a =</span>
+                            <input id="ladoA" type="number" min="1" value="5" step="0.1">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="ladoB">Lado b</label>
+                        <div class="input-inline">
+                            <span>b =</span>
+                            <input id="ladoB" type="number" min="1" value="6" step="0.1">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="ladoC">Lado c</label>
+                        <div class="input-inline">
+                            <span>c =</span>
+                            <input id="ladoC" type="number" min="1" value="7" step="0.1">
+                        </div>
+                    </div>
+
+                    <button id="btnGerar" type="button">Atualizar triângulo</button>
+                </div>
+
+                <div id="status" class="status"></div>
+                <canvas id="triCanvas" width="560" height="420"></canvas>
+            </article>
+
+            <!-- CARD DIREITO: simulação/encaixe dos ângulos -->
+            <article class="card sim-card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <h3 class="card-title" id="cardRightTitle">Soma dos ângulos internos</h3>
+                        <p class="card-subtitle" id="cardRightSubtitle">
+                            Observe como os três ângulos se encaixam em uma linha de 180° ou em uma volta de 360°.
+                        </p>
+                    </div>
+                    <span class="card-tag" id="cardRightTag">Simulação</span>
+                </div>
+
+                <canvas id="animCanvas" width="560" height="420"></canvas>
+                <div class="angles-info" id="anglesInfo"></div>
+
+                <div class="button-row-right">
+                    <button id="btnAnimar" type="button">Animar ângulos</button>
+                    <button id="btnResetAnim" type="button" style="background:linear-gradient(135deg,#e5e7eb,#9ca3af);color:#020617;">
+                        Reiniciar visualização
+                    </button>
+                </div>
+            </article>
+        </section>
+
+        <!-- SEGUNDA LINHA: dica do quiz -->
+        <section class="app-grid-secondary">
+            <article class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <h3 class="card-title">Dica</h3>
+                        <p class="card-subtitle">
+                            Use o botão de quiz no topo para praticar questões sobre ângulos.
+                        </p>
+                    </div>
+                    <span class="card-tag">Prática</span>
+                </div>
+                <p style="font-size:0.85rem; color:var(--text-muted);">
+                    O quiz traz figuras com ∠CAF, ∠ABD e ∠BCE, além de questões sobre soma dos internos (180°) e externos (360°).  
+                    As figuras são geradas por canvas e funcionam offline.
+                </p>
+            </article>
+        </section>
+
+        <div class="app-footer">
+            <span>Ferramenta interativa para apoio ao ensino de geometria.</span>
+        </div>
+    </main>
+</div>
+
+<!-- MODAL QUIZ -->
+<div id="quizModalBackdrop" class="quiz-modal-backdrop">
+    <div class="quiz-modal">
+        <div class="quiz-modal-header">
+            <h3>Quiz: Ângulos em Triângulos</h3>
+            <button id="quizClose" class="quiz-close" type="button">&times;</button>
+        </div>
+        <div class="quiz-modal-body">
+            <p>Responda às questões sobre soma dos ângulos internos (180°), externos (360°) e relações entre ∠CAF, ∠ABD e ∠BCE.</p>
+            <div id="quizContainer"></div>
+            <div id="quizFeedback" class="quiz-feedback"></div>
+            <div id="quizAnswersPanel" class="quiz-answers-panel" style="display:none;"></div>
+            <div class="quiz-footer">
+                <span id="quizScore">Questão 1/10 • Pontos: 0</span>
+                <div class="quiz-nav-btns">
+                    <button id="quizPrev" class="quiz-nav-btn" type="button">Anterior</button>
+                    <button id="quizNext" class="quiz-nav-btn" type="button">Próxima</button>
+                    <button id="quizRestart" class="quiz-nav-btn" type="button">Reiniciar</button>
+                    <button id="quizAnswersBtn" class="quiz-nav-btn" type="button">Respostas</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SONS (QUIZ) -->
+<audio id="sndClick" src="https://actions.google.com/sounds/v1/interface/click_short.ogg" preload="auto"></audio>
+<audio id="sndCorrect" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" preload="auto"></audio>
+<audio id="sndWrong" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" preload="auto"></audio>
+
+<!-- LICENÇA -->
+<footer style="text-align: center; padding: 20px; margin-top: 10px; background: #f0f0f0; color: #666; font-size: 0.85em; border-top: 1px solid #ddd;">
+    © 2025 Edivan Sousa Cardoso. Todos os direitos reservados.<br>
+    Proibida reprodução, distribuição ou cópia sem autorização prévia.<br>
+    <small>Para autorização ou dúvidas: <a href="mailto:edywansk@hotmail.com" style="color: #667eea; text-decoration: none;">edywansk@hotmail.com</a></small>
+</footer>
+
+<script>
+/* ========= VARIÁVEIS GERAIS ========= */
+const ladoAInput = document.getElementById('ladoA');
+const ladoBInput = document.getElementById('ladoB');
+const ladoCInput = document.getElementById('ladoC');
+const btnGerar = document.getElementById('btnGerar');
+const statusEl = document.getElementById('status');
+
+const triCanvas = document.getElementById('triCanvas');
+const triCtx = triCanvas.getContext('2d');
+
+const animCanvas = document.getElementById('animCanvas');
+const animCtx = animCanvas.getContext('2d');
+const anglesInfo = document.getElementById('anglesInfo');
+
+const btnAnimar = document.getElementById('btnAnimar');
+const btnResetAnim = document.getElementById('btnResetAnim');
+const themeToggle = document.getElementById('themeToggle');
+
+const quizBtn = document.getElementById('quizBtn');
+const quizModalBackdrop = document.getElementById('quizModalBackdrop');
+const quizClose = document.getElementById('quizClose');
+
+const tabInterno = document.getElementById('tabInterno');
+const tabExterno = document.getElementById('tabExterno');
+const modeTitle = document.getElementById('modeTitle');
+const modeDesc = document.getElementById('modeDesc');
+const cardRightTitle = document.getElementById('cardRightTitle');
+const cardRightSubtitle = document.getElementById('cardRightSubtitle');
+const cardRightTag = document.getElementById('cardRightTag');
+
+let ultimoAnguloA = 0, ultimoAnguloB = 0, ultimoAnguloC = 0;
+let animA = null, animB = null, animC = null;
+let arcoA = null, arcoB = null, arcoC = null;
+let animando = false;
+let inicioAnimacao = null;
+const duracaoFade = 800;
+const duracaoMove = 1200;
+let modoAtual = 'interno';
+
+let extDirA = null, extDirB = null, extDirC = null;
+
+/* sons (QUIZ) */
+const sndClick = document.getElementById('sndClick');
+const sndCorrect = document.getElementById('sndCorrect');
+const sndWrong = document.getElementById('sndWrong');
+
+function playSound(el) {
+    if (!el) return;
+    try {
+        el.currentTime = 0;
+        el.play();
+    } catch(e) {}
+}
+function playClick(){ playSound(sndClick); }
+function playCorrect(){ playSound(sndCorrect); }
+function playWrong(){ playSound(sndWrong); }
+
+/* Tema claro/escuro */
+themeToggle.addEventListener('click', () => {
+    document.documentElement.classList.toggle('dark-mode');
+    atualizar();
+});
+
+/* QUIZ modal */
+quizBtn.addEventListener('click', () => {
+    playClick();
+    quizModalBackdrop.style.display = 'flex';
+});
+
+quizClose.addEventListener('click', () => {
+    playClick();
+    quizModalBackdrop.style.display = 'none';
+});
+
+quizModalBackdrop.addEventListener('click', (e) => {
+    if (e.target === quizModalBackdrop) {
+        playClick();
+        quizModalBackdrop.style.display = 'none';
+    }
+});
+
+/* TABS MODO INTERNO / EXTERNO */
+
+function atualizarTextoModo() {
+    if (modoAtual === 'interno') {
+        modeTitle.textContent = 'Soma dos ângulos internos';
+        modeDesc.textContent = 'Construa o triângulo pelos lados e observe a soma dos ângulos internos (180°).';
+        cardRightTitle.textContent = 'Soma dos ângulos internos';
+        cardRightSubtitle.textContent = 'Observe como os três ângulos internos se encaixam formando um ângulo de 180° (raso).';
+        cardRightTag.textContent = 'Simulação';
+    } else {
+        modeTitle.textContent = 'Soma dos ângulos externos';
+        modeDesc.textContent = 'Veja apenas os ângulos externos e como eles somam 360° em uma volta completa.';
+        cardRightTitle.textContent = 'Soma dos ângulos externos';
+        cardRightSubtitle.textContent = 'Observe os ângulos ∠CAF, ∠ABD e ∠BCE se encaixando e formando uma volta de 360°.';
+        cardRightTag.textContent = 'Simulação';
+    }
+}
+
+tabInterno.addEventListener('click', () => {
+    modoAtual = 'interno';
+    tabInterno.classList.add('active');
+    tabExterno.classList.remove('active');
+    atualizarTextoModo();
+    atualizar();
+});
+
+tabExterno.addEventListener('click', () => {
+    modoAtual = 'externo';
+    tabExterno.classList.add('active');
+    tabInterno.classList.remove('active');
+    atualizarTextoModo();
+    atualizar();
+});
+
+/* Geometria / desenho */
+
+function isTrianguloValido(a, b, c) {
+    return a + b > c && a + c > b && b + c > a;
+}
+
+function rad2deg(rad) {
+    return rad * 180 / Math.PI;
+}
+
+function calcularAngulos(a, b, c) {
+    const cosA = (b*b + c*c - a*a) / (2 * b * c);
+    const cosB = (a*a + c*c - b*b) / (2 * a * c);
+    const cosC = (a*a + b*b - c*c) / (2 * a * b);
+
+    const A = rad2deg(Math.acos(Math.min(1, Math.max(-1, cosA))));
+    const B = rad2deg(Math.acos(Math.min(1, Math.max(-1, cosB))));
+    const C = rad2deg(Math.acos(Math.min(1, Math.max(-1, cosC))));
+
+    return { A: +A.toFixed(1), B: +B.toFixed(1), C: +C.toFixed(1) };
+}
+
+// Triângulo SSS (2D)
+function construirTrianguloSSS(ctx, canvas, a, b, c) {
+    const B = { x: 0, y: 0 };
+    const C = { x: a, y: 0 };
+
+    const d = a;
+    const xProj = (c*c - b*b + d*d) / (2 * d);
+    const hReal = Math.sqrt(Math.max(c*c - xProj*xProj, 0));
+    const A = { x: xProj, y: hReal };
+
+    const minX = Math.min(A.x, B.x, C.x);
+    const maxX = Math.max(A.x, B.x, C.x);
+    const minY = Math.min(A.y, B.y, C.y);
+    const maxY = Math.max(A.y, B.y, C.y);
+
+    const triLarg = maxX - minX || 1;
+    const triAlt  = maxY - minY || 1;
+
+    const margem = 68;
+    const dispLarg = canvas.width  - 2 * margem;
+    const dispAlt  = canvas.height - 2 * margem;
+
+    const escala = Math.min(dispLarg / triLarg, dispAlt / triAlt);
+
+    const centroRealX = (minX + maxX) / 2;
+    const centroRealY = (minY + maxY) / 2;
+
+    const centroCanvasX = canvas.width / 2;
+    const centroCanvasY = canvas.height / 2 + 6;
+
+    function toCanvas(p) {
+        const x = centroCanvasX + (p.x - centroRealX) * escala;
+        const y = centroCanvasY - (p.y - centroRealY) * escala;
+        return { x, y };
+    }
+
+    const Ac = toCanvas(A);
+    const Bc = toCanvas(B);
+    const Cc = toCanvas(C);
+
+    ctx.save();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const strokeCor = getComputedStyle(document.body)
+        .getPropertyValue('--stroke-main').trim() || '#1e40af';
+
+    const fillGrad = ctx.createLinearGradient(
+        Ac.x, Ac.y,
+        (Bc.x + Cc.x) / 2, (Bc.y + Cc.y) / 2
+    );
+    fillGrad.addColorStop(0, "#fef08a");
+    fillGrad.addColorStop(1, "#facc15");
+
+    ctx.beginPath();
+    ctx.moveTo(Ac.x, Ac.y);
+    ctx.lineTo(Bc.x, Bc.y);
+    ctx.lineTo(Cc.x, Cc.y);
+    ctx.closePath();
+
+    ctx.fillStyle = fillGrad;
+    ctx.fill();
+    ctx.strokeStyle = strokeCor;
+    ctx.lineWidth = 10;
+    ctx.lineJoin = "round";
+    ctx.lineCap  = "round";
+    ctx.stroke();
+
+    ctx.restore();
+
+    return { A: Ac, B: Bc, C: Cc };
+}
+
+function desenharRotuloLadoFora(ctx, p1, p2, texto) {
+    let tx, ty;
+    const padding = 22;
+
+    if (texto.startsWith('c')) {
+        const Ax = p1.x, Ay = p1.y;
+        const Bx = p2.x, By = p2.y;
+        const mx = (Ax + Bx) / 2;
+        const my = (Ay + By) / 2;
+
+        const dx = Bx - Ax;
+        const dy = By - Ay;
+
+        let nx = -dy;
+        let ny = dx;
+        const len = Math.hypot(nx, ny) || 1;
+        nx /= len; ny /= len;
+
+        tx = mx + nx * padding;
+        ty = my + ny * padding;
+    } else if (texto.startsWith('b')) {
+        const Ax = p1.x, Ay = p1.y;
+        const Cx = p2.x, Cy = p2.y;
+        const mx = (Ax + Cx) / 2;
+        const my = (Ay + Cy) / 2;
+
+        const dx = Cx - Ax;
+        const dy = Cy - Ay;
+
+        let nx = dy;
+        let ny = -dx;
+        const len = Math.hypot(nx, ny) || 1;
+        nx /= len; ny /= len;
+
+        tx = mx + nx * padding;
+        ty = my + ny * padding;
+    } else {
+        const Bx = p1.x, By = p1.y;
+        const Cx = p2.x, Cy = p2.y;
+        const mx = (Bx + Cx) / 2;
+        const my = (By + Cy) / 2;
+
+        const dx = Cx - Bx;
+        const dy = Cy - By;
+
+        let nx = -dy;
+        let ny = dx;
+        const len = Math.hypot(nx, ny) || 1;
+        nx /= len; ny /= len;
+
+        if (ny < 0) {
+            nx *= -1;
+            ny *= -1;
+        }
+
+        tx = mx + nx * padding;
+        ty = my + ny * padding;
+    }
+
+    const textCor = getComputedStyle(document.body)
+        .getPropertyValue('--text-main')
+        .trim() || '#111827';
+
+    ctx.save();
+    ctx.fillStyle = textCor;
+    ctx.font = "600 13px 'Poppins', system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(texto, tx, ty);
+    ctx.restore();
+}
+
+function desenharRotuloVertice(ctx, p, letra) {
+    const textCor = getComputedStyle(document.body)
+        .getPropertyValue('--text-main').trim() || '#111827';
+    ctx.save();
+    ctx.fillStyle = textCor;
+    ctx.font = "600 15px 'Poppins', system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    let offsetY = 8;
+    if (letra === 'A') offsetY = -18;
+    ctx.fillText(letra, p.x, p.y + offsetY);
+    ctx.restore();
+}
+
+function desenharSetorPrincipalComMedida(ctx, vx, vy, px1, py1, px2, py2, raio, cor, angulo) {
+    const v1x = px1 - vx;
+    const v1y = py1 - vy;
+    const v2x = px2 - vx;
+    const v2y = py2 - vy;
+
+    let ang1 = Math.atan2(v1y, v1x);
+    let ang2 = Math.atan2(v2y, v2x);
+
+    let ini = ang1;
+    let fim = ang2;
+    if (fim < ini) { const tmp = ini; ini = fim; fim = tmp; }
+    if (fim - ini > Math.PI) { const tmp2 = ini; ini = fim; fim = tmp2 + 2 * Math.PI; }
+
+    const textCor = getComputedStyle(document.body)
+        .getPropertyValue('--text-main').trim() || '#111827';
+
+    ctx.save();
+    ctx.lineJoin = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(vx, vy);
+    ctx.arc(vx, vy, raio, ini, fim, false);
+    ctx.closePath();
+    ctx.fillStyle = cor + "aa";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(vx, vy, raio, ini, fim);
+    ctx.strokeStyle = textCor;
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+
+    const meio = (ini + fim) / 2;
+    const distTexto = raio + 18;
+    const tx = vx + distTexto * Math.cos(meio);
+    const ty = vy + distTexto * Math.sin(meio);
+
+    ctx.fillStyle = textCor;
+    ctx.font = "600 13px 'Poppins', system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(`${angulo.toFixed(1)}°`, tx, ty);
+
+    ctx.restore();
+}
+
+/* PONTOS COLINEARES */
+
+function desenharPontoColinear(ctx, p1, p2, t, cor, letra) {
+    const x = p1.x + t * (p2.x - p1.x);
+    const y = p1.y + t * (p2.y - p1.y);
+
+    const textCor = getComputedStyle(document.body)
+        .getPropertyValue('--text-main').trim() || '#111827';
+
+    ctx.save();
+    ctx.fillStyle = cor;
+    ctx.beginPath();
+    ctx.arc(x, y, 5, 0, 2 * Math.PI);
+    ctx.fill();
+
+    ctx.font = "600 13px 'Poppins', system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = textCor;
+    ctx.fillText(letra, x + 8, y);
+    ctx.restore();
+
+    return { x, y };
+}
+
+/* setor genérico: menor arco entre P e Q */
+function desenharSetorPorPontos(ctx, V, P, Q, raio, cor, rotulo) {
+    const v1x = P.x - V.x;
+    const v1y = P.y - V.y;
+    const v2x = Q.x - V.x;
+    const v2y = Q.y - V.y;
+
+    let ang1 = Math.atan2(v1y, v1x);
+    let ang2 = Math.atan2(v2y, v2x);
+
+    let ini = ang1;
+    let fim = ang2;
+    if (fim < ini) { const tmp = ini; ini = fim; fim = tmp; }
+    if (fim - ini > Math.PI) { const tmp2 = ini; ini = fim; fim = tmp2 + 2 * Math.PI; }
+
+    const textCor = getComputedStyle(document.body)
+        .getPropertyValue('--text-main').trim() || '#111827';
+
+    ctx.save();
+    ctx.lineJoin = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(V.x, V.y);
+    ctx.arc(V.x, V.y, raio, ini, fim, false);
+    ctx.closePath();
+    ctx.fillStyle = cor + "66";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(V.x, V.y, raio, ini, fim);
+    ctx.strokeStyle = cor;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const meio = (ini + fim) / 2;
+    const tx = V.x + (raio + 14) * Math.cos(meio);
+    const ty = V.y + (raio + 14) * Math.sin(meio);
+
+    ctx.fillStyle = textCor;
+    ctx.font = "600 12px 'Poppins', system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(rotulo, tx, ty);
+
+    ctx.restore();
+}
+
+/* TRIÂNGULO PRINCIPAL */
+
+function desenharTrianguloPrincipal(a, b, c, angA, angB, angC) {
+    const pos = construirTrianguloSSS(triCtx, triCanvas, a, b, c);
+    const A = pos.A, B = pos.B, C = pos.C;
+
+    const corA = getComputedStyle(document.documentElement)
+        .getPropertyValue('--cor-a').trim();
+    const corB = getComputedStyle(document.documentElement)
+        .getPropertyValue('--cor-b').trim();
+    const corC = getComputedStyle(document.documentElement)
+        .getPropertyValue('--cor-c').trim();
+
+    desenharRotuloLadoFora(triCtx, B, C, `a = ${a}`);
+    desenharRotuloLadoFora(triCtx, A, C, `b = ${b}`);
+    desenharRotuloLadoFora(triCtx, A, B, `c = ${c}`);
+
+    const rSetor = 30;
+    extDirA = extDirB = extDirC = null;
+
+    if (modoAtual === 'interno') {
+        desenharSetorPrincipalComMedida(triCtx, A.x, A.y, B.x, B.y, C.x, C.y, rSetor, corA, angA);
+        desenharSetorPrincipalComMedida(triCtx, B.x, B.y, A.x, A.y, C.x, C.y, rSetor, corB, angB);
+        desenharSetorPrincipalComMedida(triCtx, C.x, C.y, A.x, A.y, B.x, B.y, rSetor, corC, angC);
+    } else {
+        const extA = 180 - angA;
+        const extB = 180 - angB;
+        const extC = 180 - angC;
+
+        desenharSetorPrincipalComMedida(triCtx, A.x, A.y, B.x, B.y, C.x, C.y, rSetor, corA, extA);
+        desenharSetorPrincipalComMedida(triCtx, B.x, B.y, A.x, A.y, C.x, C.y, rSetor, corB, extB);
+        desenharSetorPrincipalComMedida(triCtx, C.x, C.y, A.x, A.y, B.x, B.y, rSetor, corC, extC);
+
+        const corPonto = '#1d4ed8';
+        const D = desenharPontoColinear(triCtx, B, C, -0.3, corPonto, 'D');
+        const E = desenharPontoColinear(triCtx, A, C, 1.3, corPonto, 'E');
+        const F = desenharPontoColinear(triCtx, B, A, 1.3, corPonto, 'F');
+
+        const rExt = 45;
+        desenharSetorPorPontos(triCtx, B, A, D, rExt, '#f97316', '∠ABD');
+        desenharSetorPorPontos(triCtx, C, B, E, rExt, '#22c55e', '∠BCE');
+        desenharSetorPorPontos(triCtx, A, C, F, rExt, '#0ea5e9', '∠CAF');
+
+        extDirA = { V: A, P: C, Q: F };
+        extDirB = { V: B, P: A, Q: D };
+        extDirC = { V: C, P: B, Q: E };
+    }
+
+    desenharRotuloVertice(triCtx, A, 'A');
+    desenharRotuloVertice(triCtx, B, 'B');
+    desenharRotuloVertice(triCtx, C, 'C');
+}
+
+/* FIGURA 2: TRIÂNGULO PARA ANIMAÇÃO */
+
+function desenharTrianguloAnimacao(a, b, c) {
+    const pos = construirTrianguloSSS(animCtx, animCanvas, a, b, c);
+    animA = pos.A;
+    animB = pos.B;
+    animC = pos.C;
+}
+
+/* Arcos internos */
+
+function calcularArcoInterno(vx, vy, px1, py1, px2, py2) {
+    const v1x = px1 - vx;
+    const v1y = py1 - vy;
+    const v2x = px2 - vx;
+    const v2y = py2 - vy;
+
+    let ang1 = Math.atan2(v1y, v1x);
+    let ang2 = Math.atan2(v2y, v2x);
+
+    let ini = ang1;
+    let fim = ang2;
+    if (fim < ini) { const tmp = ini; ini = fim; fim = tmp; }
+    if (fim - ini > Math.PI) { const tmp2 = ini; ini = fim; fim = tmp2 + 2 * Math.PI; }
+    return { start: ini, end: fim };
+}
+
+function desenharArcoIntervalo(ctx, cx, cy, r, start, end, cor) {
+    const textCor = getComputedStyle(document.body)
+        .getPropertyValue('--text-main').trim() || '#111827';
+
+    ctx.save();
+    ctx.lineJoin = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end, false);
+    ctx.closePath();
+    ctx.fillStyle = cor + "dd";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, start, end);
+    ctx.strokeStyle = textCor;
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+function desenharSetorComRotulo(ctx, cx, cy, r, start, end, cor, label, valorDeg) {
+    const textCor = getComputedStyle(document.body)
+        .getPropertyValue('--text-main').trim() || '#111827';
+
+    ctx.save();
+    ctx.lineJoin = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end, false);
+    ctx.closePath();
+    ctx.fillStyle = cor + "dd";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, start, end);
+    ctx.strokeStyle = textCor;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + r * Math.cos(start), cy + r * Math.sin(start));
+    ctx.strokeStyle = textCor;
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    const meio = (start + end) / 2;
+    const tx = cx + (r + 20) * Math.cos(meio);
+    const ty = cy + (r + 20) * Math.sin(meio);
+
+    ctx.fillStyle = textCor;
+    ctx.font = "600 14px 'Poppins', system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(`${label} = ${valorDeg}°`, tx, ty);
+    ctx.restore();
+}
+
+/* Triângulo preenchido na animação */
+
+function desenharTrianguloAnimadoComPreenchimento(alpha) {
+    if (!animA || !animB || !animC) return;
+
+    const strokeCor = getComputedStyle(document.body)
+        .getPropertyValue('--stroke-main').trim() || '#1e40af';
+
+    animCtx.save();
+    animCtx.globalAlpha = alpha;
+    animCtx.lineJoin = "round";
+    animCtx.lineCap = "round";
+
+    const fillGrad = animCtx.createLinearGradient(
+        animA.x, animA.y,
+        (animB.x + animC.x) / 2, (animB.y + animC.y) / 2
+    );
+    fillGrad.addColorStop(0, "#fef08a");
+    fillGrad.addColorStop(1, "#facc15");
+
+    animCtx.beginPath();
+    animCtx.moveTo(animA.x, animA.y);
+    animCtx.lineTo(animB.x, animB.y);
+    animCtx.lineTo(animC.x, animC.y);
+    animCtx.closePath();
+
+    animCtx.fillStyle = fillGrad;
+    animCtx.fill();
+    animCtx.strokeStyle = strokeCor;
+    animCtx.lineWidth = 10;
+    animCtx.stroke();
+
+    animCtx.restore();
+}
+
+/* ANIMAÇÃO */
+
+function desenharCenaAnimacao(Adeg, Bdeg, Cdeg, tFade, tMove) {
+    animCtx.clearRect(0, 0, animCanvas.width, animCanvas.height);
+
+    const baseY = animCanvas.height * 0.62;
+    const centroX = animCanvas.width / 2;
+    const raioFinal = 100;
+
+    const corA = getComputedStyle(document.documentElement)
+        .getPropertyValue('--cor-a').trim();
+    const corB = getComputedStyle(document.documentElement)
+        .getPropertyValue('--cor-b').trim();
+    const corC = getComputedStyle(document.documentElement)
+        .getPropertyValue('--cor-c').trim();
+
+    const ease = u => 1 - Math.pow(1 - u, 3);
+    const tFadeE = ease(tFade);
+    const tMoveE = ease(tMove);
+
+    if (animA && animB && animC) {
+        const alpha = 1 - tFadeE;
+        desenharTrianguloAnimadoComPreenchimento(alpha);
+    }
+
+    const rad = Math.PI / 180;
+    const vFinalX = centroX;
+    const vFinalY = baseY;
+
+    const rInicial = 40;
+    const rAtual = rInicial + (raioFinal - rInicial) * tMoveE;
+
+    const extA = 180 - Adeg;
+    const extB = 180 - Bdeg;
+    const extC = 180 - Cdeg;
+
+    let arcoExtA = null, arcoExtB = null, arcoExtC = null;
+    if (modoAtual === 'externo' && extDirA && extDirB && extDirC) {
+        arcoExtA = calcularArcoInterno(extDirA.V.x, extDirA.V.y, extDirA.P.x, extDirA.P.y, extDirA.Q.x, extDirA.Q.y);
+        arcoExtB = calcularArcoInterno(extDirB.V.x, extDirB.V.y, extDirB.P.x, extDirB.P.y, extDirB.Q.x, extDirB.Q.y);
+        arcoExtC = calcularArcoInterno(extDirC.V.x, extDirC.V.y, extDirC.P.x, extDirC.P.y, extDirC.Q.x, extDirC.Q.y);
+    }
+
+    let startA_final = Math.PI;
+    let endA_final   = startA_final + (modoAtual === 'interno' ? Adeg * rad : extA * rad);
+    let startB_final = endA_final;
+    let endB_final   = startB_final + (modoAtual === 'interno' ? Bdeg * rad : extB * rad);
+    let startC_final = endB_final;
+    let endC_final   = startC_final + (modoAtual === 'interno' ? Cdeg * rad : extC * rad);
+
+    function desenharAnguloGirando(v, arcoOrig, startFinal, endFinal, cor, label, valorDeg) {
+        if (!v || !arcoOrig) return;
+
+        const cx = v.x + tMoveE * (vFinalX - v.x);
+        const cy = v.y + tMoveE * (vFinalY - v.y);
+
+        const start = arcoOrig.start + tMoveE * (startFinal - arcoOrig.start);
+        const end   = arcoOrig.end   + tMoveE * (endFinal   - arcoOrig.end);
+
+        if (tMoveE < 1 - 1e-3) {
+            desenharArcoIntervalo(animCtx, cx, cy, rAtual, start, end, cor);
+        } else {
+            desenharSetorComRotulo(animCtx, vFinalX, vFinalY, rAtual,
+                startFinal, endFinal, cor, label, valorDeg);
+        }
+    }
+
+    if (modoAtual === 'interno') {
+        desenharAnguloGirando(animA, arcoA, startA_final, endA_final, corA, '∠A', Adeg);
+        desenharAnguloGirando(animB, arcoB, startB_final, endB_final, corB, '∠B', Bdeg);
+        desenharAnguloGirando(animC, arcoC, startC_final, endC_final, corC, '∠C', Cdeg);
+    } else {
+        const corCAF = '#0ea5e9';
+        const corABD = '#f97316';
+        const corBCE = '#22c55e';
+
+        desenharAnguloGirando(animA, arcoExtA, startA_final, endA_final, corCAF, '∠CAF', extA);
+        desenharAnguloGirando(animB, arcoExtB, startB_final, endB_final, corABD, '∠ABD', extB);
+        desenharAnguloGirando(animC, arcoExtC, startC_final, endC_final, corBCE, '∠BCE', extC);
+    }
+}
+
+function atualizar() {
+    const a = parseFloat(ladoAInput.value);
+    const b = parseFloat(ladoBInput.value);
+    const c = parseFloat(ladoCInput.value);
+
+    animando = false;
+    inicioAnimacao = null;
+
+    if (!(a > 0 && b > 0 && c > 0)) {
+        statusEl.textContent = 'Digite valores positivos para todos os lados.';
+        statusEl.className = 'status error';
+        triCtx.clearRect(0, 0, triCanvas.width, triCanvas.height);
+        animCtx.clearRect(0, 0, animCanvas.width, animCanvas.height);
+        anglesInfo.textContent = '';
+        return;
+    }
+
+    if (!isTrianguloValido(a, b, c)) {
+        statusEl.textContent = 'Os três valores NÃO formam um triângulo (violam a desigualdade triangular).';
+        statusEl.className = 'status error';
+        triCtx.clearRect(0, 0, triCanvas.width, triCanvas.height);
+        animCtx.clearRect(0, 0, animCanvas.width, animCanvas.height);
+        anglesInfo.textContent = '';
+        return;
+    }
+
+    const { A, B, C } = calcularAngulos(a, b, c);
+    const somaInterna = +(A + B + C).toFixed(1);
+
+    const extA = 180 - A;
+    const extB = 180 - B;
+    const extC = 180 - C;
+    const somaExterna = +(extA + extB + extC).toFixed(1);
+
+    statusEl.textContent =
+        `Triângulo válido. Ângulos internos: A ≈ ${A}°, B ≈ ${B}°, C ≈ ${C}°. ` +
+        `Ângulos externos correspondentes: A_ext ≈ ${extA.toFixed(1)}°, B_ext ≈ ${extB.toFixed(1)}°, C_ext ≈ ${extC.toFixed(1)}°.`;
+    statusEl.className = 'status ok';
+
+    desenharTrianguloPrincipal(a, b, c, A, B, C);
+    desenharTrianguloAnimacao(a, b, c);
+
+    if (animA && animB && animC) {
+        arcoA = calcularArcoInterno(animA.x, animA.y, animB.x, animB.y, animC.x, animC.y);
+        arcoB = calcularArcoInterno(animB.x, animB.y, animA.x, animA.y, animC.x, animC.y);
+        arcoC = calcularArcoInterno(animC.x, animC.y, animA.x, animA.y, animB.x, animB.y);
+    }
+
+    ultimoAnguloA = A;
+    ultimoAnguloB = B;
+    ultimoAnguloC = C;
+
+    desenharCenaAnimacao(A, B, C, 0, 0);
+
+    if (modoAtual === 'interno') {
+        anglesInfo.innerHTML = `
+            ∠A + ∠B + ∠C ≈ 
+            <span class="sum-highlight">${somaInterna}°</span> 
+            (a soma exata dos ângulos internos de um triângulo é 180°).
+        `;
+    } else {
+        anglesInfo.innerHTML = `
+            ∠CAF + ∠ABD + ∠BCE = 
+            <span class="sum-highlight">${somaExterna}°</span> 
+            (a soma exata dos ângulos externos de um triângulo é 360°).
+        `;
+    }
+}
+
+function passoAnimacao(timestamp) {
+    if (!animando) return;
+    if (!inicioAnimacao) inicioAnimacao = timestamp;
+
+    const decorrido = timestamp - inicioAnimacao;
+
+    let tFade = Math.min(decorrido / duracaoFade, 1);
+    let tMove = 0;
+    if (decorrido > duracaoFade) {
+        const restante = decorrido - duracaoFade;
+        tMove = Math.min(restante / duracaoMove, 1);
+    }
+
+    desenharCenaAnimacao(ultimoAnguloA, ultimoAnguloB, ultimoAnguloC, tFade, tMove);
+
+    if (decorrido < duracaoFade + duracaoMove) {
+        requestAnimationFrame(passoAnimacao);
+    } else {
+        animando = false;
+        inicioAnimacao = null;
+    }
+}
+
+btnGerar.addEventListener('click', () => { atualizar(); });
+
+btnAnimar.addEventListener('click', () => {
+    if (!ultimoAnguloA && !ultimoAnguloB && !ultimoAnguloC) return;
+    animando = true;
+    inicioAnimacao = null;
+    requestAnimationFrame(passoAnimacao);
+});
+
+btnResetAnim.addEventListener('click', () => {
+    animando = false;
+    inicioAnimacao = null;
+    const a = parseFloat(ladoAInput.value);
+    const b = parseFloat(ladoBInput.value);
+    const c = parseFloat(ladoCInput.value);
+    if (isTrianguloValido(a, b, c)) {
+        const { A, B, C } = calcularAngulos(a, b, c);
+        desenharTrianguloPrincipal(a, b, c, A, B, C);
+        desenharTrianguloAnimacao(a, b, c);
+        if (animA && animB && animC) {
+            arcoA = calcularArcoInterno(animA.x, animA.y, animB.x, animB.y, animC.x, animC.y);
+            arcoB = calcularArcoInterno(animB.x, animB.y, animA.x, animA.y, animC.x, animC.y);
+            arcoC = calcularArcoInterno(animC.x, animC.y, animA.x, animA.y, animB.x, animB.y);
+        }
+        desenharCenaAnimacao(A, B, C, 0, 0);
+    } else {
+        triCtx.clearRect(0, 0, triCanvas.width, triCanvas.height);
+        animCtx.clearRect(0, 0, animCanvas.width, animCanvas.height);
+    }
+});
+
+[ladoAInput, ladoBInput, ladoCInput].forEach(inp => {
+    inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+            atualizar();
+        }
+    });
+});
+
+/* ==== QUIZ: FIGURAS VIA CANVAS TOdataURL ==== */
+
+/* Q3: A, B, F colineares, A entre B e F; ponto F aparece; só ângulo externo CAF em laranja */
+function criarImagemQuizBACvsCAF() {
+    const c = document.createElement('canvas');
+    c.width = 420; c.height = 220;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    ctx.strokeStyle = '#1e40af';
+    ctx.lineWidth = 3;
+    const A = {x:180, y:150};
+    const B = {x:80, y:150};
+    const F = {x:310, y:150};
+    const C = {x:230, y:60};
+
+    // ABF colinear, A entre B e F
+    ctx.beginPath();
+    ctx.moveTo(B.x, B.y);
+    ctx.lineTo(F.x, F.y);
+    ctx.stroke();
+
+    // AC e BC
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y);
+    ctx.lineTo(C.x, C.y);
+    ctx.lineTo(B.x, B.y);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Apenas ângulo externo CAF (entre AC e AF)
+    ctx.fillStyle = '#f97316';
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y);
+    ctx.arc(
+        A.x,
+        A.y,
+        34,
+        Math.atan2(C.y-A.y, C.x-A.x),
+        Math.atan2(F.y-A.y, F.x-A.x)
+    );
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#000000';
+    ctx.font = '14px Poppins';
+    ctx.fillText('B', B.x-10, B.y+18);
+    ctx.fillText('A', A.x-5, A.y+20);
+    ctx.fillText('F', F.x+5, F.y+18);
+    ctx.fillText('C', C.x, C.y-5);
+
+    return c.toDataURL('image/png');
+}
+
+/* Q6: ABD já com D */
+function criarImagemQuizABD() {
+    const c = document.createElement('canvas');
+    c.width = 420; c.height = 220;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    ctx.strokeStyle = '#1e40af';
+    ctx.lineWidth = 3;
+    const A = {x:80, y:150};
+    const B = {x:210, y:60};
+    const C = {x:340, y:150};
+
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y);
+    ctx.lineTo(B.x, B.y);
+    ctx.lineTo(C.x, C.y);
+    ctx.closePath();
+    ctx.stroke();
+
+    // D tal que C-B-D, com B entre C e D
+    const t = 1.4;
+    const D = {x: C.x + t*(B.x - C.x), y: C.y + t*(B.y - C.y)};
+    ctx.beginPath();
+    ctx.moveTo(C.x, C.y);
+    ctx.lineTo(D.x, D.y);
+    ctx.stroke();
+
+    ctx.fillStyle = '#f97316';
+    ctx.beginPath();
+    ctx.moveTo(B.x, B.y);
+    ctx.arc(
+        B.x,
+        B.y,
+        26,
+        Math.atan2(A.y-B.y, A.x-B.x),
+        Math.atan2(D.y-B.y, D.x-B.x)
+    );
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#000000';
+    ctx.font = '14px Poppins';
+    ctx.fillText('A', A.x-8, A.y+18);
+    ctx.fillText('B', B.x-14, B.y-8);
+    ctx.fillText('C', C.x+5, C.y+5);
+    ctx.fillText('D', D.x-8, D.y+18);
+
+    return c.toDataURL('image/png');
+}
+
+/* Q7: BCE com E visível, E dentro do canvas */
+function criarImagemQuizBCE() {
+    const c = document.createElement('canvas');
+    c.width = 420; c.height = 220;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    ctx.strokeStyle = '#1e40af';
+    ctx.lineWidth = 3;
+    const A = {x:60, y:150};
+    const B = {x:200, y:60};
+    const C = {x:340, y:150};
+
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y);
+    ctx.lineTo(B.x, B.y);
+    ctx.lineTo(C.x, C.y);
+    ctx.closePath();
+    ctx.stroke();
+
+    // E colinear com A-C, C entre A e E, E dentro da tela
+    const tE = 1.15;
+    const E = {x: A.x + tE*(C.x - A.x), y: A.y + tE*(C.y - A.y)};
+
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y);
+    ctx.lineTo(E.x, E.y);
+    ctx.stroke();
+
+    ctx.fillStyle = '#22c55e';
+    ctx.beginPath();
+    ctx.moveTo(C.x, C.y);
+    ctx.arc(
+        C.x,
+        C.y,
+        26,
+        Math.atan2(B.y-C.y, B.x-C.x),
+        Math.atan2(E.y-C.y, E.x-C.x)
+    );
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#000000';
+    ctx.font = '14px Poppins';
+    ctx.fillText('A', A.x-8, A.y+18);
+    ctx.fillText('B', B.x-14, B.y-8);
+    ctx.fillText('C', C.x+5, C.y+5);
+    ctx.fillText('E', E.x+5, E.y+5);
+
+    return c.toDataURL('image/png');
+}
+
+function criarImagemQuizSomaInternosExternos() {
+    const c = document.createElement('canvas');
+    c.width = 420; c.height = 220;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    ctx.strokeStyle = '#1e40af';
+    ctx.lineWidth = 3;
+    const A = {x:80, y:150};
+    const B = {x:340, y:150};
+    const C = {x:210, y:60};
+
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y);
+    ctx.lineTo(B.x, B.y);
+    ctx.lineTo(C.x, C.y);
+    ctx.closePath();
+    ctx.stroke();
+
+    ctx.fillStyle = '#0ea5e9';
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y);
+    ctx.arc(A.x, A.y, 20, Math.atan2(C.y-A.y, C.x-A.x), Math.atan2(B.y-A.y, B.x-A.x));
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#22c55e';
+    ctx.beginPath();
+    ctx.moveTo(B.x, B.y);
+    ctx.arc(B.x, B.y, 20, Math.atan2(A.y-B.y, A.x-B.x), Math.atan2(C.y-B.y, C.x-B.x));
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#f97316';
+    ctx.beginPath();
+    ctx.moveTo(C.x, C.y);
+    ctx.arc(C.x, C.y, 20, Math.atan2(B.y-C.y, B.x-C.x), Math.atan2(A.y-C.y, A.x-C.x));
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(A.x-50, A.y+30);
+    ctx.lineTo(A.x+50, A.y+30);
+    ctx.lineTo(A.x, A.y+90);
+    ctx.closePath();
+    ctx.strokeStyle = '#1e40af';
+    ctx.stroke();
+
+    ctx.fillStyle = '#f97316';
+    ctx.font = '14px Poppins';
+    ctx.fillText('∠internos = 180°', 200, 195);
+    ctx.fillStyle = '#22c55e';
+    ctx.fillText('∠externos = 360°', 200, 210);
+
+    return c.toDataURL('image/png');
+}
+
+const quizImages = {
+    BACvsCAF: criarImagemQuizBACvsCAF(),
+    ABD: criarImagemQuizABD(),
+    BCE: criarImagemQuizBCE(),
+    InternosExternos: criarImagemQuizSomaInternosExternos()
+};
+
+/* Explicações sintetizadas por questão */
+const quizExplanations = [
+    "A soma dos ângulos internos de qualquer triângulo é sempre 180°. Use isso para encontrar o terceiro ângulo.",
+    "Tomando um ângulo externo em cada vértice, a soma é sempre 360°, pois eles formam uma volta completa.",
+    "O ângulo externo em A é suplementar de ∠BAC: formam 180° sobre a mesma reta, por isso é o ∠CAF.",
+    "Se ∠A = 50° e ∠B = 60° em um triângulo, então ∠C = 180° − 50° − 60° = 70°.",
+    "Ângulos interno e externo adjacentes somam 180°. Se o interno é 40°, o externo é 140°.",
+    "O prolongamento em B define o ângulo externo ∠ABD, formado pelo lado AB e o prolongamento BD.",
+    "No prolongamento em C, o ângulo externo é ∠BCE, entre BC e CE (prolongamento de AC).",
+    "A soma dos externos é 360°. Se dois valem 100° e 120°, o terceiro é 360° − 220° = 140°.",
+    "Ângulos interno e externo adjacentes são suplementares: somam 180° porque formam um par linear.",
+    "A soma dos internos é 180° e a dos externos (tomados um em cada vértice) é 360° em qualquer triângulo."
+];
+
+const quizQuestions = [
+    {
+        text: "Em qualquer triângulo, a soma dos ângulos internos é igual a:",
+        image: "",
+        options: ["90°", "180°", "270°", "360°"],
+        correct: 1
+    },
+    {
+        text: "Em qualquer triângulo, a soma dos ângulos externos, tomados um em cada vértice, é igual a:",
+        image: "",
+        options: ["90°", "180°", "270°", "360°"],
+        correct: 3
+    },
+    {
+        text: "Na figura, o ângulo externo em A é o suplemento de ∠BAC. Qual alternativa representa esse ângulo externo?",
+        image: quizImages.BACvsCAF,
+        options: ["∠CAF", "∠BAC", "∠ABC", "∠BCE"],
+        correct: 0
+    },
+    {
+        text: "Se ∠A = 50° e ∠B = 60° em um triângulo, então ∠C vale:",
+        image: "",
+        options: ["70°", "80°", "90°", "100°"],
+        correct: 0
+    },
+    {
+        text: "Se o ângulo interno em B mede 40°, quanto mede o ângulo externo adjacente em B?",
+        image: "",
+        options: ["40°", "90°", "140°", "320°"],
+        correct: 2
+    },
+    {
+        text: "Na figura com prolongamento em B, o ângulo externo desenhado é:",
+        image: quizImages.ABD,
+        options: ["∠ABC", "∠ABD", "∠BCE", "∠CAF"],
+        correct: 1
+    },
+    {
+        text: "Na figura com prolongamento em C, o ângulo externo é indicado por:",
+        image: quizImages.BCE,
+        options: ["∠CAF", "∠BAC", "∠BCE", "∠ABD"],
+        correct: 2
+    },
+    {
+        text: "Se os ângulos externos em um triângulo medem 100°, 120° e x°, então x vale:",
+        image: "",
+        options: ["120°", "140°", "100°", "360°"],
+        correct: 1
+    },
+    {
+        text: "Os ângulos interno e externo de um mesmo vértice são chamados de:",
+        image: "",
+        options: ["Complementares", "Opostos pelo vértice", "Correspondentes", "Suplementares"],
+        correct: 3
+    },
+    {
+        text: "Qual afirmação está correta?",
+        image: "",  // imagem removida da Q10
+        options: [
+            "A soma dos internos é 360° e dos externos é 180°.",
+            "A soma dos internos é 180° e dos externos é 360°.",
+            "As duas somas são 180°.",
+            "As duas somas são 360°."
+        ],
+        correct: 1
+    }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+const quizContainer = document.getElementById('quizContainer');
+const quizScoreSpan = document.getElementById('quizScore');
+const quizPrev = document.getElementById('quizPrev');
+const quizNext = document.getElementById('quizNext');
+const quizRestart = document.getElementById('quizRestart');
+const quizFeedback = document.getElementById('quizFeedback');
+const quizAnswersBtn = document.getElementById('quizAnswersBtn');
+const quizAnswersPanel = document.getElementById('quizAnswersPanel');
+
+function renderQuizQuestion() {
+    const q = quizQuestions[quizIndex];
+    quizContainer.innerHTML = "";
+    quizFeedback.textContent = "";
+    quizFeedback.className = "quiz-feedback";
+
+    const qDiv = document.createElement('div');
+    qDiv.className = "quiz-question";
+
+    const qText = document.createElement('div');
+    qText.className = "quiz-question-text";
+    qText.textContent = `Q${quizIndex+1}. ${q.text}`;
+    qDiv.appendChild(qText);
+
+    if (q.image) {
+        const img = document.createElement('img');
+        img.src = q.image;
+        img.alt = "Ilustração do problema de ângulos em triângulo";
+        img.className = "quiz-image";
+        qDiv.appendChild(img);
+    }
+
+    const optsDiv = document.createElement('div');
+    optsDiv.className = "quiz-options";
+
+    q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = "button";
+        btn.className = "quiz-option-btn";
+        btn.dataset.index = idx;
+
+        const letterSpan = document.createElement('span');
+        letterSpan.className = "option-letter";
+        letterSpan.textContent = String.fromCharCode(65 + idx) + ")";
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = opt;
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener('click', () => {
+            playClick();
+            handleQuizAnswer(idx, btn, optsDiv);
+        });
+
+        optsDiv.appendChild(btn);
+    });
+
+    qDiv.appendChild(optsDiv);
+    quizContainer.appendChild(qDiv);
+
+    quizScoreSpan.textContent = `Questão ${quizIndex+1}/${quizQuestions.length} • Pontos: ${quizScore}`;
+
+    quizAnswersBtn.style.display = (quizIndex === quizQuestions.length - 1) ? "inline-block" : "none";
+    quizAnswersPanel.style.display = "none";
+    quizAnswersPanel.innerHTML = "";
+}
+
+function handleQuizAnswer(chosenIndex, btnClicked, optsDiv) {
+    const q = quizQuestions[quizIndex];
+
+    Array.from(optsDiv.children).forEach(btn => {
+        btn.disabled = true;
+        const idx = parseInt(btn.dataset.index, 10);
+        if (idx === q.correct) {
+            btn.classList.add('correct');
+        }
+    });
+
+    if (chosenIndex === q.correct) {
+        playCorrect();
+        quizScore += 1;
+        quizFeedback.textContent = "Acertou! " + quizExplanations[quizIndex];
+        quizFeedback.className = "quiz-feedback ok";
+    } else {
+        playWrong();
+        btnClicked.classList.add('wrong');
+        quizFeedback.textContent = "Errou. " + quizExplanations[quizIndex];
+        quizFeedback.className = "quiz-feedback err";
+    }
+
+    quizScoreSpan.textContent = `Questão ${quizIndex+1}/${quizQuestions.length} • Pontos: ${quizScore}`;
+}
+
+quizPrev.addEventListener('click', () => {
+    playClick();
+    if (quizIndex > 0) {
+        quizIndex--;
+        renderQuizQuestion();
+    }
+});
+
+quizNext.addEventListener('click', () => {
+    playClick();
+    if (quizIndex < quizQuestions.length - 1) {
+        quizIndex++;
+        renderQuizQuestion();
+    }
+});
+
+quizRestart.addEventListener('click', () => {
+    playClick();
+    quizIndex = 0;
+    quizScore = 0;
+    renderQuizQuestion();
+});
+
+/* Botão Respostas: mostra todas as corretas e explicações */
+quizAnswersBtn.addEventListener('click', () => {
+    playClick();
+    let html = "<strong>Gabarito comentado:</strong><br>";
+    quizQuestions.forEach((q, i) => {
+        const letra = String.fromCharCode(65 + q.correct);
+        html += `Q${i+1}: alternativa ${letra}) – ${q.options[q.correct]}<br>`;
+        html += `<em>${quizExplanations[i]}</em><br><br>`;
+    });
+    quizAnswersPanel.innerHTML = html;
+    quizAnswersPanel.style.display = "block";
+});
+
+window.addEventListener('load', () => {
+    atualizarTextoModo();
+    atualizar();
+    renderQuizQuestion();
+});
+</script>
+</body>
+</html>
